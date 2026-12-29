@@ -447,11 +447,11 @@ def cmd_dart(a) -> int:
             print(d.stop())
         elif a.what == "auto":
             d.auto()                         # righting first if needed, then the anchor (dart limit 240 s)
-            s = d.wait_phase(("ANCHORED",), 260, log=print)
+            s = d.wait_phase(("ANCHORED",), 260, log=print, restart_fails=True)
             print(s["phase"], "in the ground:", s.get("ground", "this program cannot tell"), s.get("ground_why") or "")
         elif a.what == "release":
             d.release()
-            s = d.wait_phase(("IDLE",), 190, log=print, want_seq="released")   # a /stop gives IDLE + "aborted"
+            s = d.wait_phase(("IDLE",), 190, log=print, want_seq="released", restart_fails=True)   # a /stop gives IDLE + "aborted"
             print("released" if s.get("seq") == "released" else s["phase"])
         elif a.what == "flightlog":
             fl = d.flightlog()

@@ -14,6 +14,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import real_test as R                          # noqa: E402
+from forest import convert                     # noqa: E402
 import tiny_net as N                           # noqa: E402
 
 EACH = 500                                     # squares per group
@@ -96,7 +97,9 @@ def main(work):
     forest.setTermCriteria((cv2.TERM_CRITERIA_MAX_ITER, 60, 0))
     cv2.setRNGSeed(1)
     forest.train(X, cv2.ml.ROW_SAMPLE, Y)
-    forest.save(N.MODEL)
+    raw = os.path.join(work, "tiny_forest.yml.gz")        # needs OpenCV 4 (cv2.ml); the scanner itself does not
+    forest.save(raw)
+    convert(raw, N.MODEL)
     print("taught on", len(Y) // 2, "squares;", os.path.getsize(N.MODEL) // 1000, "kB")
 
 

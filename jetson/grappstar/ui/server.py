@@ -52,7 +52,6 @@ import re
 import secrets
 import threading
 import time
-from http import HTTPStatus
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Optional

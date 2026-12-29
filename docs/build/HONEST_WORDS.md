@@ -43,7 +43,6 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` Five equal screws hold the dart together.
 - `docs/report/GrappStar_Report.md` Hold in dry sand
 - `docs/report/GrappStar_Report.md` It was built and tested.
-- `docs/report/GrappStar_Report.md` It works in made-up clips [S48].
 - `docs/report/GrappStar_Report.md` Section 10 lists the few things that were built and measured.
 - `docs/report/GrappStar_Report.md` So the speed of the wheels must be measured.
 - `docs/report/GrappStar_Report.md` Still, in dry sand the plough is clearly better, simpler and proven.
@@ -55,11 +54,12 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` This works only when the arms are all the way down.
 - `docs/report/GrappStar_Report.md` Those three weigh 40, 104 and 470 kg, too heavy for our anchor.
 - `docs/report/GrappStar_Report.md` Turn upright.
-- `docs/report/GrappStar_Report.md` Where further runs of the AI tool found mistakes.
+- `docs/report/GrappStar_Report.md` What is left as different is small: *electric drills that turn against each other and can turn out again, so the anchor comes home, and a check of the hold before the pull.
 - `docs/report/GrappStar_Report.md` built and measured
 - `docs/report/short/SHORT_REPORT.md` ## What will be measured in January
 - `docs/report/short/SHORT_REPORT.md` *A project about an anchor that a robot can throw, and about finding out where our own sums were wrong.
 - `docs/report/short/SHORT_REPORT.md` - In 2025 a university team working with NASA built a robot that throws a small plough [R1].
+- `docs/report/short/SHORT_REPORT.md` - The idea is old: a German patent of 1986 already has a thrown anchor that legs stand up, a screw driven in and a winch [R31].
 - `docs/report/short/SHORT_REPORT.md` A car driver who is stuck gets out, hammers something into the ground, hooks a rope to it and winds the car free.
 - `docs/report/short/SHORT_REPORT.md` A first plastic dart was really printed, and its parts were tried for fit.
 - `docs/report/short/SHORT_REPORT.md` Do it again yourself: sh scripts/run_all_checks.sh in the project folder runs the sums again.

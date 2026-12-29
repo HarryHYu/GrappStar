@@ -36,7 +36,7 @@ analysed.
 3. A distance seen by the video only is never told to the base: a wrong `line_m` could weaken the pull limit close to the base.
 4. TOW is refused until the pull has been calibrated (`tension_cal`).
 5. Whatever goes wrong with the gentle wind-in, the anchor sequence of the dart goes on.
-6. No answer from the dart for 10 s is a gap in the WiFi, not a failure.
+6. No answer from the dart for up to 10 s is a gap in the WiFi, not a failure. After 3 s the dart itself stops an anchor or release (dart 5.1), and the mission asks.
 
 ## Numbers that are guesses
 

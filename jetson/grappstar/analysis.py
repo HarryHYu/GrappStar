@@ -135,19 +135,22 @@ def run_post_flight(frames: List[Any], flightlog: Optional[dict], outdir: Option
     except Exception as e:
         note(f"flight analysis failed: {type(e).__name__}: {e}")
         out["flight_trace"] = traceback.format_exc(limit=3)
-    # landing frames: from the flight result, or simply the last good frames
+    # landing frames: from the flight result, or simply the last good frames. Never a picture from before the shot or from
+    # its first half second: a camera that died then has not seen the place where the dart lies
     land_frames = []
+    after = [f for f in frames if t_fire is None or f.t > t_fire + 0.5]
     try:
         if fres is not None:
             from .vision import flight
-            land_frames = flight.landing_frames(frames, fres, n=15)
+            land_frames = flight.landing_frames(after, fres, n=15)
     except Exception as e:
         note(f"landing frame pick failed: {e}")
     if not land_frames:
         # landing frames whatever their bad flag (a black void or buried camera is marked bad by the link check,
         # and analyze_landing handles dark frames itself); never in-flight frames
-        t_l = getattr(fres, "t_landed", None) if fres is not None else None
-        land_frames = [f for f in frames if t_l is not None and f.t >= t_l][-15:] or frames[-15:]
+        t_l = (getattr(fres, "t_landed", None) or getattr(fres, "t_impact", None)) if fres is not None else None
+        # (none at all when the video stopped in the air: then the verdict is UNSURE)
+        land_frames = [f for f in after if t_l is None or f.t >= t_l + 0.05][-15:]
     # Dark check on the WHOLE landed window, whatever the quality flags (review round 2): landing_frames() keeps
     # only frames that pass the link check, so 14 black frames of a void plus one lit frame of the rim would reach
     # terrain as one clean frame and could get GO. terrain's own dark check runs first on what it is given.

@@ -1,0 +1,8 @@
+CALCULATED FROM GUESSES, set 1. Rovers out of 100: light launcher that cocks itself | arm that sets every 4 m (+ stays out)
+first run (almost: the arm's line is counted from the start)     67.4        | 65.7        (+6)
+half of the slopes go down, not up                               63.8   -3.6 | 56.8   -8.9 (+7)
+the alarm comes in time in 60, not 72 of 100                     59.5   -4.3 | 53.4   -3.4 (+7)
+the rover stands deeper when it stops                            53.6   -5.9 | 48.7   -4.7 (+7)
+blade sits 60 not 70 or 75, breaks more often                    48.2   -5.4 | 45.5   -3.3 (+13)
+2nd and 3rd throw work less often, shorter throw                 45.5   -2.8 | 45.5   +0.0 (+13)
+the rest: smallest need, stronger test, heavier sets             43.1   -2.4 | 41.6   -3.9 (+18)

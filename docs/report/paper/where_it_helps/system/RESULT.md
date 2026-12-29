@@ -87,7 +87,7 @@ Parts help each other, so the lines do not add up. **Whole kits against "alarm a
 | Bought arm, sets every 4 m | 12 / 18 | 1700 | 102 | 0.12 / 0.17 | 0.7 to 1.0 |
 | Bought arm, camera chooses | 5 / 7 | 1700 | 102 | 0.05 / 0.07 | 0.3 to 0.4 |
 
-**In this order, then: back out, alarm, wheels turning, blade, low rope.** The alarm goes second because it helps without any anchor. On today's launcher these five and the test would give 40 (set 1) or 21 (set 2) without any new launcher. A launcher that cocks itself is hardly worth its hours over one cocked by hand.
+**In this order, then: back out, alarm, wheels turning, blade, low rope.** The alarm goes second because it helps without any anchor. With these five on today's launcher, one throw, the sum gives 39 (set 1) or 20 (set 2), against 42 and 25 with a light launcher cocked by hand (`five.txt`). But 29 and 12 of these come from the alarm and the way back. Today's launcher weighs 6.3 kg, far over the limit of a third, and the sum hardly punishes weight. Nobody has checked that the blade fits it. A launcher that cocks itself is hardly worth its hours over one cocked by hand.
 
 **What no number here shows:** the launcher needs a written yes from the police registry first. The arm that sets every 4 m sets 14 to 25 times for one stuck rover, and the blade must come home each time. An anchor behind brings the rover back, not across.
 

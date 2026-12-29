@@ -10,17 +10,17 @@ GEARS = {"base_launch_big_gear": 1, "base_launch_drive_gear": -1, "base_drum_cou
 def wide(a): return float(np.linalg.norm(a[3:6] - a[:3])) * 36 / a[6]         # how much the picture is wide where the eye looks (m, own metres)
 
 
-def ways(plan, most, eps):
-    """how each part jumps: the whole thing bursts open a little and snaps together again: every part goes away from the middle by the same share of its distance. So a part that sits inside another one stays inside it (a motor in its drill), and nothing cuts through anything"""
+def ways(plan, most, eps, side=9.0):
+    """how each part jumps: the whole thing bursts open a little and snaps together again: every part goes away from the middle by the same share of its distance. So a part that sits inside another one stays inside it (a motor in its drill), and nothing cuts through anything. side: no further than this across (y): a wide plate would run away over the flat cover that sits on it"""
     C = np.array([q.c for q in plan]); m = (C.min(0) + C.max(0)) / 2
-    for k, q in enumerate(plan): q.beat = dict(k=k, out=np.array(q.c, float) - m, most=most, eps=eps)
+    for k, q in enumerate(plan): q.beat = dict(k=k, out=np.array(q.c, float) - m, most=most, eps=eps, side=side)
 
 
 def part(q, s, wd):
     """-> out of its place (m, in the frame of dart or launcher), turn (4x4) at the second s"""
     b = q.beat
     if (s > 0 and s < q.click - 0.013) or s > DN.QUIET: return Vector((0, 0, 0)), None
-    e = b["eps"] * min(max(wd / b["most"], 0.6), 1.4); l, r = DN.burst(round(s, 5)); return Vector(b["out"] * (l * e, r * e, r * e)) + Vector(DN.tremble(s, b["k"])) * (DN.SHIVER * min(wd, 1.3)), None
+    e = b["eps"] * min(max(wd / b["most"], 0.6), 1.4); l, r = DN.burst(round(s, 5)); return Vector(b["out"] * (l * e, min(r * e, b["side"]), r * e)) + Vector(DN.tremble(s, b["k"])) * (DN.SHIVER * min(wd, 1.3)), None
 
 
 def gear(name, s, home, r, wd):

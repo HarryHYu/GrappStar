@@ -182,7 +182,7 @@ def front(name,meta,body,tit):
 {ask(name)}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('table-test','Test it on your table'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('help.html#press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('alarm','The alarm study')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n if "#" in n else n+".html"}">{t}</a>' for n,t in [('index','Home'),('table-test','Test it on your table'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('data','Open data'),('help.html#press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('alarm','The alarm study')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>{LOOPS}</script>

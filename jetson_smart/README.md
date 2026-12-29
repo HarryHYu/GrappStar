@@ -5,7 +5,7 @@
 - **New:** [stuck_alarm_kit](stuck_alarm_kit/README.md): the same alarm for anybody's rover, one Python file or one Arduino file, two numbers in. Threshold chosen on real records of another robot (12 of 18 dig-ins called in time); never on a rover of ours.
 - **Also new:** [ground_scanner](ground_scanner/README.md) lays green, yellow and red squares on the ground in the webcam picture. A guess from colour and outlines. Ten minute try: [TRY_IT.md](ground_scanner/TRY_IT.md).
 - **What is old:** nothing, all of December 2026.
-- **Where to begin:** [HOW_TO.md](HOW_TO.md), five minutes, with a Jetson and a webcam. Without them read [REAL_SLIP.md](REAL_SLIP.md).
+- **Where to begin:** never typed a command? [TONIGHT.md](TONIGHT.md): eight steps to copy, 20 minutes. Else [HOW_TO.md](HOW_TO.md), five minutes, with a Jetson and a webcam. Without them read [REAL_SLIP.md](REAL_SLIP.md).
 
 **First, about the warning "digging in": don't rely on it.** On real recordings of a big robot that really got stuck, with real pictures, it came in time in **1 of 8** cases. With the true speed in place of the camera: 10 of 18. On dig-ins that we made up ourselves it looked much better: slow ones (4 to 8 seconds) were warned at least 2 seconds ahead in 58 of 66 runs. Fast ones (1 to 2 seconds) in none of 71. **Believe the real ones.** Everything about it: [REAL_SLIP.md](REAL_SLIP.md).
 

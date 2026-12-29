@@ -115,6 +115,7 @@ The sums and their weak points are in the [report](report/GrappStar_Report.md). 
 
 - **Resettable Land Anchor Launcher (2025),** a university team working with NASA ([paper](https://doi.org/10.1109/ICRA55743.2025.11128100)). A spring launcher on a small rover
   throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** 75 N on average (five level pulls, 58 to 90 N; each is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it), in dry unprepared beach sand. In dry sand that is far better than our calculated 6 N.
+- **Anchoring device, Germany 1986** ([patent DE 36 17 566](https://patents.google.com/patent/DE3617566A1/en), expired). The closest one: a vehicle that cannot climb a river bank throws an anchor on a rope, legs stand it up, a screw is driven in by a powder charge, and the winch pulls the vehicle up.
 - **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in. The application was abandoned.
 - **Rocket thrown ground anchor for armoured vehicles** ([US patent 3,828,497, 1974](https://patents.google.com/patent/US3828497A/en), expired). It rights itself when the line is pulled and digs in, and the vehicle winches itself out.
 

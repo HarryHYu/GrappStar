@@ -1,9 +1,10 @@
 """The pages for paper.   python sheet.py     (needs reportlab, pillow, Liberation Sans; run pictures.py first)
 classroom_sheet.pdf, how_it_goes_together.pdf, draw_your_own_card.pdf, teacher_answers.pdf,
-lesson_45_minutes.pdf (teacher), lesson_student_page.pdf"""
+lesson_45_minutes.pdf (teacher; page 4 is the card rover's cutting sheet), lesson_student_page.pdf"""
 import io, os
 from PIL import Image
 from reportlab.lib.pagesizes import A4, landscape
+import no_printer
 from reportlab.lib.units import mm
 from reportlab.lib.utils import simpleSplit
 from reportlab.lib.utils import ImageReader
@@ -191,7 +192,8 @@ PLAN = [
 def lesson():
     c = new("lesson_45_minutes.pdf", "45 minutes: where to pull")
     y = flow(c, H - M - 16, "45 minutes: where should a stuck rover pull from?", 17, True, after=4)
-    y = flow(c, y, "For students of 12 and older. No class has tried it and nothing is printed yet: every number is by our sums.", after=8)
+    y = flow(c, y, "For students of 12 and older. No class has tried it and nothing is printed yet: every number is by our sums.", after=4)
+    y = flow(c, y, "No 3D printer: page 3. A rover from card in 20 minutes; the same lesson and the same table.", 10, True, after=8)
     for when, what, how in PLAN:
         flow(c, y, when, 10, True, M, 50); flow(c, y, what, 10, True, M + 52, 88)
         y = flow(c, y, how, 10, False, M + 142, W - 2 * M - 142, after=9)
@@ -215,7 +217,29 @@ def lesson():
     y = flow(c, y, "For a level thread both happen at once when A x (h - 1.8 cm) = 65 g x 3.4 cm; 1.8 cm is the height of the axle. So h = 1.8 + 221 / A. For A = 110 g: h = 3.8 cm. A stronger anchor needs a LOWER thread. Students check with their own A; 'it depends on the anchor' is already a good answer.", after=5)
     y = flow(c, y - 6, "If the class numbers are different", 14, True, after=4)
     y = flow(c, y, "By our sums a sloppy group still reads 20 to 50 g high and 115 g or more low: at least twice as much. The anchor may well be half or double. If an anchor holds less than 50 g, push it one ring deeper.", after=5)
-    assert y > M, y; c.showPage(); c.save()
+    y = flow(c, y - 6, "Where it sits in the NSW Science 7-10 Syllabus (2023), taught from 2026", 14, True, after=4)
+    for t in ("Stage 5 outcomes it touches: SC5-WS-04 'follows a planned procedure to undertake safe, ethical, valid and reliable investigations'; SC5-WS-06 'analyses data from investigations to identify trends, patterns and relationships, and draws conclusions'.",
+              "The levers are in STAGE 4, not Stage 5: SC4-FOR-01 'describes the effects of forces in everyday contexts', and the content 'Investigate how simple machines, such as levers and pulleys, are used to change the magnitude of force needed when performing a task'.",
+              "We did not find 'moment', 'torque' or 'fair test' on the pages we opened: in a Stage 5 class say lever and valid investigation. We did not check which school years each stage covers, nor the other focus areas.",
+              "curriculum.nsw.edu.au/learning-areas/science/science-7-10-2023  (pages: outcomes, and content of Stage 4 Forces), read 29 December 2026."):
+        y = flow(c, y, t, after=4)
+    assert y > M, y; c.showPage()
+    y = flow(c, H - M - 16, "No printer: a rover from card, 20 minutes, a group of three", 15, True, after=6)
+    y = flow(c, y, "Costs nothing: a cereal box, the sheet on page 4 printed on paper at 100 %, 2 pencils, sewing thread, a drawing pin, tape, glue, scissors, a paper cup, about 40 coins of ONE kind. For the anchor, a lunch box of dry sand or rice. The times are our guess.", after=8)
+    for when, t in (("0 - 3", "Glue the sheet onto the flat of a cereal box. One sheet makes two rovers and two anchors."),
+                    ("3 - 11", "Cut out one strip and one anchor (solid lines). On the strip cut three sides of the small flap."),
+                    ("11 - 16", "Fold on the dashed lines: mast up, slope back and down, tape the end onto the base. Fold the small flap DOWN. Fold the anchor double and glue it."),
+                    ("16 - 20", "Prick the holes with the pin (never towards a hand). Tape 6 coins on the two circles, in two piles of 3. Tape one pencil to the table at both ends; set the rover on it with the flap just behind it. Lay the loose pencil under the back.")):
+        flow(c, y, when, 10, True, M, 50); y = flow(c, y, t, 10, False, M + 52, W - 2 * M - 52, after=7)
+    y = flow(c, y - 4, "Then the lesson as on page 1, with these changes", 12, True, after=4)
+    for t in ("Thread from the HIGH hole, then the LOW hole, over the table edge, 10 to 30 cm ahead. No matchboxes: the flap holds the rover. It has lifted when the loose pencil moves freely. Three people: the Watcher also writes.",
+              "Expect about: high 5 coins with the cup, low about 30 (write 'more than 30'). The cargo is coins too, so these counts hardly depend on which coin you use.",
+              "By our sums, sloppy building still gives: high 5 to 11 coins, low 22 or more. In one group the low line needs at least 3.6 times the high one. Across the whole class, the lowest LOW is still 1.9 times the highest HIGH.",
+              "Turning point (question 5): h = 0.4 cm + 45 / A, where A is what your anchor holds, counted in coins. A = 22 gives 2.4 cm. Use this instead of the numbers on the students' page.",
+              "The two mistakes here: the front pencil is not taped, so the rover drags it along; or the flap is not behind the pencil, so the rover slides off."):
+        y = flow(c, y, "-  " + t, after=5)
+    assert y > M, y; c.showPage()
+    no_printer.sheet(c); c.save()
 
 def student():
     c = new("lesson_student_page.pdf", "Where should a stuck rover pull from?")
@@ -226,11 +250,11 @@ def student():
     y = flow(c, y, "because ______________________________________________________________", 11, after=10)
     y = flow(c, y, "2.  Measure.  One coin = ______ g      The cup = ______ g", 12, True, after=6)
     y = boxes(c, y, [("coins in the cup", "try 1", "try 2", "try 3", "middle one", "in grams with cup"),
-                     ("HIGH bar: back lifts", "", "", "", "", ""), ("LOW bar: back lifts", "", "", "", "", ""), ("flat plate: leans", "", "", "", "", "")],
+                     ("HIGH line: back lifts", "", "", "", "", ""), ("LOW line: back lifts", "", "", "", "", ""), ("flat plate: leans", "", "", "", "", "")],
               [133, 58, 58, 58, 80, 128], 10, 24)
     y = flow(c, y - 6, "grams = coins x grams of one coin + the cup", 10, after=10)
     y = flow(c, y, "3.  What moves first? (compare your grams)", 12, True, after=6)
-    for t in ("With the HIGH bar the  back lifts  /  anchor moves  first.", "With the LOW bar the  back lifts  /  anchor moves  first."):
+    for t in ("With the HIGH line the  back lifts  /  anchor moves  first.", "With the LOW line the  back lifts  /  anchor moves  first."):
         y = flow(c, y, t, 11, after=6)
     y = flow(c, y - 4, "4.  Why? Use the word lever.", 12, True, after=14)
     for _ in range(3): c.line(M, y, W - M, y); y -= 22

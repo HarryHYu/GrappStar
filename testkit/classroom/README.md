@@ -55,6 +55,10 @@ All are over 32 mm; the closest is the catch at 33.3 mm. Wheels are 35 mm, the h
 
 **Age: meant for students of 12 and older, not a toy for children under three** (a snapped bar, axle, shaft or mast tip can be a small part; not tested to any toy standard). The thread is 1 m long.
 
+## No printer
+
+The same lesson with a rover from card: page 3 of the lesson, cutting sheet [no_printer_sheet.pdf](no_printer_sheet.pdf) (A4, print at 100 %, two groups). `no_printer.py` draws it and plays the measurements through (`no_printer_check.txt`). By our sums only; nobody has built one.
+
 ## Every part
 
 ![every part](pictures/every_part.webp)
@@ -81,4 +85,5 @@ Nothing is printed. That the clicks are neither too stiff nor too loose, that th
     python make.py --dump parts.npz       # then, with a Python that has Blender:  python render.py parts.npz TMPDIR
     python pictures.py TMPDIR             # pictures/*.webp
     python lesson_check.py                # lesson_check.txt
-    python sheet.py                       # the six .pdf                (reportlab, pillow, Liberation Sans)
+    python no_printer.py                  # the cutting sheet and its sums
+    python sheet.py                       # the other .pdf                (reportlab, pillow, Liberation Sans)

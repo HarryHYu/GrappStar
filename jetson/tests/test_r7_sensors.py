@@ -138,3 +138,35 @@ def test_no_target_from_a_picture_that_stands_still(tmp_path):
     assert not a.act_target_auto()["ok"] and a.target is None
     cam._handle(Frame(img=img[::-1].copy(), t=now, idx=200), now=now)      # it lives again
     assert a.act_target_click(0.5, 0.9)["ok"]
+
+
+# ---------------------------------------------------------------- a target without a distance
+
+@pytest.mark.parametrize("rng", [None, 0, float("nan")])
+def test_a_target_without_a_distance_is_not_in_place(rng):
+    """AIM says "tap the target again". The tap lands on the sky: no distance. The card then said "The rover stands right
+    for this target"."""
+    from grappstar.mission import placement
+    assert "tap" in placement({"ok": False, "range_m": rng, "bearing_deg": None}, 4.8, 0.6)
+    assert placement({"range_m": 4.8, "bearing_deg": 0.0}, 4.8, 0.6) == ""
+
+
+def test_aim_after_a_tap_on_the_sky(tmp_path):
+    from mission_harness import Rig
+    r = Rig(tmp_path, target=(9.0, 0.0))
+    try:
+        texts = []
+
+        def place(p):
+            texts.append(p.text)
+            if len(texts) == 1:
+                r.target = {"ok": False, "range_m": None, "bearing_deg": None, "msg": "above the horizon", "t": time.time()}
+                t_end = time.time() + 1.0
+                while time.time() < t_end and r.m.prompt is not None and r.m.prompt.id == p.id:
+                    time.sleep(0.01)
+            return p.choices[0]
+        r.policy = {"Rover in place": place}
+        r.m.aim()
+        assert len(texts) == 2 and "stands right" not in texts[1], texts
+    finally:
+        r.close()

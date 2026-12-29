@@ -20,7 +20,7 @@ button.on,button.go{background:var(--o);border-color:var(--o);color:#1b0d06}
 main{max-width:1100px;margin:0 auto;padding:10px;display:grid;gap:10px;grid-template-columns:1fr}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
 #scene{position:sticky;top:0;z-index:3;padding:6px}
-canvas{width:100%;height:30vh;height:30svh;min-height:170px;display:block;border-radius:10px}
+canvas{width:100%;display:block;border-radius:10px}#c{height:30vh;height:30svh;min-height:170px}
 #presets{margin-bottom:4px}#presets button{flex:1 1 44%;padding:6px 4px;font-size:14px}
 .big{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .big b{font-size:64px;line-height:1;color:var(--o);font-variant-numeric:tabular-nums}
@@ -38,11 +38,13 @@ select{width:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:4px 0}
 table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid var(--line);padding:3px 4px;text-align:left}
+#rule{max-width:1080px;margin:0 auto 14px;scroll-margin-top:8px}@media(max-width:1100px){#rule{margin:0 10px 14px}}
+#rule h2{font-size:19px;text-transform:uppercase}#r{height:250px;margin:8px 0}#rsay{font-weight:700;min-height:2.8em}
 #quiz{display:none}.quiz #quiz{display:block}
 .quiz .answer{display:none}.quiz.open .answer{display:block}
 .quiz #controls input,.quiz #controls select,.quiz #controls button{pointer-events:none;opacity:.8}
 @media(max-width:819px){header{padding:6px 10px}h1{font-size:16px}header button{min-height:32px;padding:3px 10px}#caption{display:none}main.quiz>section{order:3}main.quiz>#scene{order:0}main.quiz>#quiz{order:1}main.quiz>#answer{order:2}}
-@media(min-width:820px){main{grid-template-columns:1.35fr 1fr;align-items:start}canvas{height:34vh;min-height:250px}#controls{grid-row:span 3}}
+@media(min-width:820px){main{grid-template-columns:1.35fr 1fr;align-items:start}#c{height:34vh;min-height:250px}#controls{grid-row:span 3}}
 </style>
 </head>
 <body>
@@ -56,6 +58,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 <label for="depth">How deep it sits <output id="o_depth"></output></label><input type="range" id="depth" min="3" max="15" step="1">
 <label for="slope">Slope, uphill to the anchor <output id="o_slope"></output></label><input type="range" id="slope" min="0" max="20" step="1">
 <label for="rope">Rope leaves the rover at <output id="o_rope"></output></label><input type="range" id="rope" min="5" max="60" step="1">
+<p class="small"><a href="#rule" style="color:var(--o)">Why does the rope height matter? See the rope rule ↓</a></p>
 <label for="anchor">Anchor</label><select id="anchor"></select><p class="small" id="anote"></p>
 <label>Wheels helping</label><div class="row"><button id="wYes">Yes, turning slowly</button><button id="wNo">No, they stand still</button></div>
 </section>
@@ -78,6 +81,16 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 </details>
 </section>
 </main>
+<section id="rule" aria-label="The rope rule">
+<h2>The rope rule</h2>
+<p>Raise the rope, then pull harder. Watch the rear wheels.</p>
+<canvas id="r" role="img" aria-label="A rover from the side. When the pull passes the tipping limit, its rear wheels lift."></canvas>
+<p id="rsay" role="status"></p>
+<label for="rrope">Rope height <output id="o_rrope"></output></label><input type="range" id="rrope" min="5" max="60" step="1">
+<label for="rpull">Pull on the rope <output id="o_rpull"></output></label><input type="range" id="rpull" min="0" max="100" step="1" value="40">
+<p class="small">Tipping pull = weight × (distance from the front axle to the balance point) / (height of the rope above the ground the wheels stand on). Here the balance point is in the middle. At one third of the wheelbase the rover stands a pull of one and a half times its weight. Rover weight as set above.</p>
+<p><a href="teachers.html" style="color:var(--o)">For teachers: three tasks, 20 minutes</a></p>
+</section>
 <script>
 "use strict";
 (() => {
@@ -161,7 +174,7 @@ KEYS.forEach(k => $("anchor").add(new Option(ANCHORS[k].name, k)));
 $("tab").innerHTML = "<tr><th>Anchor</th>" + GROUNDS.map(g => `<th>${g[0]}</th>`).join("") + "<th>Set, kg</th></tr>" + KEYS.map(k => `<tr><th>${ANCHORS[k].name}</th>${ANCHORS[k].hold.map(v => `<td>${v ?? "nobody knows"}</td>`).join("")}<td>${ANCHORS[k].kg[1] ? [...new Set(ANCHORS[k].kg)].join(" to ") : "not counted"}</td></tr>`).join("");
 const depthWord = d => d <= .5 ? "a little" : d < .95 ? "well in" : d <= 1.05 ? "up to the axles" : "belly drags";
 function show(chain) {
-  CHAIN = chain === true;
+  CHAIN = chain === true; ruleText();
   $("kg").value = kgIndex(S.kg); $("ground").value = S.ground; $("depth").value = Math.round(S.depth * 10); $("slope").value = S.slope; $("rope").value = S.rope; $("anchor").value = S.anchor;
   $("o_kg").textContent = `${S.kg} kg`; $("o_depth").textContent = depthWord(S.depth); $("o_slope").textContent = `${S.slope}°`; $("o_rope").textContent = `${S.rope} cm high`;
   PRESETS.forEach((p, i) => $("p" + i).classList.toggle("on", Object.keys(p).every(k => p[k] === S[k]))); $("p3").classList.remove("on"); $("wYes").classList.toggle("on", S.wheels); $("wNo").classList.toggle("on", !S.wheels);
@@ -288,7 +301,55 @@ function drawAnchor(a, x, y, u, flip) {
   else { poly(P([[-24, -12], [2, -9], [2, -3], [-24, -5]]), "#6d666a"); poly(P([[-2, -10], [34, -6], [30, 1], [-2, 0]]), "#9aa3ae"); poly(P([[-2, -10], [34, -6], [20, -5]]), "#d8dee6"); }
   cx.restore();
 }
-const frame = now => { draw(now); $("caption").textContent = !quiz && !CHAIN && RES && pick >= 0 && !notStuck(RES) ? `Showing case ${pick + 1} of 100: ${NAME[RES.cases[pick].res]}. It needs ${N0(RES.cases[pick].need)} N; anchor ${N0(RES.cases[pick].hold)} N, tipping at ${N0(RES.cases[pick].tip)} N. Tap a dot for another one.` : ""; requestAnimationFrame(frame); };
+const frame = now => { draw(now); $("caption").textContent = !quiz && !CHAIN && RES && pick >= 0 && !notStuck(RES) ? `Showing case ${pick + 1} of 100: ${NAME[RES.cases[pick].res]}. It needs ${N0(RES.cases[pick].need)} N; anchor ${N0(RES.cases[pick].hold)} N, tipping at ${N0(RES.cases[pick].tip)} N. Tap a dot for another one.` : ""; drawRule(); requestAnimationFrame(frame); };
+
+/* ---------- the rope rule ---------- */
+const rv = $("r"), rx2 = rv.getContext("2d");
+let angle = 0;
+const rule = () => {
+  const L = .3 * (S.kg / 5) ** (1 / 3), h = S.rope / 100, W = S.kg * GROUNDS[S.ground][1], pull = +$("rpull").value / 100 * 2 * W, tip = W * (L / 2) / h;
+  return { L, h, W, pull, tip };
+};
+const cm = m => Math.round(m * 100);
+function ruleText() {
+  const { L, h, pull, tip, W } = rule();
+  $("rrope").value = S.rope; $("o_rrope").textContent = `${S.rope} cm`; $("o_rpull").textContent = `${N0(pull)} N`;
+  $("rsay").textContent = pull > tip ? `The rear wheels lift: ${N0(pull)} N is more than the tipping pull of ${N0(tip)} N.`
+    : `All wheels down. This ${S.kg} kg rover tips at ${N0(tip)} N (${N0(W)} N × ${cm(L / 2)} cm / ${cm(h)} cm).`;
+}
+function drawRule() {
+  const Wd = rv.clientWidth, H = rv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (!Wd || !H) return;                              // hidden while the visitor guesses
+  if (rv.width !== Wd * dpr || rv.height !== H * dpr) { rv.width = Wd * dpr; rv.height = H * dpr; }
+  const { L, h, pull, tip } = rule(), g = rx2;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#14171d"; g.fillRect(0, 0, Wd, H);
+  const ground = H - 28, m = Math.min(Wd * .42 / L, (H - 46) / .64), Lp = L * m, wr = Lp * .17, front = Math.max(Wd * .42, Lp + wr + 14), rear = front - Lp;
+  const want = pull > tip ? Math.min(.75, .1 + (pull / tip - 1) * .9) : 0; angle += (want - angle) * .12;
+  g.fillStyle = GROUNDS[S.ground][6]; g.fillRect(0, ground, Wd, H - ground);
+  // the line to stay under
+  const third = ground - L / 3 * m; g.setLineDash([8, 6]); g.strokeStyle = "#3ddc84"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, third); g.lineTo(Wd, third); g.stroke(); g.setLineDash([]);
+  const hy = ground - h * m, ax = Wd - 26;
+  // the rover, turned round the point where the front wheel stands
+  g.save(); g.translate(front, ground); g.rotate(angle);
+  const X = x => x - front, Y = y => y - ground, shape = (pts, col) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.closePath(); g.fillStyle = col; g.fill(); };
+  const ball = (x, y, r, col) => { g.beginPath(); g.arc(X(x), Y(y), r, 0, 7); g.fillStyle = col; g.fill(); };
+  shape([[rear - wr, ground - wr * 1.2], [rear, ground - wr * 2.4], [front, ground - wr * 2.4], [front + wr * 1.2, ground - wr * 1.6], [front + wr * .6, ground - wr], [rear - wr * .6, ground - wr]], "#4a4248");
+  for (const x of [rear, front]) { ball(x, ground - wr, wr, "#2a2526"); ball(x, ground - wr, wr * .4, "#a59fa8"); }
+  const mid = (rear + front) / 2; ball(mid, ground - wr * 1.7, 5, "#f7ead7"); ball(mid, ground - wr * 1.7, 2, "#0d0b0c");
+  const ex = front - Lp * .12; shape([[ex - 7, ground - wr * 2.3], [ex - 2, hy], [ex + 2, hy], [ex + 7, ground - wr * 2.3]], "#2f6fe0"); ball(ex, hy, 5, "#2f6fe0");
+  g.restore();
+  // the rope from the eye, wherever it has gone, level to the anchor
+  const c = Math.cos(angle), sn = Math.sin(angle), dx = front - Lp * .12 - front, dy = hy - ground, px = front + c * dx - sn * dy, py = ground + sn * dx + c * dy;
+  g.strokeStyle = "#E8622C"; g.lineWidth = 3; g.beginPath(); g.moveTo(px, py); g.lineTo(ax, hy); g.stroke();
+  g.fillStyle = "#9aa3ae"; g.fillRect(ax - 3, Math.min(hy, ground) - 6, 7, ground - Math.min(hy, ground) + 18);
+  const len = 16 + Math.min(1, pull / (2 * rule().W)) * 46, mx = (px + ax) / 2, my = Math.min(py, hy) - 28;
+  if (pull > 0) { g.fillStyle = "#E8622C"; g.fillRect(mx - len / 2, my - 2, len, 5); g.beginPath(); g.moveTo(mx + len / 2 + 11, my); g.lineTo(mx + len / 2 - 1, my - 8); g.lineTo(mx + len / 2 - 1, my + 9); g.fill(); }
+  g.font = "700 12px system-ui,sans-serif"; g.lineWidth = 4; g.strokeStyle = "#14171d"; g.textAlign = "right"; g.fillStyle = "#3ddc84";
+  g.strokeText("keep the rope below this", Wd - 8, third - 6); g.fillText("keep the rope below this", Wd - 8, third - 6);
+  g.textAlign = "left"; g.fillStyle = "#f7ead7"; g.fillText(`⅓ of the wheelbase = ${cm(L / 3)} cm`, 8, H - 9);
+}
+$("rrope").oninput = e => { S.rope = +e.target.value; show(); };
+$("rpull").oninput = ruleText;
 
 /* ---------- your turn ---------- */
 function randomCase() {
@@ -321,7 +382,7 @@ let saved = null;
 function mode(q) {
   if (!!quiz === q) return;
   if (q) { saved = { ...S }; quiz = { round: 1, score: 0 }; } else { quiz = null; S = saved; }
-  $("main").classList.toggle("quiz", q); $("main").classList.remove("open"); $("mQuiz").classList.toggle("on", q); $("mExplore").classList.toggle("on", !q);
+  $("main").classList.toggle("quiz", q); $("rule").hidden = q; $("main").classList.remove("open"); $("mQuiz").classList.toggle("on", q); $("mExplore").classList.toggle("on", !q);
   if (q) round(); else show();
 }
 $("mQuiz").onclick = () => mode(true); $("mExplore").onclick = () => mode(false);

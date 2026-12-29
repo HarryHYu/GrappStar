@@ -25,8 +25,7 @@ if __name__ == "__main__":
         for kg in K.KG:
             w = K.stuck(kg, g, n, np.random.default_rng([77, kg, list(K.GROUND).index(g)]))
             for size in K.SIZE[:4]:
-                _, t, F, B = K.pull(w, size); lo, hi = K.KIT[size]; m = lo+(hi-lo)*w["um"]; W = (kg+m)*w["g"]; L = .3*(kg/5)**(1/3); c, s = np.cos(w["b"]), np.sin(w["b"]); tip = W*(.5*L*c+.35*L*s)/(w["uh"]*L)
-                hold = np.where(w["usit"] < .85, size*np.exp(.4*w["zh"]), .1*size)
+                _, t, F, B = K.pull(w, size); hold, tip, m, W = w["parts"]; tip = tip/w["q"]["tipping"]; L = .3*(kg/5)**(1/3); c, s = np.cos(w["b"]), np.sin(w["b"])
                 for i in np.flatnonzero(F >= 0): J.append((len(J), float(B[i]), float(min(B[i], W[i]*(.1*c[i]+s[i]))), float(tip[i]), float(hold[i]), 1.25*size, L)); quick.append(bool(t[i])); tag.append((g, size))
     with Pool(2) as p: R = p.map(play, J, chunksize=50)
     y = np.array([r[0] for r in R]); q = np.array(quick); out = np.array([r[1] for r in R]); o = [f"{len(J)} rescues played step by step in the yard, rope and turning wheels, anchor not too heavy for the rover. Of 100: free by the quick sum | free in the yard | anchor torn out in the yard"]

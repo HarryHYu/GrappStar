@@ -60,3 +60,18 @@ Of 100 stuck rovers: how many does the anchor free (rope and slowly turning whee
 ## Changed after the first run
 
 1. **Tipping on a slope: plus, not minus.** The first version said 0.5 L cos b - 0.35 L sin b. The writer of the second program saw that the rope tips the rover over its uphill wheels, so the slope holds it back. The project's own tipping sum says the same (`jetson_smart/smart_rover/pull.py`: 27 N on the level, 39 N at 20 degrees). It lifts the means by 0 to 2 of 100.
+2. **After the attack on the inputs ([ATTACK.md](ATTACK.md), sources there), all in both programs:**
+
+| Input | First | Now | Why |
+|---|---|---|---|
+| Set of 1000 N | 4 to 10 kg | **5 to 12, in mud 6 to 14** | a scoop anchor held 137 to 164 N per kg in soft mud (M) |
+| Set of 200 N and 75 N in mud | 1.5 to 4, 0.8 to 2.0 kg | **2 to 5, 1.0 to 2.5** | the same |
+| Rover carries | half of its weight | **a third**, half as second look | makers rate the WHOLE load at 0.40 to 0.77; something must be left for the real job |
+| Anchor sits | 85 of 100 everywhere | **85 in dry sand, 70 elsewhere** | 20 of 20 in dry sand (M), elsewhere nothing found |
+| Scatter of the hold | exp(0.4 z) | **exp(0.55 z)** | repeated pulls of 12 anchors (M) |
+| Own push T | moist 0.14 to 0.30, garden 0.15 to 0.40, mud 0.05 to 0.25 | **0.14 to 0.45, 0.10 to 0.40, 0 to 0.40** | wheels measured by others |
+| Backing out k | 0.5 to 1.0 | **0.6 to 1.1** | second pass 0.85, not dug in (M) |
+| Lever of tipping | height of the rope | **+ 0.6 x d x wheel radius**, radius 0.06 m x (M/5)^0.29 | the sand holds the wheels under the surface |
+| Hold uphill | the same as on the level | **x (1 - tan b / tan 35 deg)** | soil that already leans down holds less (G). Added by me because the one real machine, a 75 N set, brought its rover only from 15 to 17 degrees before the ground at the anchor gave way |
+
+Not in the sum: small anchors need 0.6 to 3 m of dragging until they hold (M). With 4 to 5 m of rope that is enough once, not twice. The wheels get one try backwards and the anchor one try forwards.

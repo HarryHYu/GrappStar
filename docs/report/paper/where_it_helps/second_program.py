@@ -1,4 +1,5 @@
-"""Second, independent program, written from INPUTS.md only. One case at a time."""
+"""Second, independent program, written from INPUTS.md only. One case at a time.
+The changes 1 and 2 at the end of INPUTS.md were put in afterwards by the writer of the first program, line by line in this other style."""
 import csv, math, sys
 from multiprocessing import Pool
 import numpy as np
@@ -7,13 +8,14 @@ KG = [2, 3, 5, 7, 10, 15, 20, 30, 45, 60]
 #            s1 (mid, low, high)  d1 (mid, low, high)  T low, high   g   d1 grows for small rovers
 GROUND = {
     "dry sand":    ((1.3, .5, 2.3), (.65, .3, 1.2),  (.09, .35), 9.81, False),
-    "moist sand":  ((1.0, .5, 2.0), (.50, .25, 1.0), (.14, .30), 9.81, False),
-    "garden soil": ((0.9, .4, 1.8), (.55, .25, 1.1), (.15, .40), 9.81, False),
-    "mud":         ((1.0, .5, 2.0), (.80, .4, 1.6),  (.05, .25), 9.81, True),
+    "moist sand":  ((1.0, .5, 2.0), (.50, .25, 1.0), (.14, .45), 9.81, False),
+    "garden soil": ((0.9, .4, 1.8), (.55, .25, 1.1), (.10, .40), 9.81, False),
+    "mud":         ((1.0, .5, 2.0), (.80, .4, 1.6),  (0., .40), 9.81, True),
     "Moon dust":   ((1.3, .5, 2.3), (.65, .3, 1.2),  (.09, .35), 1.62, False)}
-ANCHOR = {6: (.4, .8), 40: (.8, 1.5), 75: (.8, 2.0), 200: (1.5, 4.), 1000: (4., 10.)}
-LOOKS = {"base": (None, .5), "rope 0.55 m up": (.55, .5), "limit one third": (None, 1/3),
-         "no limit": (None, 1e9), "CHECK: the first, wrong sign in tipping": (None, .5)}
+ANCHOR = {6: (.4, .8), 40: (.8, 1.5), 75: (.8, 2.0), 200: (1.5, 4.), 1000: (5., 12.)}
+ANCHOR_MUD = {6: (.4, .8), 40: (.8, 1.5), 75: (1., 2.5), 200: (2., 5.), 1000: (6., 14.)}
+LOOKS = {"base": (None, 1/3), "rope 0.55 m up": (.55, 1/3), "limit one half": (None, .5),
+         "no limit": (None, 1e9), "CHECK: the first, wrong sign in tipping": (None, 1/3)}
 
 
 def spread(mid, low, high, z):
@@ -34,8 +36,8 @@ def draw(r):
     c["b"] = math.radians(r.uniform(0, 2) if r.random() < .5 else r.uniform(2, 20))
     c["dead"] = r.random() < .15
     c["zs"], c["zd"] = r.normal(), r.normal()
-    c["d0"], c["uT"], c["k"], c["h"] = r.uniform(.05, .20), r.random(), r.uniform(.5, 1), r.uniform(.15, .5)
-    c["anchors"] = {a: (r.uniform(*ANCHOR[a]), r.normal(), r.random() < .85) for a in ANCHOR}
+    c["d0"], c["uT"], c["k"], c["h"] = r.uniform(.05, .20), r.random(), r.uniform(.6, 1.1), r.uniform(.15, .5)
+    c["anchors"] = {a: (r.random(), r.normal(), r.random()) for a in ANCHOR}
     return c
 
 
@@ -57,12 +59,17 @@ def play(ground, M, c, talk=False):
     L = .30 * (M/5)**(1/3)
     out = {}
     for look, (height, carry) in LOOKS.items():
-        for a, (m, z, sits) in c["anchors"].items():
+        for a, (um, z, usit) in c["anchors"].items():
+            lo, hi = (ANCHOR_MUD if ground == "mud" else ANCHOR)[a]
+            m = lo + (hi - lo)*um
+            sits = usit < (.85 if ground == "dry sand" else .70)
             W = (M + m) * g
             need_rope = W * (S*cb + sb)
             need_both = need_rope if c["dead"] else min(need_rope, W * (x*cb + sb))
-            hold = a * math.exp(.4*z) if sits else .1*a
+            hold = a * math.exp(.55*z) if sits else .1*a
+            hold = hold * (1 - math.tan(c["b"])/math.tan(math.radians(35)))
             h = c["h"]*L if height is None else height
+            h = h + .6 * c["d"] * .06*(M/5)**.29
             sign = -1 if look.startswith("CHECK") else 1
             tip = W * (.5*L*cb + sign*.35*L*sb) / h * 2/3
             can = min(hold, 1.25*a, tip)
@@ -95,7 +102,7 @@ def box(job):
 
 
 def checks():
-    q = {a: ((lo+hi)/2, 0., True) for a, (lo, hi) in ANCHOR.items()}
+    q = {a: (.5, 0., 0.) for a in ANCHOR}
     base = dict(d=1., b=0., dead=False, zs=0., zd=0., d0=.1, uT=.5, k=.75, h=.3, anchors=q)
     for name, g, M, ch in [
         ("1 dry sand 5 kg, axles, level, all middles", "dry sand", 5, {}),
@@ -103,7 +110,7 @@ def checks():
         ("3 mud 20 kg, d=0.65, zs=1.645, zd=-1.645, b=5 deg, dead", "mud", 20,
          dict(d=.65, zs=1.645, zd=-1.645, b=math.radians(5), dead=True)),
         ("4 Moon dust 10 kg, axles, 40 N does not sit", "Moon dust", 10,
-         dict(anchors={**q, 40: (1.15, 0., False)})),
+         dict(anchors={**q, 40: (.5, 0., 1.)})),
         ("5 garden soil 30 kg, d=0.3, b=15 deg, T=0.15: backs out", "garden soil", 30,
          dict(d=.3, b=math.radians(15), uT=0.)),
         ("6 moist sand, d=0.3, level: not stuck", "moist sand", 5, dict(d=.3))]:

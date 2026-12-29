@@ -1,0 +1,41 @@
+TWO PROGRAMS, all 250 boxes, difference in points of 100: mean / largest
+  wheels_only              -0.00 / 1.8
+  rope_only                +0.02 / 1.6
+  rope_and_wheels          +0.07 / 1.9
+  only_because_of_anchor   +0.06 / 1.6
+
+WHAT HAPPENS TO 100 STUCK ROVERS (rope and turning wheels), asked in this order: backs out alone | anchor set too heavy to carry | anchor does not sit | it would tip | anchor holds too little | FREE because of the anchor
+  dry sand     5 kg,   40 N:  26 |   0 |  11 |  28 |  12 |  22
+  dry sand     5 kg,   75 N:  26 |  21 |   8 |  21 |   3 |  22
+  dry sand     7 kg,   75 N:  26 |   0 |  11 |  28 |   8 |  27
+  dry sand    10 kg,   75 N:  26 |   0 |  11 |  28 |  13 |  23
+  dry sand    10 kg,  200 N:  26 |  20 |   7 |  20 |   2 |  24
+  dry sand    15 kg,  200 N:  27 |   0 |  11 |  27 |   6 |  30
+  dry sand    45 kg, 1000 N:  26 |   0 |  10 |  26 |   2 |  36
+  mud          5 kg,   40 N:  19 |   0 |  24 |  28 |  11 |  17
+  mud         10 kg,   75 N:  21 |   0 |  24 |  25 |  13 |  19
+  Moon dust   10 kg,   40 N:  26 |   0 |  20 |  23 |   1 |  30
+  Moon dust   10 kg,   75 N:  26 |   0 |  17 |  23 |   0 |  34
+  dry sand     5 kg,    6 N:  26 |   0 |  11 |  29 |  32 |   2
+  dry sand    30 kg,   40 N:  27 |   0 |  11 |  26 |  34 |   3
+
+HOW FAR THE BEST BOXES MOVE when one guess is changed (all looks of helps.py but 'carries anything'): lowest, as written, highest
+  dry sand     5 kg,   40 N:   2 (15 degrees uphill), 21, 41 (level ground)
+  dry sand     5 kg,   75 N:   4 (rope 0.55 m up, as our launcher of today), 20, 35 (level ground)
+  dry sand     7 kg,   75 N:   5 (15 degrees uphill), 27, 47 (level ground)
+  dry sand    10 kg,   75 N:   2 (15 degrees uphill), 22, 42 (level ground)
+  dry sand    15 kg,  200 N:   8 (15 degrees uphill), 30, 51 (level ground)
+  dry sand    45 kg, 1000 N:  12 (thrown as today: sits in 15 of 100), 37, 56 (level ground)
+  Moon dust   10 kg,   75 N:   8 (rope 0.55 m up, as our launcher of today), 34, 55 (tipping never matters)
+
+THE ONE REAL MACHINE: a 75 N set of a university team; its rover climbed 15 degrees alone and 17 with the anchor, then the ground at the anchor gave way (measured by others). Our sum says for such a rover, steepest slope with 75 N:
+  5 kg: 30 degrees
+  10 kg: 27 degrees
+  20 kg: 23 degrees
+
+NEEDED PULL as share of the weight, wheels turning, level part of the cases only, middle (5 to 95 of 100), motors alive
+  dry sand     0.40 (0.03 to 1.45)
+  moist sand   0.30 (0.02 to 1.14)
+  garden soil  0.34 (0.02 to 1.28)
+  mud          0.48 (0.04 to 1.75)
+  Moon dust    0.40 (0.03 to 1.45)

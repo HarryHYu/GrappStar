@@ -7,6 +7,7 @@
 ## The answer
 
 1. **Warn early and drive straight back out. That is the cheapest rescue: 0 grams, about 30 hours of work, 29 of 100 (our guesses) or 12 of 100 (grain simulation).**
+   *Added after a referee read it:* 15 (set 1) or 6 (set 2) of these only had to reverse and needed no alarm. Of 100 rovers that need **more** help, the alarm saves 16 or 6 and a thrown anchor after it 15 or 13 (`../note/fair.txt`). So the alarm is the cheapest part, not surely the strongest.
 2. **An anchor with a winch gets 14 to 20 more of 100 out, and only if the wheels turn slowly in the pull.** With standing wheels it is 0 to 2.
 3. **Light launcher or arm: no winner.** They change places when one guess changes. It depends on whether the arm set its anchor before exactly this hole.
 4. **Our machine of today frees 0 to 1 of 100.** With alarm and backing out it frees 30, and 29 of these come from the alarm and the wheels.

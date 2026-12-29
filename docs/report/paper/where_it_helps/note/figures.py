@@ -4,9 +4,9 @@ from matplotlib.patches import Rectangle
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H+"/../system"); from chain import rovers, play, pc, P, M
 plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 9, "hatch.linewidth": .7, "svg.fonttype": "none"}); INK = "#111111"
 # name, columns of the sum, fill, sign inside the square
-KIND = [("backs out by itself", ("backs out, also without the alarm",), "#1c5cab", "", "w"), ("backs out because of the alarm", ("backs out because of the alarm",), "#1c5cab", "o", "w"), ("pulled out with the anchor", ("anchor",), "#7ed0b8", "+", INK), ("stays out of the hole", ("stays out, safe",), "#ffe3a3", "-", INK),
-        ("lost: would tip over", ("would tip over",), "#ffffff", "/", INK), ("lost: line, blade, arm or anchor fails", ("breaks or line jams", "gives up, no anchor passed the test", "anchor does not sit", "pull too weak"), "#ffffff", "x", INK), ("lost: no anchor was set here", ("no anchor there",), "#ffffff", "", INK)]
-SHOW = [("today", "Today's machine"), ("light launcher, cocked by hand", "Light launcher, 1 throw"), ("arm, sets every 4 m", "Arm, sets every 4 m"), ("arm, camera chooses where", "Arm, camera chooses")]
+KIND = [("only had to reverse", ("backs out, also without the alarm",), "#1c5cab", "", "w"), ("reverses in time because of the alarm", ("backs out because of the alarm",), "#1c5cab", "o", "w"), ("pulled out with the anchor", ("anchor",), "#7ed0b8", "+", INK), ("stays out of the hole", ("stays out, safe",), "#ffe3a3", "-", INK),
+        ("lost: would tip over", ("would tip over",), "#ffffff", "/", INK), ("lost: line, blade, arm or anchor fails", ("breaks or line jams", "gives up, no anchor passed the test", "anchor does not sit", "pull too weak"), "#ffffff", "x", INK), ("lost: no anchor here", ("no anchor there", "stuck"), "#ffffff", "", INK)]
+SHOW = [("today", "Today's machine"), ("none", "Alarm, no anchor"), ("light launcher, cocked by hand", "Light launcher"), ("arm, sets every 4 m", "Arm, sets every 4 m"), ("arm, camera chooses where", "Arm, camera chooses")]
 
 
 def whole(v):
@@ -24,11 +24,11 @@ def squares():
     for j, two in enumerate((False, True)):
         w = rovers(40000, 1, P, two=two); y0 = 25.4-j*16.8; a.text(.6, y0+5.3, ("Set 1: our guesses", "Set 2: grain simulation")[j], rotation=90, va="center", ha="center", size=9, weight="bold")
         for i, (k, nm) in enumerate(SHOW):
-            t = pc(play(w, P, **M[k])); v = whole(np.array([sum(t.get(c, 0) for c in q[1]) for q in KIND])); x0 = 3+i*17.3
+            t = pc(play(w, P, **M[k])) if k != "none" else pc(play(w, P, "B2", (0, 0), 80., 3, True, anchor=False)); v = whole(np.array([sum(t.get(c, 0) for c in q[1]) for q in KIND])); x0 = 3+i*13.9
             for n, g in enumerate(np.repeat(np.arange(7), v)): square(a, x0+(n % 10)*1.08, y0+9.7-(n//10)*1.08, g)
-            if not j: a.text(x0, y0+13.6, nm, size=8.6, weight="bold")
+            if not j: a.text(x0, y0+13.6, nm, size=8, weight="bold")
             a.text(x0, y0+11.5, f"{v[:3].sum()} out"+(f", {v[3]} stay out" if v[3] else ""), size=9)
-    for n, q in enumerate(KIND): x, y = (3, 27.5, 47.5)[n % 3], 5.6-(n//3)*2; square(a, x, y-.4, n); a.text(x+1.5, y, q[0], size=8.4, va="center")
+    for n, q in enumerate(KIND): x, y = (3, 24, 49)[n % 3], 5.6-(n//3)*2; square(a, x, y-.4, n); a.text(x+1.5, y, q[0], size=8.4, va="center")
     [f.savefig(H+"/squares."+e, dpi=200) for e in ("svg", "png")]
 
 

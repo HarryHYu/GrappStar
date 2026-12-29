@@ -14,16 +14,18 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [drill] `docs/README_long.md` Nothing is tested.
 - [stays] `docs/README_long.md` …sh, and `. .venv/Scripts/activate` instead of `. .venv/bin/activate` (not tried on Windows).…
 - [any] `docs/report/GrappStar_Report.md` A design study of a small rover recovery system, before field tests.
+- [any] `docs/report/GrappStar_Report.md` Nothing has been thrown, drilled or pulled.
+- [drill] `docs/report/GrappStar_Report.md` nobody has tried one drill yet
+- [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances (section 8).
 - [stays] `docs/report/GrappStar_Report.md` No shot has ever been fired.
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.
 - [stays] `docs/report/GrappStar_Report.md` So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation.
-- [stays] `docs/report/GrappStar_Report.md` …All calculated from guesses, nothing tested. ## Summary **The answer today: most likely, build none of our machin…
-- [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances (section 8).
-- [drill] `docs/report/GrappStar_Report.md` Nothing is tested.
-- [drill] `docs/report/GrappStar_Report.md` nobody has tried one drill yet
+- [stays] `docs/report/GrappStar_Report.md` All calculated from guesses, nothing tested. ## 1.
 - [stays] `docs/report/GrappStar_Report.md` Hollow: our designs, calculated, never tested.
+- [drill] `docs/report/GrappStar_Report.md` Nothing is tested.
 - [stays] `docs/report/GrappStar_Report.md` Not tested with a real dart.](fig/fig16_ground.png "170 mm") Program 4.7 compared its tilt with level ground.
 - [screw] `docs/report/GrappStar_Report.md` Nobody we found has measured a small turning screw in garden soil.
+- [any] `docs/report/GrappStar_Report.md` **We have not measured the stickiness of any soil**, so read 38 N as anywhere in that span.
 - [any] `docs/report/GrappStar_Report.md` Nothing of ours is measured yet.
 - [cart] `docs/report/GrappStar_Report.md` **Nobody we found has measured it on a rover that is dug in.**
 - [any] `docs/report/GrappStar_Report.md` What is untested, and known weak points **Untested:** everything in sections 7 and 8.

@@ -1,0 +1,40 @@
+light launcher with heavy nose: out 67.1, by the anchor 12.1. Today: 3.6
+
+part                                         + into today  - out of best
+alarm                                                15.5           26.4
+back straight out                                    23.1           16.0
+alarm and back out                                   52.4           36.7
+wheels turn slowly in the pull                        0.0           11.6
+pull test and new tries                              -0.5            3.1
+blade with a heavy nose, not the dart                 7.4           10.2
+rope 3 cm over the deck, not 55 cm up                 0.0            6.0
+rope 5 cm over the GROUND (added to the best)          0.0            3.7
+launcher 0.7 kg, not 6 (weight only)                  2.2            2.0
+winch 80 N, not 40                                    0.0            0.6
+
+best machine with the rope 5 cm over the ground: 70.8; arm the same 71.5; today with alarm, back out, heavy nose, low rope, test: 63.4
+
+NO ANCHOR AT ALL, alarm and back out: 55.0
+
+UNKNOWNS, low / as written / high: out in all with the light launcher | with the arm | ranking arm minus launcher
+  motors dead                                                      54 /  67 /  76  |   55 /  68 /  76  |   +1 /  +0 /  -0
+  how often the alarm comes in time                                55 /  67 /  75  |   59 /  68 /  73  |   +4 /  +0 /  -2
+  drag of a dug in rover with turning wheels                       61 /  67 /  72  |   63 /  68 /  71  |   +2 /  +0 /  -1
+  how deep it is when it stops after the alarm                     60 /  67 /  70  |   63 /  68 /  70  |   +3 /  +0 /  -1
+  blade stays whole                                                64 /  67 /  69  |   68 /  68 /  68  |   +4 /  +0 /  -2
+  own push of the wheels                                           63 /  67 /  68  |   64 /  68 /  68  |   +1 /  +0 /  +0
+  how often one try sits: nose 0.35 to 0.90, arm 0.40 to 0.95      63 /  67 /  68  |   53 /  68 /  70  |  -10 /  +0 /  +2
+  drag of the own track going back                                 65 /  67 /  70  |   65 /  68 /  71  |   -1 /  +0 /  +1
+  how much of the tipping pull may be used                         65 /  67 /  70  |   66 /  68 /  70  |   +0 /  +0 /  +1
+  what the blade holds                                             65 /  67 /  68  |   58 /  68 /  69  |   -7 /  +0 /  +1
+  line runs free                                                   66 /  67 /  68  |   68 /  68 /  68  |   +2 /  +0 /  +0
+  arm works                                                        67 /  67 /  67  |   64 /  68 /  70  |   -3 /  +0 /  +3
+  anchor was set before this place                                 67 /  67 /  67  |   64 /  68 /  69  |   -4 /  +0 /  +2
+
+BY WEIGHT, out in all / by the anchor: 
+  today                               5 kg 4/4   7 kg 4/4   10 kg 3/3
+  today + alarm + back out            5 kg 57/1   7 kg 56/1   10 kg 55/1
+  light launcher, heavy nose          5 kg 68/12   7 kg 67/12   10 kg 66/12
+  light launcher, blade as our scoop  5 kg 61/6   7 kg 60/5   10 kg 59/4
+  arm                                 5 kg 68/15   7 kg 67/15   10 kg 67/16
+  person lays it                      5 kg 71/19   7 kg 70/19   10 kg 71/20

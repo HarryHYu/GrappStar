@@ -1,0 +1,14 @@
+unknown,launcher_low,launcher,launcher_high,arm_low,arm,arm_high
+motors dead,54.0,67.1,75.9,55.2,67.5,75.7
+how often the alarm comes in time,55.2,67.1,75.2,59.2,67.5,73.3
+drag of a dug in rover with turning wheels,60.9,67.1,72.3,62.9,67.5,71.4
+how deep it is when it stops after the alarm,59.8,67.1,70.2,62.7,67.5,69.5
+blade stays whole,63.6,67.1,69.3,67.5,67.5,67.5
+own push of the wheels,62.9,67.1,68.0,64.2,67.5,68.2
+"how often one try sits: nose 0.35 to 0.90, arm 0.40 to 0.95",63.2,67.1,68.2,53.0,67.5,70.3
+drag of the own track going back,65.4,67.1,70.1,64.8,67.5,71.3
+how much of the tipping pull may be used,65.2,67.1,69.5,65.7,67.5,70.1
+what the blade holds,64.7,67.1,68.0,58.1,67.5,69.3
+line runs free,65.8,67.1,67.5,67.5,67.5,67.5
+arm works,67.1,67.1,67.1,63.9,67.5,69.7
+anchor was set before this place,67.1,67.1,67.1,63.5,67.5,68.9

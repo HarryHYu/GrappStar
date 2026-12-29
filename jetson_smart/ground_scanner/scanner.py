@@ -279,6 +279,8 @@ def which_judge(a):
     """the file that judges, or None for the colour and outline rules"""
     if a.net:
         return a.net
+    if a.fine:
+        return os.path.join(HERE, "ground_net.py")          # second learned judge: finer squares, slower (README)
     if a.rules or not hasattr(cv2, "ml") or not os.path.exists(os.path.join(HERE, "tiny_forest.yml.gz")):
         return None
     return NET
@@ -317,6 +319,7 @@ def main(argv=None):
     p.add_argument("--tilt", type=float, help="camera looks down by this many degrees")
     p.add_argument("--hfov", type=float, help="opening of the lens from left to right, degrees (standard 72)")
     p.add_argument("--net", help="a python file with classify(squares) to judge the squares")
+    p.add_argument("--fine", action="store_true", help="the second learned judge: better grass, less wrong red on earth, slower")
     p.add_argument("--rules", action="store_true", help="the colour and outline rules instead of the small learned judge")
     p.add_argument("--check", action="store_true")
     p.add_argument("--save", help="write the scanned film to this file and open no window")

@@ -241,3 +241,12 @@ def test_a_stone_that_looks_like_a_bird_does_not_hide_the_circle():
     s = scanner.Scanner(Camera(), people=scanner.People(False, FakeWatcher(boxes=[(0, 0, W, H)], name="bird", score=0.7)))
     s(plain(EARTH))
     assert s.spot is not None
+
+
+def test_the_second_judge_runs_and_sees_finer_squares():
+    from judge import NAMES
+    net = load_network(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ground_net.py"))
+    assert net.px == 64
+    s = scanner.Scanner(Camera(), os.path.join(os.path.dirname(os.path.abspath(__file__)), "ground_net.py"))
+    s(plain(EARTH))
+    assert set(s.labels.ravel().tolist()) <= set(NAMES)

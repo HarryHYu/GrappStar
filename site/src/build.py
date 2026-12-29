@@ -166,7 +166,7 @@ def front(name,meta,body,tit):
 {body.strip()}
 </main>
 <footer class="foot">
-  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('try','Try the numbers'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?')])}</nav>
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('try','Try the numbers'),('data','Open data'),('press','Press'),('game/index','Play'),('rescue/index','Would it get out?'),('explore/index','Take it apart'),('rescue/teachers','For teachers')])}</nav>
   <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
 </footer>
 <script>{LOOPS}</script>

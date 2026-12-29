@@ -4,6 +4,7 @@
 
 ## The answer
 
+- **The machine is not new as a whole.** A [German patent filed in 1986](https://patents.google.com/patent/DE3617566A1/en) (DE 36 17 566, expired) has a thrown anchor, legs that stand it up, a screw driven in by a charge and a winch on the vehicle.
 - **No idea here is new. Two or three numbers may be.** We found nobody who published them. That is not a proof: 19 searches today, English only, and some pages do not let a program in.
 - **First choice: the stuck cart, wheels locked against free.** Short, useful for everybody with a small robot, and any clear answer counts.
 - **Without the state of the sand or soil on the day, none of it is worth a page.** That costs about 15 minutes a day.

@@ -293,7 +293,7 @@ for r in S4:
 for w in (f'{len(S4)} lines, {sum(r["state"] == "measured" for r in S4)} of them measured', 'A collection, not a survey. None of it is from us, and none is a small dug in rover.', f'{sum(r["stuck"] == "yes" for r in S4)} are about something that was stuck'):
     if w not in flat(pg): bad8.append('not on the data page: ' + w)
 n8 = [len(S1), sum(r['state'] == 'measured' for r in S3), sum(r['freed_group'].startswith('never') for r in S1), sum('not stated' in r['mass_kg'] for r in S1)]
-for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors that somebody', f'{n8[2]} of the {n8[0]} were never recovered', f'{n8[3]} reports give no mass', 'A tent stake of 14 g held 243 N in loam, a thrown plough of 250 g held 75 N'):
+for w in (f'{n8[0]} public reports of robots that got stuck, and {n8[1]} anchors that somebody', f'{n8[2]} of the {n8[0]} were never recovered', f'{n8[3]} reports give no mass', 'A tent stake of 14 g took 243 N sideways in loam, a thrown plough of 250 g held 75 N'):
     if w not in flat(pg) + pg: bad8.append('not on the data page: ' + w)
 g8 = {k: sum(r['ground_group'].startswith(k) for r in S1) for k in ('loose', 'hard', 'mud')}
 if f'We read {n8[0]} public reports of stuck robots. Only {g8["loose"]} of them were in loose soil. {g8["hard"]} were caught on hard things like rails, pipes and rubble, and {g8["mud"]} were in mud' not in flat(open(SITE + '/why.html', encoding='utf8').read()): bad8.append('why.html counts the stuck robots in another way')

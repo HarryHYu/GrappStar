@@ -38,3 +38,9 @@ From what a small robot can measure, how many seconds before a wheeled robot sta
 ## Stated in advance
 
 If most events give less than 2 s between half lost and standstill, the headline is that a simple alarm mostly comes too late. With under 20 events no rule is called better than another unless it is ahead by more than one event in both halves and in every fresh set.
+
+## Changes after the data were opened
+
+1. **No change to the question, the events, the rules or the scoring.**
+2. Added one table that is **not scored**: all ARTEMIS pulling runs with a usable position, because most of them fail the "came along" condition by a little and still end at a standstill.
+3. Positions of RoBivaL are used only with an RTK fix (90 % of a run); other runs are left out. Wheel radius of ARTEMIS: taken from its straight drives.

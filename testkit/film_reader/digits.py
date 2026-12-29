@@ -12,7 +12,10 @@ BARS = {"a": (.25, .02, .75, .13), "g": (.25, .45, .75, .55), "d": (.25, .87, .7
         "f": (.02, .16, .22, .40), "b": (.78, .16, .98, .40), "e": (.02, .60, .22, .84), "c": (.78, .60, .98, .84)}
 
 
-def draw(digit, height=96, width=None, thick=0.14, gap=0.02, slant=0.0, extra=""):
+VARIANTS = {6: "fgedc", 7: "abcf", 9: "abcfg"}       # some scales draw these three another way
+
+
+def draw(digit, height=96, width=None, thick=0.14, gap=0.02, slant=0.0, extra="", variant=None):
     """one digit as white bars on black; slant = how far the top leans right, as a part of the height"""
     h, w = height, width or int(height * 0.56)
     t = max(2, int(h * thick)); g = max(0, int(h * gap)); m = int(h * 0.25)
@@ -28,7 +31,8 @@ def draw(digit, height=96, width=None, thick=0.14, gap=0.02, slant=0.0, extra=""
         pts = [(x + t // 2, ya + g), (x + t, ya + g + t // 2), (x + t, yb - g - t // 2), (x + t // 2, yb - g), (x, yb - g - t // 2), (x, ya + g + t // 2)]
         cv2.fillConvexPoly(im, np.array(pts, np.int32), 255, cv2.LINE_AA)
 
-    s = SEGMENTS[digit] + extra
+    s = SEGMENTS[digit] if variant is None else variant
+    s += extra
     if "a" in s: hbar(y0, 1)
     if "g" in s: hbar(ym, 0)
     if "d" in s: hbar(y1, -1)
@@ -61,7 +65,8 @@ def tight(im, level=96):
 
 def sample(rng, digit):
     """one training picture: drawn, bent, blurred, noisy and cut a little wrong"""
-    im = draw(digit, height=int(rng.integers(50, 110)), thick=rng.uniform(.09, .19), gap=rng.uniform(0, .035), slant=rng.uniform(-.06, .17))
+    im = draw(digit, height=int(rng.integers(50, 110)), thick=rng.uniform(.09, .19), gap=rng.uniform(0, .035), slant=rng.uniform(-.06, .17),
+              variant=VARIANTS[digit] if digit in VARIANTS and rng.random() < .35 else None)
     h, w = im.shape
     ang = rng.uniform(-5, 5)
     im = cv2.warpAffine(im, cv2.getRotationMatrix2D((w / 2, h / 2), ang, 1.0), (w, h))
@@ -83,7 +88,7 @@ def junk(rng):
     if kind == 0:                               # bars that make no digit
         while True:
             s = "".join(c for c in "abcdefg" if rng.random() < .5)
-            if s and set(s) not in [set(v) for v in SEGMENTS.values()]: break
+            if s and set(s) not in [set(v) for v in list(SEGMENTS.values()) + list(VARIANTS.values())]: break
         SEGMENTS[10] = s
         im = draw(10, height=80, thick=rng.uniform(.1, .18), slant=rng.uniform(0, .12))
         del SEGMENTS[10]

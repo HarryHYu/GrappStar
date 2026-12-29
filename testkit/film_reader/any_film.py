@@ -153,15 +153,28 @@ def read_display(panel, net, dark_digits):
     merged = []                                   # the upper and lower half of a 1 belong together
     for c in big:
         p = merged[-1] if merged else None
-        if p and min(p["x"] + p["w"], c["x"] + c["w"]) - max(p["x"], c["x"]) > 0.5 * min(p["w"], c["w"]):
+        over = min(p["x"] + p["w"], c["x"] + c["w"]) - max(p["x"], c["x"]) if p else 0
+        tall_one = p and max(p["y"] + p["h"], c["y"] + c["h"]) - min(p["y"], c["y"])
+        pieces = p and -over < 0.11 * tall_one and max(p["x"] + p["w"], c["x"] + c["w"]) - min(p["x"], c["x"]) < 0.82 * tall_one      # bars with gaps between them
+        if p and (over > 0.5 * min(p["w"], c["w"]) or pieces):
             x0, y0 = min(p["x"], c["x"]), min(p["y"], c["y"])
             p.update(w=max(p["x"] + p["w"], c["x"] + c["w"]) - x0, h=max(p["y"] + p["h"], c["y"] + c["h"]) - y0, x=x0, y=y0, a=p["a"] + c["a"], ids=p["ids"] + c["ids"])
         else: merged.append(dict(c))
+    for m in merged:                              # a top or bottom bar that stands a little apart from its digit
+        if m["h"] < 0.3 * PH: continue
+        for c in comps:
+            if set(c["ids"]) & set(m["ids"]) or c["edge"] or c["h"] >= 0.14 * PH or c["w"] < 1.8 * c["h"] or c["w"] < 0.18 * m["h"]: continue
+            inside_x = min(m["x"] + m["w"], c["x"] + c["w"]) - max(m["x"], c["x"])
+            apart = max(m["y"] - (c["y"] + c["h"]), c["y"] - (m["y"] + m["h"]))
+            if inside_x > 0.7 * c["w"] and apart < 0.11 * m["h"]:
+                x0, y0 = min(m["x"], c["x"]), min(m["y"], c["y"])
+                m.update(w=max(m["x"] + m["w"], c["x"] + c["w"]) - x0, h=max(m["y"] + m["h"], c["y"] + c["h"]) - y0, x=x0, y=y0, a=m["a"] + c["a"], ids=m["ids"] + c["ids"])
     tall = [c for c in merged if c["h"] >= 0.3 * PH]
     if not tall: return Reading("no digits")
     dh = float(np.median(sorted(c["h"] for c in tall)[-4:]))
     base = float(np.median([c["y"] + c["h"] for c in tall if c["h"] > 0.82 * dh] or [c["y"] + c["h"] for c in tall]))
-    main = [c for c in tall if abs(c["h"] - dh) < 0.13 * dh and abs(c["y"] + c["h"] - base) < 0.11 * dh]
+    mid = base - dh / 2                           # a 4 or a 1 has no top and no bottom bar: shorter, but in the same middle
+    main = [c for c in tall if 0.72 * dh < c["h"] < 1.13 * dh and abs(c["y"] + c["h"] / 2 - mid) < 0.09 * dh]
     if not 2 <= len(main) <= 5: return Reading("no number found")
     for a, b in zip(main, main[1:]):
         if b["x"] - (a["x"] + a["w"]) > 0.85 * dh: return Reading("gap inside the number", 1)
@@ -256,9 +269,27 @@ def track(prev, cur, quad):
     return None if M is None else (quad @ M[:, :2].T + M[:, 2]).astype(np.float32)
 
 
+def upside_down(path, net):
+    """a scale that hangs or lies the other way round. Only turned if "kg" or "lb" reads right turned, and never the other way"""
+    seen = [0, 0]
+    for i, (frame, _, _) in enumerate(load(path)):
+        if i % 15: continue
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        found = [False, False]
+        for q in find_panels(gray)[:8]:
+            pan = straighten(gray, q)
+            for turned in (0, 1):
+                for dark in (True, False):
+                    if not found[turned] and read_display(cv2.rotate(pan, cv2.ROTATE_180) if turned else pan, net, dark).unit: found[turned] = True
+        seen[0] += found[0]; seen[1] += found[1]
+        if i >= 15 * 20 or max(seen) >= 6: break
+    return seen[1] >= 3 and seen[1] > 3 * seen[0]
+
+
 def read_film(path, net, corners=None):
     """one Reading for every picture, plus a small picture of the display for the review page"""
     out, prev, quad, fps, polarity = [], None, None, 30.0, None
+    turned = upside_down(path, net)
     for i, (frame, fps, scale) in enumerate(load(path)):
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         tracked = None
@@ -270,6 +301,7 @@ def read_film(path, net, corners=None):
         def attempt(q):
             nonlocal best, best_quad, polarity
             pan = straighten(gray, q)
+            if turned: pan = cv2.rotate(pan, cv2.ROTATE_180)
             for dark in ([polarity] if polarity is not None else [True, False]):
                 r = read_display(pan, net, dark)
                 if r.score > best.score or (best_quad is None and r.score >= best.score):

@@ -13,7 +13,7 @@ By eye stays the rule until 10 real films were compared (see [RESULTS.md](RESULT
 | You need | the printed board and slips ([FILM_BOARD.pdf](FILM_BOARD.pdf), page 2: how to) and a learning film | only a film |
 | You get | highest value in the first 5 cm, centimetres moved | whole curve, highest value, value after slipping, picture of that moment |
 | When it is unsure | "READ IT YOURSELF" | "not sure", and you can type the numbers in a browser page |
-| Drawn films | 600 films: 0 wrong numbers ([RESULTS.md](RESULTS.md)) | reads much less; its highest value is often too low (it warns) ([RESULTS_ANY.md](RESULTS_ANY.md)) |
+| Drawn films | 600 films: 0 wrong numbers ([RESULTS.md](RESULTS.md)) | fewer checks; its highest value is sometimes too low (it warns) ([RESULTS_ANY.md](RESULTS_ANY.md)) |
 
 ## Without the board: one command
 
@@ -40,6 +40,7 @@ python any_film.py myfilm.mp4 --corrections corrections.json
 
 ## How to film
 
+- The scale may be upside down in the picture, as long as kg or lb can be seen.
 - Phone **upright over the display or straight in front**, display big: at least a quarter of the width of the picture.
 - **No shiny spot** on the display. Turn your back to the sun, or shade it. This matters most.
 - Good light, hold still, 1080p. Keep the whole display in the picture, with its frame.

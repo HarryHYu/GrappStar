@@ -77,6 +77,7 @@ class Dart:
         self.on_line = on_line
         self.last: Optional[dict] = None     # latest status
         self.last_t = 0.0
+        self.last_rtt = 0.0                  # s that status took to come: it was asked for at last_t - last_rtt
         self.ok_t = 0.0
         self.fails = 0
         self.last_error = ""
@@ -149,18 +150,19 @@ class Dart:
             raise DartError("status is not a JSON object")
         s["phase"] = derive_phase(s)
         with self._lock:
-            self.last, self.last_t = s, t1
+            self.last, self.last_t, self.last_rtt = s, t1, t1 - t0
             self._clock_sample(s.get("t_ms"), t0, t1)
         return s
 
     def status_cached(self, max_age: float = 0.3, newer_than: float = 0.0) -> dict:
-        """The latest /status when it is under max_age s old and was read after newer_than (time.time(); a wait passes
-        its start, so a status from before the command it waits on never counts), else a new GET. The App's DartPoller
+        """The latest /status when it is under max_age s old and was asked for after newer_than (time.time(); a wait passes
+        its start, so a status from before the command it waits on never counts, also when its reply came in late), else a
+        new GET. The App's DartPoller
         keeps it fresh at 5 Hz. API.md: the dart serves one request at a time and must not be polled faster than 5 Hz
         in total, so every wait on the dart reads through this instead of adding its own GETs on top of the poller."""
         with self._lock:
-            s, t = self.last, self.last_t
-        if s is not None and t > newer_than and time.time() - t < max_age:
+            s, t, rtt = self.last, self.last_t, self.last_rtt
+        if s is not None and t - rtt > newer_than and time.time() - t < max_age:
             return dict(s)
         return self.status()
 

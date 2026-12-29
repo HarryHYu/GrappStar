@@ -79,7 +79,7 @@ Soil program, drills all the way in, numbers cut and not rounded (`map.csv`). Th
 | Blade 50 x 100 mm in 10 kPa soil, sums by others: 60 degrees 290 N, 45 degrees 140 and 230 N | (b) 234 and 173 N |
 | Same blade upright, sums by others 660 and 700 N | **(b) 377 N, much too low, not explained** |
 | Grid 5 / 4 / 3 mm | loam 26.9 / 28.4 / 28.4 N, loose sand 4.9 / 4.2 / 4.6 N |
-| Pull half as fast | no change |
+| Pull half as fast, or less than half as fast with the drills half in | no real change |
 | Drill smoother or rougher (friction 0.2 / 0.55 instead of 0.35) | loam 26.3 / 30.6 N |
 | Soil three times stiffer | loam 30.7 N, loose sand 4.7 N |
 | Stickiness halved within 5 mm of the drills | loam 26.6 instead of 28.4 N, bed 14.5 instead of 15.2 N |
@@ -101,5 +101,7 @@ Plates: thesis on wheel lugs, blades: Chi and Kushwaha 1989, both linked in the 
 - No jerks, no swaying rope, no pull from the side, no second pull in the same hole.
 - (a) knows neither the surface nor that the two drills help or disturb each other.
 - **What settles it:** pull a drill at the depth it reached, three times, with the luggage scale.
+
+One drill by hand: [FORECAST_ONE_DRILL.md](FORECAST_ONE_DRILL.md).
 
 Files: `second_method.csv` (table), `map.csv`, `rft_hold.csv`, `rft_drill.csv`, `runs.json` (all runs of b), `report.txt`. Programs: `rft.py`, `run_rft.py hold` and `run_rft.py drill`, `mpm.cpp`, `runs.py`, `report.py`. Python with numpy, scipy, trimesh, fast-simplification, matplotlib.

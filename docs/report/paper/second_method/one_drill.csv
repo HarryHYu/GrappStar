@@ -1,0 +1,49 @@
+ground,mm_along_drill,method,low_N,middle_N,high_N,low_g,middle_g,high_g,all_calculated
+dry sand,30,soil program,0.3,0.3,0.5,30,30,50,yes
+dry sand,30,old sum,0.0,0.0,0.8,0,0,80,yes
+dry sand,30,force theory,0.1,0.2,2.6,10,20,260,yes
+dry sand,40,soil program,0.2,0.2,0.5,20,20,50,yes
+dry sand,40,old sum,0.0,0.0,1.6,0,0,160,yes
+dry sand,40,force theory,0.1,0.3,3.9,10,30,400,yes
+dry sand,50,soil program,0.2,0.2,0.6,20,20,60,yes
+dry sand,50,old sum,0.0,0.1,2.4,0,10,240,yes
+dry sand,50,force theory,0.2,0.5,5.4,20,50,560,yes
+dry sand,60,soil program,0.2,0.2,0.8,20,20,80,yes
+dry sand,60,old sum,0.0,0.2,3.5,0,20,360,yes
+dry sand,60,force theory,0.2,0.7,7.3,30,70,740,yes
+damp sand,30,soil program,0.4,0.5,0.9,40,60,90,yes
+damp sand,30,old sum,0.0,0.4,3.4,0,40,350,yes
+damp sand,30,force theory,0.7,3.0,7.8,80,310,800,yes
+damp sand,40,soil program,0.4,0.7,1.3,50,80,130,yes
+damp sand,40,old sum,0.0,1.0,6.1,0,100,620,yes
+damp sand,40,force theory,1.1,4.2,10.9,110,430,1100,yes
+damp sand,50,soil program,0.6,1.1,2.0,60,110,200,yes
+damp sand,50,old sum,0.2,1.9,8.9,20,190,910,yes
+damp sand,50,force theory,1.4,5.4,14.1,140,550,1400,yes
+damp sand,60,soil program,0.8,1.5,2.8,80,150,290,yes
+damp sand,60,old sum,0.5,3.4,12.8,50,350,1300,yes
+damp sand,60,force theory,1.8,6.9,17.8,180,700,1800,yes
+dug bed,30,soil program,0.5,0.6,1.0,50,70,110,yes
+dug bed,30,old sum,0.0,0.3,3.4,0,30,350,yes
+dug bed,30,force theory,0.7,2.4,6.0,70,240,620,yes
+dug bed,40,soil program,0.6,0.9,1.7,60,100,170,yes
+dug bed,40,old sum,0.0,1.2,6.0,0,120,610,yes
+dug bed,40,force theory,0.9,3.3,8.3,100,330,850,yes
+dug bed,50,soil program,0.8,1.4,2.6,80,140,260,yes
+dug bed,50,old sum,0.2,2.1,8.5,20,210,870,yes
+dug bed,50,force theory,1.2,4.2,10.6,120,420,1000,yes
+dug bed,60,soil program,1.2,2.1,3.8,120,210,390,yes
+dug bed,60,old sum,0.6,3.6,10.3,60,360,1000,yes
+dug bed,60,force theory,1.5,5.2,13.2,150,530,1300,yes
+settled garden soil,30,soil program,0.8,1.1,1.9,80,110,200,yes
+settled garden soil,30,old sum,0.0,1.2,9.8,0,120,1000,yes
+settled garden soil,30,force theory,2.4,7.1,19.3,250,730,1900,yes
+settled garden soil,40,soil program,1.3,1.9,3.7,130,190,380,yes
+settled garden soil,40,old sum,0.2,3.1,17.1,20,320,1700,yes
+settled garden soil,40,force theory,3.3,9.8,26.6,340,1000,2700,yes
+settled garden soil,50,soil program,2.0,3.0,6.0,200,300,610,yes
+settled garden soil,50,old sum,1.1,5.5,24.5,110,560,2500,yes
+settled garden soil,50,force theory,4.2,12.5,33.8,430,1200,3400,yes
+settled garden soil,60,soil program,2.9,4.4,8.7,290,450,890,yes
+settled garden soil,60,old sum,1.8,9.6,34.6,190,980,3500,yes
+settled garden soil,60,force theory,5.2,15.6,42.1,540,1500,4200,yes

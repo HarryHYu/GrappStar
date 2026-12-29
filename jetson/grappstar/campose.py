@@ -127,11 +127,15 @@ def camera_model(calib_path: Optional[str], size=(1280, 720), params_path: str =
     from .vision.target import CameraModel
     from .sim.world import default_rover_model
     lens = "default intrinsics"
+    m, bad = None, []            # bad: calibration files that cannot be right; they count as missing
     if calib_path and os.path.exists(calib_path):
-        m = CameraModel.load(calib_path)
-        m.notes = (m.notes or "") + " (calibration file)"
-        src = "calibration file"
-    else:
+        try:
+            m = CameraModel.load(calib_path)
+            m.notes = (m.notes or "") + " (calibration file)"
+            src = "calibration file"
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            bad.append(f"{os.path.basename(calib_path)} IS NOT USED ({e}): calibrate the rover camera again.")
+    if m is None:
         m = default_rover_model(*size)
         src = "default guesses"
         # `calibrate intrinsics` alone saves the lens (intrinsics.json next to calib_path); rovercam.json only exists
@@ -139,11 +143,16 @@ def camera_model(calib_path: Optional[str], size=(1280, 720), params_path: str =
         intr_path = os.path.join(os.path.dirname(calib_path), "intrinsics.json") if calib_path else None
         if intr_path and os.path.isfile(intr_path):
             from .vision.calibrate import camera_from, load_json
-            m = camera_from(load_json(intr_path), {"height_m": m.height_m, "pitch_deg": m.pitch_deg})
-            m.uncalibrated = True
-            m.notes = MOUNT_NOT_MEASURED
-            lens = "measured intrinsics"
-            src = "default guesses with measured intrinsics"
+            try:
+                got = camera_from(load_json(intr_path), {"height_m": m.height_m, "pitch_deg": m.pitch_deg})
+                got.check()
+                m = got
+                m.uncalibrated = True
+                m.notes = MOUNT_NOT_MEASURED
+                lens = "measured intrinsics"
+                src = "default guesses with measured intrinsics"
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+                bad.append(f"intrinsics.json IS NOT USED ({e}): calibrate the rover camera again.")
     pose = find_camera_pose(load_params(params_path), deck_height_m)
     offset = 0.0
     lateral = 0.0
@@ -158,6 +167,7 @@ def camera_model(calib_path: Optional[str], size=(1280, 720), params_path: str =
     m.range_offset_m = offset
     m.lateral_offset_m = lateral
     m.pose_source = src
+    m.bad_files = bad
     return m
 
 

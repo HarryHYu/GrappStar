@@ -227,6 +227,8 @@ def placement(target: Optional[dict], expected_m: float, tol_m: float) -> str:
     """How to move the rover so that the fixed rail lands the dart on the target ("" = it stands right)."""
     t = target or {}
     out, rng, b = [], float(t.get("range_m") or 0), t.get("bearing_deg")
+    if not rng > 0:                     # tapped on the sky, or no target at all
+        return "This target has no distance (tapped on the sky?)."
     if b is not None and abs(b) >= 1.0:
         out.append(f"Turn the rover {abs(b):.0f} degrees {'right' if b > 0 else 'left'}.")
     if rng and abs(rng - expected_m) > tol_m:

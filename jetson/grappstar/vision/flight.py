@@ -575,6 +575,19 @@ def _fl_num(fl, key) -> Optional[float]:
     return float(v)
 
 
+def _attitude_stuck(a: np.ndarray, imu: dict) -> bool:
+    """True when most rows of the flight repeat the attitude of the row before: the sensor's rotation report has stopped
+    (a flying dart turns all the time) and the firmware logs the last value, or 1, 0, 0, 0 when there never was one."""
+    if imu.get("launch") is None:
+        return False
+    t = a[:, 0] / 1000.0
+    t1 = imu["impact"] if imu.get("impact") is not None else imu["launch"] + 0.7
+    q = a[(t > imu["launch"] + 0.1) & (t < t1), 1:5]
+    if len(q) < 5:
+        return False
+    return float((np.abs(np.diff(q, axis=0)).max(axis=1) < 1e-6).mean()) > 0.5
+
+
 def _runs(mask: np.ndarray, lo: int = 0) -> List[Tuple[int, int]]:
     """(first, last) index pairs of consecutive True runs in mask, starting at index lo."""
     out, i, n = [], max(0, lo), len(mask)
@@ -910,6 +923,10 @@ def analyze_flight(frames: Sequence, flightlog: Optional[dict] = None, clock_off
     except Exception as e:          # a garbage flightlog never costs the video result
         imu, samples = None, None
         res.notes.append("flightlog unusable (%s): video only" % type(e).__name__)
+    stuck = imu is not None and samples is not None and _attitude_stuck(samples, imu)
+    if stuck:
+        imu["rail_rpy"] = None
+        res.notes.append("the attitude in the flight log stands still in flight: not used")
     if imu is not None and imu.get("no_push"):
         res.notes.append("flightlog has no push at t_launch_ms (log starts late?): no IMU rail attitude or speed")
     offset = clock_offset_s
@@ -989,7 +1006,7 @@ def analyze_flight(frames: Sequence, flightlog: Optional[dict] = None, clock_off
             res.notes.append("no launch found")
 
     # --- attitude
-    if samples is not None and offset is not None:
+    if samples is not None and offset is not None and not stuck:
         for r in samples:
             roll, pitch, yaw = quat_to_rpy(*r[1:5])
             res.attitude.append((float(r[0] / 1000.0 + offset), roll, pitch, yaw))
@@ -1042,7 +1059,7 @@ def analyze_flight(frames: Sequence, flightlog: Optional[dict] = None, clock_off
                     t_sky = ft if t_sky is None else max(t_sky, ft)
                 if hz["pitch_deg"] is not None:
                     track.append((ft - t_start, float(hz["pitch_deg"])))
-        if use_imu and samples is not None and offset is not None:
+        if use_imu and samples is not None and offset is not None and not stuck:
             # with the flight log the dart's own pitch in flight is the track (it flies nose first, so its pitch
             # follows the flight path angle): exact in time, no capture delay, no horizon needed
             imu_track = []

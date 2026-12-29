@@ -60,7 +60,7 @@ class AppConfig:
     dart_hfov_deg: Optional[float] = None  # without a calibration: the Caddx Ant guess (vision.lens.DEFAULT_HFOV_DEG)
     dart_aspect: str = "4:3"
     dart_video_latency_s: float = 0.06    # capture delay of the dart video (MEASURE: learn latency)
-    notes: list = field(default_factory=list)   # what is wrong with settings.json, for the page (cli.site_settings)
+    notes: list = field(default_factory=list)   # what is wrong with settings.json or a calibration file, for the page (cli.site_settings)
     mission: MissionConfig = field(default_factory=MissionConfig)
 
 
@@ -153,6 +153,8 @@ class App:
             c.mission.dart_lens = lens
             c.mission.video_latency_s = 0.0 if self.sim else float(c.dart_video_latency_s)
             self.syslog.info(f"dart lens: {lens.source}, horizontal FOV {lens.hfov_deg():.0f} deg")
+            if "IS NOT USED" in lens.source:
+                self.cfg.notes.append(f"dart camera: {lens.source.split('; ')[-1]}.")
             if "not measured" in lens.source:
                 self.syslog.warn("dart camera lens not calibrated: python3 -m grappstar.vision.calibrate dart "
                                  "(README section 7b)")
@@ -169,6 +171,9 @@ class App:
             self.cam_model = camera_model(self.cfg.calib_path, tuple(self.cfg.rover_size),
                                           deck_height_m=self.cfg.deck_height_m)
             self.syslog.info(f"rover camera pose from {self.cam_model.pose_source}")
+            for n in self.cam_model.bad_files:
+                self.cfg.notes.append(n)
+                self.syslog.warn(n)
         except Exception as e:
             self.cam_model = default_rover_model(*self.cfg.rover_size)
             self.syslog.warn(f"rover camera model: default guesses ({e})")
@@ -647,9 +652,10 @@ class App:
         return {"ok": True, "msg": "recording stopped", "files": [p for p in paths if p]}
 
     def _old_picture(self, cam: str) -> str:
-        """The page keeps the last picture of a camera that died. It says nothing about where things are now."""
+        """The page keeps the last picture of a camera that died, and a hanging camera can go on sending the same picture
+        (age_s counts from the last picture that was new). It says nothing about where things are now."""
         st = self.cams[cam].status() if cam in self.cams and hasattr(self.cams[cam], "status") else {}
-        if st.get("connected") is False and st.get("age_s") is not None:
+        if st.get("age_s") is not None and (st.get("connected") is False or st["age_s"] > 3.0):
             return f"the {cam} picture is old ({st['age_s']:.0f} s): check the camera cable"
         return ""
 

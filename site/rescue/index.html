@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d0b0c">
 <title>Would it get out? A stuck rover calculator</title>
 <meta name="description" content="Set a stuck rover, the ground and the anchor, and see how many of 100 get out. Calculated, nothing measured yet.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
 <style>
 :root{--o:#E8622C;--bone:#f7ead7;--dim:#bfab93;--ink:#0d0b0c;--blue:#2f6fe0;--card:#1b1513;--line:#3d302a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -168,8 +168,8 @@ function show() {
   RES = solve(S); t0 = performance.now();
   const dots = $("dots"); dots.textContent = ""; $("key").textContent = "";
   if (!RES) { $("num").textContent = "?"; $("of").textContent = "nobody knows"; $("spread").textContent = ""; $("why").textContent = `Nobody knows what this anchor holds in ${S.ground === 4 ? "Moon dust" : GROUNDS[S.ground][0].toLowerCase()}, so we do not guess.`; $("extra").textContent = ""; pick = -1; return; }
-  const stuck = !notStuck(RES); $("of").textContent = "of 100 get out";
-  $("num").textContent = stuck ? Math.round(RES.out) : "–";
+  const stuck = !notStuck(RES); $("of").textContent = stuck ? "of 100 get out" : "it drives out by itself";
+  $("num").textContent = stuck ? Math.round(RES.out) : "✓";
   if (stuck) { const [lo, hi] = spread(S); $("spread").textContent = lo === hi ? "The same even if one of our guesses is well off." : `If one of our guesses is well off: anywhere from ${lo} to ${hi}.`; } else $("spread").textContent = "";
   $("why").textContent = why(S, RES);
   const list = stuck ? RES.cases.slice(0, 100) : [];

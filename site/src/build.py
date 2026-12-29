@@ -2,7 +2,7 @@
 python3 site/src/build.py [page ...]
 Also makes the plain scripts in app/ (bundle.py) and, when a sheet has changed, its page pictures in papers/ (needs pdftoppm
 and PIL then). To view the site nothing has to be run. Run it after every change in src/, js/ or site_sources/scene/."""
-import glob, hashlib, json, os, re, subprocess, sys, tempfile
+import base64,glob, hashlib, json, os, re, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 W = os.path.dirname(os.path.realpath(__file__)); S = os.path.dirname(W) + '/'; ROOT = os.path.dirname(os.path.dirname(W)) + '/'
 import bundle, tables
@@ -281,3 +281,39 @@ for f in sorted(os.listdir(W+'/pages')):
         if have(f): os.remove(S+f)
         continue
     if f.endswith('.html') and (len(sys.argv)<2 or f[:-5] in sys.argv[1:]): print(f,page(f[:-5]))
+
+# pages made by other programs or by hand: add what every page needs, so a fresh copy of one cannot lose it
+HAND=dict([
+ ('game/index.html',('GrappStar: stuck rover, a game','Your rover is stuck. Throw the anchor, drill it in, winch yourself out. A game, not a simulation of the real machine.')),
+ ('rescue/index.html',('Would it get out? A stuck rover calculator','Set a rover and the ground and see how many of 100 get out, by our sums. Calculated, not measured.')),
+ ('stop_in_time/index.html',('Stop in time: a small rover game','Drive, stop before the wheels dig in, back out. A game, not a simulation of the real machine.')),
+ ('explore/index.html',('GrappStar in 3D','Turn the machine and take it apart. A computer model, not a photograph.')),
+ ('explore_desk/index.html',('GrappStar desk model in 3D','The desk model, to turn and take apart. A computer model, not a photograph.')),
+ ('explore_rover/index.html',('GrappStar toy rover in 3D','The toy rover, to turn and take apart. A computer model, not a photograph.'))])
+def rem(m): return re.sub(r'([\d.]+)px(?=[/ ;}])',lambda n:f'{float(n[1])/16:.4g}rem',m[0],count=1)
+def stamp():
+    for f,(tit,desc) in HAND.items():
+        p=S+f
+        if not os.path.exists(p): continue
+        t=old=open(p).read()
+        if 'og:title' not in t: t=t.replace('<title>',share('',tit,desc,'../')+'\n<title>',1)
+        if '<noscript' not in t:
+            t=t.replace('<body>','<body>\n<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>',1)
+        if not f.startswith('rescue/') and '<main' not in t:
+            t=t.replace('<body>','<body>\n<main style="display:contents">',1)
+            i=t.find('<script',t.find('<body>')+6)
+            while t[i-1000:i].count('<noscript')>t[i-1000:i].count('</noscript>'): i=t.find('<script',i+1)
+            t=t[:i]+'</main>\n'+t[i:]
+        if '<h1' not in t: t=t.replace('<body>',f'<body>\n<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">{tit}</h1>',1)
+        t=t.replace('<h3>Stuck for real</h3>','<h3 role="heading" aria-level="2">Stuck for real</h3>')
+        if f.split('/')[0] in ('rescue','stop_in_time'):      # letters that grow with the reader's own setting
+            t=re.sub(r'(?s)<style>.*?</style>',lambda s:re.sub(r'(font-size:|font:\s*(?:\d{3} )?)[\d.]+px[/ ;}]',rem,s[0]),t)
+        if t!=old: open(p,'w').write(t); print('stamped',f)
+    # the study page: its three drawings go inside it, to keep under the upload limit of files
+    p=S+'where-it-helps/index.html'; t=open(p).read()
+    for n in ('squares','map','moves'):
+        g=S+f'where-it-helps/{n}.svg'
+        if os.path.exists(g):
+            t=t.replace(f'src="{n}.svg"','src="data:image/svg+xml;base64,'+base64.b64encode(open(g,'rb').read()).decode()+'"'); os.remove(g); print('inlined',n)
+    open(p,'w').write(t)
+stamp()

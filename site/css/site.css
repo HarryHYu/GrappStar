@@ -785,6 +785,7 @@ details.fold>summary::before{content:none}
 .chart li>i{grid-column:1/-1;height:14px;background:linear-gradient(90deg,var(--c-grid) 1px,#0000 1px) 0 0/33.333% 100%;position:relative;border-right:1px solid var(--c-grid)}
 .chart li>i::after{content:"";position:absolute;top:1px;bottom:1px;left:calc(var(--a) / 60 * 100%);width:calc(var(--w) / 60 * 100%);background:var(--c-bar);border-radius:3px}
 .chart li>i.g::after{background:var(--c-grey)}
+.chart li>i.m::before{content:"";position:absolute;z-index:1;top:1px;bottom:1px;width:3px;left:calc(var(--m) / 60 * 100% - 1.5px);background:#fff}
 .chart .axis{display:flex;justify-content:space-between;max-width:640px;font-size:0.8125rem;opacity:.8;margin:2px 0 14px}
 .chart p{max-width:40em;font-size:0.9375rem}
 /* with big letters */

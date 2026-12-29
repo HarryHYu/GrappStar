@@ -1,10 +1,11 @@
 # Test kit: real numbers in one weekend
 
-- **What lies here:** ten tests with sheets to print, and a program that compares your numbers with the predictions. **Nobody has done these tests yet.**
-- **What is old:** nothing.
-- **Where to begin:** without any machine, with [the stick test](protocols/T9_stick.md); before it: [are scale and phone right?](protocols/T0_check_tools.md)
+Ten small tests with things found at home, to put measured numbers next to the calculated ones of [GrappStar](../README.md), a rover that should pull itself out with a thrown anchor.
 
-Nothing of the present dart and launcher has been measured yet. Every number in this project is calculated. This kit changes that with things found at home: luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
+- **State:** **nobody has done these tests yet.** Every number of the project is still calculated or guessed.
+- **You need:** luggage scale, kitchen scale, bottles, tape measure, phone, bucket, a wooden stick. Nothing has to be bought.
+- **Begin without any machine:** [are scale and phone right?](protocols/T0_check_tools.md), then [the stick test](protocols/T9_stick.md).
+- **Also here:** sheets to print, and a program that compares your numbers with the predictions.
 
 ## What is in here
 

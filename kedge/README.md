@@ -1,10 +1,11 @@
 # The dart, called KEDGE
 
-The dart is the anchor: the rover throws it on a line, it should turn upright and screw two drills into the soil, and the rover pulls against it.
+This folder is the anchor of [GrappStar](../README.md): a rover throws it on a line, it should turn upright and screw two drills into the soil, and the rover pulls against it.
 
-- **What lies here:** the drawings, print files and calculations of the dart. The drawings are programs. **No finished dart was ever tested in soil.**
-- **What is old:** every folder and file with a number below 37, see the last line of this page.
-- **Where to begin:** with the pictures in [KEDGE_v37_build_in_pictures.pdf](pack_v37/KEDGE_v37_build_in_pictures.pdf).
+- **State:** one plastic test print of the dart exists. **No finished dart was ever tested in soil.**
+- **Look first:** the pictures in [KEDGE_v37_build_in_pictures.pdf](pack_v37/KEDGE_v37_build_in_pictures.pdf). v37 is the present dart.
+- **The source:** [kedge_v37.py](kedge_v37.py), a program that draws every part.
+- **Lower numbers are older darts,** kept to look back on. See the last line of this page.
 
 | You want | Open |
 |---|---|

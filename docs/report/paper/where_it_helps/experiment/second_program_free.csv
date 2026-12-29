@@ -1,0 +1,17 @@
+world,case,free
+set1,low_turning,100.0
+set1,low_taped,97.2
+set1,middle_turning,53.7
+set1,high_turning,2.8
+set2,low_turning,96.3
+set2,low_taped,55.4
+set2,middle_turning,3.1
+set2,high_turning,0.0
+set3,low_turning,99.8
+set3,low_taped,97.2
+set3,middle_turning,20.5
+set3,high_turning,0.2
+paper_wrong,low_turning,100.0
+paper_wrong,low_taped,100.0
+paper_wrong,middle_turning,100.0
+paper_wrong,high_turning,100.0

@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Would it get out? A stuck rover calculator">
+<meta property="og:description" content="Set a rover and the ground and see how many of 100 get out, by our sums. Calculated, not measured.">
+<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">
+<meta property="og:image:alt" content="Computer picture: the dart holding in dark soil">
+<meta name="twitter:card" content="summary_large_image">
 <title>Would it get out? A stuck rover calculator</title>
 <meta name="description" content="Set a stuck rover, the ground and the anchor, and see how many of 100 get out. Calculated, nothing measured yet.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <style>
 :root{--o:#E8622C;--bone:#f7ead7;--dim:#bfab93;--ink:#0d0b0c;--blue:#2f6fe0;--card:#1b1513;--line:#3d302a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ink);color:var(--bone);font:500 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--ink);color:var(--bone);font:500 0.9375rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--ink);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.back{width:100%;color:var(--dim);font-size:13px;text-decoration:none}
-h1{font-size:19px;text-transform:uppercase;letter-spacing:.02em;flex:1}h1 span{color:var(--o)}
+.back{width:100%;color:var(--dim);font-size:0.8125rem;text-decoration:none;padding:8px 0}
+h1{font-size:1.188rem;text-transform:uppercase;letter-spacing:.02em;flex:1}h1 span{color:var(--o)}
 button,select{font:inherit;font-weight:700;color:var(--bone);background:#241c19;border:2px solid #4a3a30;border-radius:10px;padding:7px 12px;min-height:40px;cursor:pointer}
 button.on,button.go{background:var(--o);border-color:var(--o);color:#1b0d06}
 :focus-visible{outline:3px solid var(--bone);outline-offset:2px}
@@ -21,33 +27,35 @@ main{max-width:1100px;margin:0 auto;padding:10px;display:grid;gap:10px;grid-temp
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
 #scene{position:sticky;top:0;z-index:3;padding:6px}
 canvas{width:100%;display:block;border-radius:10px}#c{height:30vh;height:30svh;min-height:170px}
-#presets{margin-bottom:4px}#presets button{flex:1 1 44%;padding:6px 4px;font-size:14px}
+#presets{margin-bottom:4px}#presets button{flex:1 1 44%;padding:6px 4px;font-size:0.875rem}
 .big{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.big b{font-size:64px;line-height:1;color:var(--o);font-variant-numeric:tabular-nums}
-.big span{font-size:18px;font-weight:700}
-#why{font-size:17px;font-weight:700;margin:6px 0}
-.small{color:var(--dim);font-size:13px}
+.big b{font-size:4rem;line-height:1;color:var(--o);font-variant-numeric:tabular-nums}
+.big span{font-size:1.125rem;font-weight:700}
+#why{font-size:1.062rem;font-weight:700;margin:6px 0}
+.small{color:var(--dim);font-size:0.8125rem}
 #dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0}
 #dots button{min-height:0;padding:0;aspect-ratio:1;border:0;border-radius:50%}
+#dots button{color:#0d0b0c;font-size:0.625rem;line-height:1;font-weight:900;overflow:hidden}
 #dots button.sel{outline:2px solid var(--bone)}
-#key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--dim)}
+#key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.8125rem;color:var(--dim)}
 #key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
 label{display:block;margin:9px 0 3px;font-weight:700}label output{float:right;color:var(--o)}
 input[type=range]{width:100%;accent-color:var(--o);height:30px}
 select{width:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:4px 0}
-table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid var(--line);padding:3px 4px;text-align:left}
+table{border-collapse:collapse;width:100%;font-size:0.75rem}td,th{border:1px solid var(--line);padding:3px 4px;text-align:left}
 #rule{max-width:1080px;margin:0 auto 14px;scroll-margin-top:8px}@media(max-width:1100px){#rule{margin:0 10px 14px}}
-#rule h2{font-size:19px;text-transform:uppercase}#r{height:250px;margin:8px 0}#rsay{font-weight:700;min-height:2.8em}
+#rule h2{font-size:1.188rem;text-transform:uppercase}#r{height:250px;margin:8px 0}#rsay{font-weight:700;min-height:2.8em}
 #quiz{display:none}.quiz #quiz{display:block}
 .quiz .answer{display:none}.quiz.open .answer{display:block}
 .quiz #controls input,.quiz #controls select,.quiz #controls button{pointer-events:none;opacity:.8}
-@media(max-width:819px){header{padding:6px 10px}h1{font-size:16px}header button{min-height:32px;padding:3px 10px}#caption{display:none}main.quiz>section{order:3}main.quiz>#scene{order:0}main.quiz>#quiz{order:1}main.quiz>#answer{order:2}}
+@media(max-width:819px){header{padding:6px 10px}h1{font-size:1rem}header button{min-height:32px;padding:3px 10px}#caption{display:none}main.quiz>section{order:3}main.quiz>#scene{order:0}main.quiz>#quiz{order:1}main.quiz>#answer{order:2}}
 @media(min-width:820px){main{grid-template-columns:1.35fr 1fr;align-items:start}#c{height:34vh;min-height:250px}#controls{grid-row:span 3}}
 </style>
 </head>
 <body>
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
 <header><a class="back" href="../index.html">← Back to GrappStar</a><h1>Would it <span>get out?</span></h1><div class="row"><button id="mExplore" class="on">Explore</button><button id="mQuiz">Your turn</button></div></header>
 <main id="main">
 <section id="scene"><canvas id="c" role="img" aria-label="A rover on the ground pulling itself on a rope towards its anchor"></canvas><p id="caption" class="small" aria-live="polite"></p></section>
@@ -75,7 +83,10 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 <p class="small" id="extra" style="margin-top:8px"></p>
 </section>
 <section>
+<p class="small">Newest check: we probably guessed the drag of the wheels too low, so real numbers are likely lower.</p>
 <p class="small">Calculated, not measured</p>
+<p>Real: <a href="../pull-low/index.html" style="color:var(--o);display:inline-block;padding:8px 4px">the paper</a> · <a href="../proof.html" style="color:var(--o);display:inline-block;padding:8px 4px">what is proven</a> · <a href="../films.html" style="color:var(--o);display:inline-block;padding:8px 4px">the films</a></p>
+<p><a href="../stop_in_time/index.html" style="color:var(--o);font-weight:700">▶ Play again from the start: Stop in time</a></p>
 <details><summary>How is this calculated?</summary>
 <p class="small">The sum is the one of the study "Where does an anchor plus winch really help?" in this project (folder <code>docs/report/paper/where_it_helps</code>). We do not know the ground or the anchor exactly, so the page imagines 1,000 rovers like yours, each with slightly different soil, hold and luck, and counts who gets out. A rover gets out when the smallest of three pulls (what the anchor holds, what the winch can do, what the rover stands without tipping) is at least what it needs. Ranges come from other people's measurements, rules of thumb and our guesses. Tipping: the rope pulls the rover over its front wheels, and we allow two thirds of the pull that would tip it (docs/rover/LOW_ROPE.md). It is one try, with no rocking and no second throw.</p>
 <p class="small" style="margin-top:6px">Hold of each anchor, in newtons, middle value, laid down or set by a person. "Nobody knows" means just that: we do not make a number up.</p><div style="overflow-x:auto"><table id="tab"></table></div>
@@ -90,7 +101,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid 
 <label for="rrope">Rope height <output id="o_rrope"></output></label><input type="range" id="rrope" min="5" max="60" step="1">
 <label for="rpull">Pull on the rope <output id="o_rpull"></output></label><input type="range" id="rpull" min="0" max="100" step="1" value="40">
 <p class="small">Tipping pull = weight × (distance from the front axle to the balance point) / (height of the rope above the ground the wheels stand on). Here the balance point is in the middle. At one third of the wheelbase the rover stands a pull of one and a half times its weight. Rover weight as set above.</p>
-<p><a href="teachers.html" style="color:var(--o)">For teachers: three tasks, 20 minutes</a></p>
+<p><a href="teachers.html" style="color:var(--o)">For teachers: a lesson of 20 minutes</a></p>
 </section>
 <script>
 "use strict";
@@ -155,6 +166,7 @@ const notStuck = R => R.stuckShare < .05;
 
 /* ---------- words ---------- */
 const COL = { out: "#3ddc84", rip: "#E8622C", tip: "#ffd23f", stall: "#8a6cff", heavy: "#7a6f6a" };
+const SIGN = { out: "✓", rip: "✕", tip: "↻", stall: "■", heavy: "▼" };
 const NAME = { out: "comes out", rip: "anchor gives way", tip: "rover tips over", stall: "winch stops", heavy: "anchor too heavy to carry" };
 const N0 = v => v < 10 ? v.toFixed(1).replace(/\.0$/, "") : Math.round(v).toString();
 function why(s, R) {
@@ -188,8 +200,8 @@ function show(chain) {
   if (stuck) { const [lo, hi] = spread(S); $("spread").textContent = lo === hi ? "The same even if one of our guesses is well off." : `If one of our guesses is well off: anywhere from ${lo} to ${hi}.`; } else $("spread").textContent = "";
   $("why").textContent = why(S, RES);
   const list = stuck ? RES.cases.slice(0, 100) : [];
-  list.forEach((c, i) => { const d = document.createElement("button"); d.style.background = COL[c.res]; d.setAttribute("aria-label", `Case ${i + 1}: ${NAME[c.res]}`); d.onclick = () => choose(i); dots.append(d); });
-  $("key").innerHTML = stuck ? Object.keys(COL).filter(k => RES[k] >= .5).map(k => `<span><i style="background:${COL[k]}"></i>${NAME[k]} ${Math.round(RES[k])}</span>`).join("") : "";
+  list.forEach((c, i) => { const d = document.createElement("button"); d.style.background = COL[c.res]; d.textContent = SIGN[c.res]; d.setAttribute("aria-label", `Case ${i + 1}: ${NAME[c.res]}`); d.onclick = () => choose(i); dots.append(d); });
+  $("key").innerHTML = stuck ? Object.keys(COL).filter(k => RES[k] >= .5).map(k => `<span><i style="background:${COL[k]}"></i>${SIGN[k]} ${NAME[k]} ${Math.round(RES[k])}</span>`).join("") : "";
   const bits = [];
   if (stuck && RES.stuckShare < .5) bits.push(`Only about ${Math.round(100 * RES.stuckShare)} in 100 rovers like this are stuck at all; the rest drive on. The number above counts the stuck ones.`);
   if (stuck && S.wheels) bits.push(`${Math.round(RES.back)} of 100 could also have just reversed out; ${Math.round(RES.only)} get out only because of the anchor.`);
@@ -207,7 +219,7 @@ function choose(i) {
 
 function showChain() {                    // from where_it_helps/system/RESULT.md of the study: its whole chain, not the sum of the sliders
   $("num").innerHTML = '<small style="font-size:24px">about </small>20 to 40'; $("of").textContent = "of 100 imagined rovers, most of them by reversing and an early alarm";
-  $("spread").textContent = "One throw, no pull test: 39 with our guessed pull, 20 with the pull from a simulation of sand grains.";
+  $("spread").textContent = "One throw, no pull test: 39 with our guessed pull, 20 with the pull from a simulation of sand grains. A newer third sum, after measured wheels, was not run for this chain. For a light launcher it falls between the two.";
   $("why").textContent = "Back straight out, an alarm, wheels turning, a diving blade, a low rope.";
   $("dots").textContent = ""; $("key").textContent = ""; pick = -1;
   $("extra").textContent = "This machine weighs about 6 kg, too heavy for a rover this small: it shows what a lighter one should reach. Rovers of 5 to 10 kg stuck in loose dry sand. Today's launcher as it is: 0 to 1. This comes from the study's whole chain, so the sliders cannot show it; move one to go back to them.";

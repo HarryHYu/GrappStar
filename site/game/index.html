@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GrappStar: stuck rover, a game">
+<meta property="og:description" content="Your rover is stuck. Throw the anchor, drill it in, winch yourself out. A game, not a simulation of the real machine.">
+<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">
+<meta property="og:image:alt" content="Computer picture: the dart holding in dark soil">
+<meta name="twitter:card" content="summary_large_image">
 <title>GrappStar: stuck rover</title>
 <meta name="description" content="A small game: throw the anchor dart, drill it in, winch your stuck rover out. On a field, a beach, Mars and the Moon.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
@@ -50,6 +56,7 @@ h3{font-size:14px;text-transform:uppercase;color:var(--o);letter-spacing:.05em}
 #acts button{touch-action:none;font-size:14px;padding:6px 10px;min-height:40px}#acts button.on{background:var(--o);border-color:var(--o);color:#1b0d06}
 textarea{width:100%;margin-top:10px;background:#1a1410;color:var(--bone);border:2px solid #4a3a30;border-radius:10px;padding:8px;font:500 14px/1.4 system-ui,sans-serif;resize:none}
 body:has(.screen:not([hidden])) #note{display:none}
+@media (min-width:1000px) and (min-height:650px){#hint{font-size:28px;width:min(80vw,960px)}.hud b{font-size:28px}button{font-size:22px;min-height:60px}.card{width:min(100%,620px)}p{font-size:22px}.grid button{font-size:24px;min-height:70px}h3{font-size:20px}#note{font-size:16px}}
 #heads button.look{animation:look .7s ease-in-out infinite alternate}
 @keyframes look{from{box-shadow:0 0 0 0 #ffd23f}to{box-shadow:0 0 0 7px #ffd23f66;border-color:#ffd23f}}
 @media (max-height:500px){
@@ -57,9 +64,14 @@ body:has(.screen:not([hidden])) #note{display:none}
   h1{font-size:30px}h3{font-size:12px}#grid2{grid-template-columns:repeat(6,1fr)}#grid2 button{min-height:40px}#acts{bottom:calc(58px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}.card{width:min(100%,560px)}p{margin:4px 0}.row{margin-top:8px}.stars{font-size:40px}
 }
 @media (max-width: 380px) { #title { font-size: 13px } }
+@media (max-width: 340px) { #title { font-size: 11px; white-space: normal } .hud { gap: 5px } .hud button { padding: 6px 9px; min-width: 42px } }
+/* one thumb: on an upright phone the choice buttons sit at the bottom, under the rover */
+@media (orientation:portrait){#heads{top:auto;bottom:calc(30px + env(safe-area-inset-bottom))}#acts{bottom:calc(28px + env(safe-area-inset-bottom));gap:6px}}
 </style>
 </head>
 <body>
+<main style="display:contents">
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
 <canvas id="c" aria-label="Game field. Swipe to throw, tap to drill, hold to winch. The space bar taps and holds too."></canvas>
 <div class="hud" id="hud" hidden><button id="bMenu" aria-label="Levels">☰</button><b id="title"></b><button id="bAgain" aria-label="Start this level again">↻</button><button id="bMute" aria-label="Sound on or off">🔊</button></div>
 <div id="heads" hidden><button id="hDrill">▼ Drill head</button><button id="hBlade">◣ Blade head</button></div>
@@ -71,18 +83,20 @@ body:has(.screen:not([hidden])) #note{display:none}
   <p>Your rover is stuck. Throw the anchor, drill it in, winch yourself out.</p>
   <div class="grid" id="grid"></div>
   <p id="total"></p>
-  <h3>Stuck for real</h3>
+  <h3 role="heading" aria-level="2">Stuck for real</h3>
   <div class="grid" id="grid2"></div>
   <div class="row"><button class="go" id="bPlay">Play</button><button id="bDaily">Daily throw</button><button id="bMute2">Sound: on</button></div>
   <p><button id="bDel" hidden>Delete best times</button></p>
   <p style="font-size:12px">A game, not a simulation of the real machine.</p>
-  <p style="font-size:13px"><a href="../index.html" style="color:var(--dim);pointer-events:auto">← Back to GrappStar</a></p>
+  <p style="font-size:13px"><a href="../index.html" style="color:var(--dim);pointer-events:auto;display:inline-block;padding:12px">← Back to GrappStar</a></p>
 </div></div>
 <div class="screen" id="result" hidden><div class="card">
   <h2 id="rTitle"></h2><div class="stars" id="rStars"></div><p id="rText"></p>
   <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Share</button></div></div>
+  <p id="rStop" hidden><a href="../rescue/index.html" style="color:var(--o);font-weight:700;pointer-events:auto;display:inline-block;padding:8px">Next: would a real rover get out? ▶</a><br><a href="../films.html" style="color:var(--dim);pointer-events:auto;display:inline-block;padding:8px">Real: films of the machine</a></p>
   <div class="row"><button id="rMenu">Levels</button><button id="rAgain">Again</button><button class="go" id="rNext">Next</button></div>
 </div></div>
+</main>
 <script>
 "use strict";
 (() => {
@@ -441,6 +455,7 @@ function showResult() {
   }
   if (L.lesson) text = won ? L.learn : "Wheels without the pull only dig. Try again.";
   $("rText").textContent = text;
+  $("rStop").hidden = !(won && (i >= 2 || daily));                          // the way on, after a few levels
   $("rNext").hidden = daily || !won || i === LEVELS.length - 1 || i === 105;
   (won ? $("rNext").hidden ? $("rMenu") : $("rNext") : $("rAgain")).focus({ preventScroll: true });
   for (let n = 0; n < stars; n++) setTimeout(() => SFX.star(n), n * 350 + 200);

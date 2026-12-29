@@ -18,7 +18,7 @@
 - **What the turning gives.** I let a turning point push with 25 to 60 % of the still one, they use measured curves that depend on the speed. Theirs is better founded. If the point really cuts, my 7 becomes 22.
 - Both sums leave out grass roots, and mine takes 5 % stones.
 
-**Better sentence:** "In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested."
+**Better sentence:** "In settled, moist garden soil the black dart gets past 2 cm somewhere between hardly ever and nearly always by our sums; it depends on how hard the first 5 cm are. (With the surface half as hard as 5 cm down, as we guessed before, it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever.) All the way in stays rare there, 0 to about 16 of 100. A blunt stick and a kitchen scale show which in five minutes: testkit/push_test. Nothing is tested."
 
 ## The two inputs that move it most
 

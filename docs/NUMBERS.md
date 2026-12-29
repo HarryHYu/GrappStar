@@ -21,7 +21,7 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Pull limit in the program | **40 N, at most 50 N** | set by us | [params.py](../base/spec/params.py) | 8 Dec 2026 |
 | The winch without a program | **pulls 149 to 202 N, then pins break or the motor stops** | calculated | [RANGE_NOTE.md](../base/out/d51/physics/RANGE_NOTE.md) | 23 Dec 2026 |
 | Rope test of the black dart | **80 N, 5 seconds** | set by us | [round37.py](../kedge/round37.py) | 23 Dec 2026 |
-| Drills get past 2 cm in settled, moist garden soil | **roughly 10 to 30 of 100 places, all the way in 0 or 1** | calculated by three sums, for the leg out in front | [SECOND_CHANCE.md](next_version/drill_bite/second_chance/SECOND_CHANCE.md) | 24 Dec 2026 |
+| Drills get past 2 cm in settled, moist garden soil | **hardly ever to nearly always, by how hard the top 5 cm are (10 to 30 of 100 with the old guess); all the way in 0 to about 16** | calculated, for the leg out in front | [SECOND_CHANCE.md](next_version/drill_bite/second_chance/SECOND_CHANCE.md) | 29 Dec 2026 |
 | Hold in settled, moist soil, drills all the way in | **38 N (20 to 60)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
 | Hold in a dug bed, all the way in | **17 N (10 to 28)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
 | Hold in damp sand, all the way in | **14 N (8 to 25)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
@@ -59,4 +59,4 @@ You find one of these in a paper, and it does not say "old"? Then the paper is b
 | a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |
 | of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |
 | a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |
-| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | roughly 10 to 30 of 100 places, settled and moist, by three sums |
+| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | hardly ever to nearly always, settled and moist, by how hard the first 5 cm are |

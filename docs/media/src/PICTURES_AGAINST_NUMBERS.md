@@ -5,7 +5,7 @@ Every film, still and 3D page was looked at on 24 December 2026 and held against
 
 What was seen most often:
 
-1. **The drills are all the way in and the dart holds.** By our sums that happens in about 6 to 21 of 100 tries in freshly dug soil and in 0 or 1 of 100 in settled garden soil.
+1. **The drills are all the way in and the dart holds.** By our sums that happens in about 6 to 21 of 100 tries in freshly dug soil and in 0 to about 16 of 100 in settled garden soil (by the guess about the first 5 cm).
 2. **The dart is an older one.** All pictures show version 37. The newest drawing (round 11, not printed) has black drills with a thread of 13 mm instead of 16, and they are 4 mm longer. The tips would come about 50 mm deep, in the pictures it is about 46.
 3. No picture shows a drill deeper than it can go, a thrown scoop that holds, or a rover pulled out of a hole. No dart stands deeper than its own drawing allows.
 
@@ -55,7 +55,7 @@ What was seen most often:
 
 | File | What one sees | What is true | Line |
 |---|---|---|---|
-| Website, moving scene | a button shows two grounds: in a bare, freshly dug bed both drills go all the way in, in settled soil the points stop after about 1 cm and the dart stands with its tail up. Later the rover climbs a slope of 15 degrees | 6 to 21 of 100, and 0 or 1 of 100. The settled soil stops the drill at 5 or 13 mm, by two sums | yes, both beside the button |
+| Website, moving scene | a button shows two grounds: in a bare, freshly dug bed both drills go all the way in, in settled soil the points stop after about 1 cm and the dart stands with its tail up. Later the rover climbs a slope of 15 degrees | 6 to 21 of 100, and 0 to about 16 of 100 (by the guess about the surface). The settled soil stops the drill at 5 or 13 mm, by two sums | yes, both beside the button |
 | `base/out/system/sim.html`, whole mission | the dart flies 4.6 m at 7.3 m/s, holds, and the winch pulls with 15 cm a second | flight: today's springs since 24 December (before: 5.7 m, 8.1 m/s). The winch should wind 5 to 7 cm a second, holds seldom | now, in the title and in the words of each step |
 | `kedge/sim_righting/index.html` | buttons "7 N" and "25 N per drill" | typed in by us, taken back since. Today 6 and 38 N for both drills together | now |
 | Build it in 3D | the plastic dart and the launcher | the dart is the one that is printed in plastic, so version 37 is right | not needed |

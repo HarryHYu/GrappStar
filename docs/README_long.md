@@ -100,7 +100,7 @@ None of these was measured on the present machine.
 
 <details><summary>In how many of 100 places? All the numbers</summary>
 
-(The black dart is the next one, in the stronger plastic; its drills are thinner, 13 mm and not 16.) All calculated. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm in roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever, and all the way in in 0 or 1. Nothing is tested. In freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
+(The black dart is the next one, in the stronger plastic; its drills are thinner, 13 mm and not 16.) All calculated. The hold counts only if the drills get into the ground, and the first 2 cm are the open question. In settled, moist garden soil the black dart gets past 2 cm somewhere between hardly ever and nearly always by our sums; it depends on how hard the first 5 cm are. (With the surface half as hard as 5 cm down, as we guessed before, it is roughly 10 to 30 of 100 places by three sums, in lawns in 4 to 11, in dry ground hardly ever.) All the way in stays rare there, 0 to about 16 of 100. A blunt stick and a kitchen scale show which in five minutes: testkit/push_test. Nothing is tested. With that guess, in freshly dug beds it is 31 to 71 of 100, in damp sands 86 to 100, by two sums. All with the leg out in front and the rope loose. The program does not swing the leg out yet: with it as it is, 2 to 8 of 100 settled soils. The 38 N are for drills about 5 cm deep. Where they really stop, even with a gentle pull while drilling, only 6 to 8 of 100 settled soils hold that much, 14 to 42 if the top 2 cm are firm. (Corrected on 24 December with turning tests by others.) A test of 20 minutes by hand decides it.
 
 </details>
 
@@ -115,6 +115,7 @@ The sums and their weak points are in the [report](report/GrappStar_Report.md). 
 
 - **Resettable Land Anchor Launcher (2025),** a university team working with NASA ([paper](https://doi.org/10.1109/ICRA55743.2025.11128100)). A spring launcher on a small rover
   throws a 250 g plough on a line, and the rover winches itself along. They built it and **measured** 75 N on average (five level pulls, 58 to 90 N; each is the highest force during up to 60 cm of pulling, after a first 60 cm of dragging to bury it), in dry unprepared beach sand. In dry sand that is far better than our calculated 6 N.
+- **Anchoring device, Germany 1986** ([patent DE 36 17 566](https://patents.google.com/patent/DE3617566A1/en), expired). The closest one: a vehicle that cannot climb a river bank throws an anchor on a rope, legs stand it up, a screw is driven in by a powder charge, and the winch pulls the vehicle up.
 - **Remote Anchoring Module, Tethers Unlimited** ([US patent application 2017/0121927](https://patents.google.com/patent/US20170121927A1/en)). A launched anchor on a line that turns upright and drills itself in. The application was abandoned.
 - **Rocket thrown ground anchor for armoured vehicles** ([US patent 3,828,497, 1974](https://patents.google.com/patent/US3828497A/en), expired). It rights itself when the line is pulled and digs in, and the vehicle winches itself out.
 
@@ -185,11 +186,12 @@ You need git and Python 3.10, 3.11 or 3.12. Copy the address of the project from
 ```bash
 git clone --depth 1 --filter=blob:none --sparse -b dart-v1 ADDRESS grappstar
 cd grappstar && git sparse-checkout set jetson && cd jetson
+python3 -m venv .venv && . .venv/bin/activate      # a place of its own for the packages
 python3 -m pip install -r requirements.txt opencv-python-headless
 python3 -m grappstar serve --sim
 ```
 
-On Windows type `py` instead of `python3` and use the program Git Bash (not tried on Windows). Then open http://localhost:8080 in your browser. Ctrl and C ends it. You can play a whole mission on the operator's page, against a simulated launcher, dart and cameras.
+On Windows type `py` instead of `python3`, use the program Git Bash, and `. .venv/Scripts/activate` instead of `. .venv/bin/activate` (not tried on Windows). For the exact versions that were last tried: `jetson/requirements_pc_exact.txt`. Then open http://localhost:8080 in your browser. Ctrl and C ends it. You can play a whole mission on the operator's page, against a simulated launcher, dart and cameras.
 
 ## Run the tests
 

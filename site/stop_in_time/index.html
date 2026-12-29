@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stop in time: a small rover game">
+<meta property="og:description" content="Drive, stop before the wheels dig in, back out. A game, not a simulation of the real machine.">
+<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">
+<meta property="og:image:alt" content="Computer picture: the dart holding in dark soil">
+<meta name="twitter:card" content="summary_large_image">
+<title>STOP IN TIME</title>
+<meta name="description" content="Drive over sand. Let go before the wheels dig in, then back out gently. Ten rovers.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0d0b0c;color:#f7ead7;font:600 1rem/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+a.back,button{position:fixed;top:calc(8px + env(safe-area-inset-top));font:inherit;color:#f7ead7;background:#241c19cc;border:2px solid #4a3a30;border-radius:10px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+a.back{left:8px;font-size:1.25rem}#snd{right:8px;font-size:1.25rem}
+:focus-visible{outline:3px solid #f7ead7;outline-offset:2px}
+#end{position:fixed;inset:0;background:#0d0b0cee;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:64px 14px 20px;overflow:auto;text-align:center}
+#end[hidden]{display:none}
+.big{font-size:3.25rem;font-weight:900;color:#E8622C;line-height:1}
+.row{display:flex;gap:3px;justify-content:center}.row svg{width:30px;height:20px}
+.sub{font-size:1.25rem}.small{font-size:0.8125rem;color:#bfab93;max-width:330px}
+@media (min-width:1000px) and (min-height:600px){.big{font-size:4rem}#score{font-size:64px!important}.row svg{width:66px;height:44px}.sub{font-size:2.25rem}.small{font-size:1.25rem;max-width:760px}a.back,#snd{min-width:66px;min-height:66px;font-size:2rem}}
+#end a.next{color:#f7ead7;border:2px solid #E8622C;border-radius:10px;padding:10px 18px;font-weight:900;text-decoration:none}#end a.real{color:#E8622C;padding:8px}
+#again{position:static;font-size:1.875rem;padding:0 34px;min-height:64px;background:#E8622C;border-color:#E8622C;color:#1b0d06}
+</style>
+</head>
+<body>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Stop in time: a small rover game</h1>
+<main style="display:contents">
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>
+<canvas id="c" aria-label="Hold to drive. Let go when the wheels spin, then back out with short holds. The space bar works too."></canvas>
+<a class="back" href="../index.html" aria-label="Back to GrappStar">←</a>
+<button id="snd" aria-label="Sound on or off">🔇</button>
+<div id="end" hidden role="dialog" aria-label="Your result">
+  <div class="big" id="score"></div>
+  <div class="row" id="mine"></div>
+  <div class="sub">🔔 An alarm: about 2 of 10<br><span style="font-size:.75em">(1 to 3)</span></div>
+  <div class="row" id="theirs"></div>
+  <p class="small" style="color:#f7ead7">Your score and the alarm cannot be compared: this is a game.</p>
+  <p class="small">It compares wheel speed with real movement, then you drive straight back. Calculated from guesses, nothing tested: 19 of 100 stuck rovers of 5 to 10 kg in dry sand as the middle value, 12 to 29.</p>
+  <button id="again" aria-label="Play again">↻</button>
+  <a class="next" href="../pull_low/index.html">Next game: Pull low ▶</a>
+  <a class="real" href="../drive-back.html">Real: try backing out with a toy car</a>
+</div>
+</main>
+<script>
+"use strict";
+(() => {
+const $ = id => document.getElementById(id), cv = $("c"), cx = cv.getContext("2d");
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+
+/* ---------- sound: off until asked for ---------- */
+let ac = null, motor = null, grit = null, sound = false;
+function engine(rpm, spin) {
+  if (!ac || !motor) return;
+  const t = ac.currentTime;
+  motor.o.frequency.setTargetAtTime(60 + rpm * 90 + spin * 170, t, .04); motor.g.gain.setTargetAtTime(sound && rpm > 0 ? .05 + spin * .05 : 0, t, .05);
+  grit.g.gain.setTargetAtTime(sound ? spin * spin * .5 : 0, t, .05);
+}
+function startSound() {
+  if (ac) return ac.resume();
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = "sawtooth"; f.type = "lowpass"; f.frequency.value = 600; g.gain.value = 0; o.connect(f).connect(g).connect(ac.destination); o.start(); motor = { o, g };
+  const b = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = ac.createBufferSource(), f2 = ac.createBiquadFilter(), g2 = ac.createGain(); s.buffer = b; s.loop = true; f2.type = "bandpass"; f2.frequency.value = 1800; g2.gain.value = 0; s.connect(f2).connect(g2).connect(ac.destination); s.start(); grit = { g: g2 };
+}
+function note(f, dur, at = 0, type = "square", to = 0) {
+  if (!sound || !ac) return;
+  const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+}
+
+/* ---------- ten patches ---------- */
+let P, i, results, state, t, drive, onset, dig, slip, sink, x, wheel = 0, holding, gas, away, wait, clock = 0, bits = [], bumps;
+let rnd = Math.random;
+function newGame() {
+  P = Array.from({ length: 10 }, (_, n) => ({ onset: n ? 1 + rnd() * 2.6 : 1.3, dig: n ? (rnd() < .4 ? .28 + rnd() * .3 : 1.3 + rnd() * 1.8) : 1.1, bump: rnd() < .6 ? .25 + rnd() * .5 : -1 }));
+  i = 0; results = []; $("end").hidden = true; patch();
+}
+function patch() {
+  const p = P[i]; state = "go"; t = 0; drive = 0; onset = p.onset; dig = p.dig; bumps = p.bump * p.onset; slip = 0; sink = 0; x = 0; holding = false; gas = 0; away = 0; wait = 0; bits = [];
+}
+/* slip: how much faster the wheels turn than the rover moves; it is all the player gets */
+function step(dt) {
+  clock += dt;
+  if (state === "go") {
+    if (holding) {
+      drive += dt;
+      const bump = p0() > 0 && Math.abs(drive - bumps) < .09 ? .22 : 0;          // a harmless stone now and then
+      slip = drive < onset ? bump : clamp((drive - onset) / dig, 0, 1);
+      sink = drive < onset ? 0 : slip * slip;
+      x += dt * (1 - slip); wheel += dt * (7 + slip * 26);
+      if (slip >= 1) end("dug");
+    } else {
+      slip = Math.max(0, slip - dt * 6);
+      if (drive > .15) {                                                   // let go: from now on it goes back
+        if (drive < onset) { state = "early"; wait = 1.1; note(330, .15); note(250, .25, .15); }
+        else { state = "back"; gas = 0; need = .5 + sink * .9; note(520, .08); }
+      }
+    }
+  } else if (state === "back") {                 // short, gentle holds: too long and the wheels spin again
+    if (holding) {
+      gas += dt * 1.7; const limit = .95 - sink * .35;
+      if (gas > limit) { slip = clamp((gas - limit) * .9, 0, 1); sink = Math.min(1, sink + dt * slip * .48); wheel -= dt * 30; }
+      else { slip = 0; away += dt * (.35 + gas * .5); x -= dt * (.25 + gas * .4); wheel -= dt * (4 + gas * 8); }
+      if (sink >= 1) end("dug");
+      else if (away >= need) end("saved");
+    } else { gas = Math.max(0, gas - dt * 9); slip = Math.max(0, slip - dt * 7); }
+  } else {
+    if (state === "saved") { x -= dt * 1.4; wheel -= dt * 12; }
+    if (state === "early") { x -= dt * .8; wheel -= dt * 6; }
+    if ((wait -= dt) <= 0) { i++; if (i < 10) patch(); else finish(); }
+  }
+  if (state === "go" || state === "back") { if (holding && Math.random() < dt * (6 + slip * slip * 160)) dust(slip); engine(holding ? (state === "go" ? 1 : .4 + gas * .5) : 0, holding ? slip : 0); }
+  else engine(0, 0);
+  for (const b of bits) { b.t -= dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 9 * dt; }
+  bits = bits.filter(b => b.t > 0);
+}
+let need = 1;
+const p0 = () => P[i].bump;
+function end(how) {
+  state = how; holding = false; slip = 0; wait = how === "dug" ? 1.6 : 1.2; results.push(how === "saved");
+  if (how === "dug") { note(200, .5, 0, "sawtooth", 45); if (navigator.vibrate && sound) navigator.vibrate(120); }
+  else { note(660, .09); note(880, .09, .09); note(1320, .25, .18); }
+}
+function dust(s) {
+  const dir = state === "back" ? 1 : -1, n = 1 + Math.floor(s * 4);
+  for (let k = 0; k < n; k++) bits.push({ wheel: Math.random() < .5 ? -1 : 1, x: 0, y: 0, vx: dir * (.3 + Math.random() * (1 + s * 3)), vy: -(.5 + Math.random() * (1 + s * 4)), t: .25 + Math.random() * .5, r: .02 + Math.random() * .035 * (1 + s) });
+}
+const icon = (on, col, lost) => `<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M3 4h20l5 6H3z" fill="${on ? col : "#3d302a"}"/><circle cx="8" cy="14" r="5" fill="${on ? col : "#3d302a"}"/><circle cx="22" cy="14" r="5" fill="${on ? col : "#3d302a"}"/>${lost ? '<path d="M8 3l14 14M22 3L8 17" stroke="#f7ead7" stroke-width="3"/>' : on ? '<path d="M9 9l4 5 8-9" fill="none" stroke="#0d0b0c" stroke-width="3"/>' : ""}</svg>`;
+function finish() {
+  state = "end"; const n = results.filter(Boolean).length;
+  $("score").textContent = `${n} of 10 rovers saved`; $("score").style.fontSize = "34px";
+  $("mine").innerHTML = results.map(r => icon(r, "#3ddc84", !r)).join("");
+  $("theirs").innerHTML = Array.from({ length: 10 }, (_, k) => icon(k < 2, "#ffd23f")).join("");
+  $("end").hidden = false;
+}
+
+/* ---------- drawing ---------- */
+function lift(ax, ay, r) {                                    // a finger going up, again and again: let go
+  const q = (clock * 1.8) % 1, x = ax + r * 1.5, y = ay - q * r * 1.1;
+  cx.fillStyle = "#f7ead7"; cx.strokeStyle = "#0d0b0c"; cx.lineWidth = 3;
+  cx.beginPath(); cx.roundRect ? cx.roundRect(x - r * .2, y - r * .7, r * .4, r * 1.1, r * .2) : cx.rect(x - r * .2, y - r * .7, r * .4, r * 1.1); cx.stroke(); cx.fill();
+  cx.beginPath(); cx.moveTo(x - r * .45, y - r * .95); cx.lineTo(x, y - r * 1.4); cx.lineTo(x + r * .45, y - r * .95); cx.lineWidth = 8; cx.stroke(); cx.strokeStyle = "#f7ead7"; cx.lineWidth = 4; cx.stroke();
+}
+let W = 0, H = 0, DPR = 1;
+const poly = (pts, col) => { cx.beginPath(); pts.forEach(([a, b], k) => k ? cx.lineTo(a, b) : cx.moveTo(a, b)); cx.closePath(); cx.fillStyle = col; cx.fill(); };
+const gem = (x, y, r, n, col, turn = 0) => { for (let k = 0; k < n; k++) { const a = turn + k / n * 6.2832, b = turn + (k + 1) / n * 6.2832, f = 1 + .35 * Math.cos((a + b) / 2 + 2.3); poly([[x, y], [x + Math.cos(a) * r, y + Math.sin(a) * r], [x + Math.cos(b) * r, y + Math.sin(b) * r]], `rgb(${col.map(v => Math.min(255, v * f) | 0)})`); } };
+function draw() {
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const u = Math.min(W / 3.4, H / 5.2), ground = H * .64, rx = W * .5;
+  const g = cx.createLinearGradient(0, 0, 0, ground); g.addColorStop(0, "#10161f"); g.addColorStop(1, "#5a3a2c"); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  gem(W * .8, H * .2, u * .22, 9, [240, 170, 90]);
+  const far = x * u * .25;
+  for (let k = -1; k < W / 160 + 2; k++) { const n = Math.floor(far / 160) + k, a = k * 160 - (far % 160 + 160) % 160; poly([[a - 20, ground], [a + 60 + hash(n) * 40, ground - 40 - hash(n + 9) * 70], [a + 190, ground]], "#4a3026"); }
+  cx.fillStyle = "#c29a62"; cx.fillRect(0, ground, W, H - ground);
+  const scroll = x * u * 1.6, cell = 46;                               // the same sand everywhere
+  for (let k = -1; k < W / cell + 2; k++) {
+    const n = Math.floor(scroll / cell) + k, a = k * cell - (scroll % cell + cell) % cell;
+    for (let r = 0; r < 5; r++) { const y = ground + r * r * 10 + r * 12, h = 14 + r * 18, m = n * 13 + r; poly([[a, y], [a + cell, y], [a + hash(m) * cell, y + h]], `rgb(${[206, 168, 108].map(v => v * (1.06 - r * .1 + (hash(m + 5) - .5) * .12) | 0)})`); }
+  }
+  // the rover
+  const wr = u * .24, L = u * 1.25, deep = sink * wr * 1.25, shake = slip * slip * 4, sx = rx + Math.sin(clock * 90) * shake, sy = ground - wr + deep + Math.cos(clock * 77) * shake * .6;
+  const tilt = (state === "back" || state === "go" ? 1 : 1) * sink * (state === "back" ? .05 : -.09);
+  cx.save(); cx.translate(sx, sy); cx.rotate(tilt);
+  const y = v => v * wr;
+  poly([[-L * .68, y(-.35)], [-L * .56, y(-1.7)], [L * .46, y(-1.7)], [L * .72, y(-.9)], [L * .56, y(-.15)]], "#3a3438");
+  poly([[-L * .56, y(-1.7)], [L * .46, y(-1.7)], [L * .4, y(-2.02)], [-L * .5, y(-2.02)]], "#24407a");
+  poly([[L * .12, y(-1.7)], [L * .2, y(-2.9)], [L * .24, y(-2.9)], [L * .28, y(-1.7)]], "#2f6fe0");
+  gem(L * .22, y(-3.1), wr * .42, 8, [232, 98, 44]);
+  const face = state === "dug" ? "x" : state === "saved" ? "^" : slip > .45 ? "o" : ".";
+  cx.fillStyle = "#0d0b0c"; cx.strokeStyle = "#0d0b0c"; cx.lineWidth = Math.max(2, wr * .08);
+  for (const s of [-1, 1]) { const ex = L * .22 + s * wr * .16, ey = y(-3.12); cx.beginPath(); const q = wr * .09;
+    if (face === "x") { cx.moveTo(ex - q, ey - q); cx.lineTo(ex + q, ey + q); cx.moveTo(ex + q, ey - q); cx.lineTo(ex - q, ey + q); cx.stroke(); }
+    else if (face === "^") { cx.moveTo(ex - q, ey + q); cx.lineTo(ex, ey - q); cx.lineTo(ex + q, ey + q); cx.stroke(); }
+    else { cx.arc(ex, ey, face === "o" ? q * 1.3 : q * .8, 0, 7); cx.fill(); } }
+  for (const s of [-L / 2, L / 2]) { gem(s, 0, wr, 10, [44, 38, 40], wheel); gem(s, 0, wr * .45, 6, [150, 146, 156], wheel); for (let k = 0; k < 6; k++) { const a = wheel + k * 1.047; poly([[s + Math.cos(a) * wr * .9, Math.sin(a) * wr * .9], [s + Math.cos(a + .2) * wr * 1.2, Math.sin(a + .2) * wr * 1.2], [s + Math.cos(a + .4) * wr * .9, Math.sin(a + .4) * wr * .9]], "#171313"); } }
+  // the faster the wheels turn for nothing, the more spin lines: the eye's version of the whine
+  if (slip > .04) { cx.strokeStyle = "#f7ead7"; cx.lineCap = "round"; cx.lineWidth = 2 + slip * 3; for (const s of [-L / 2, L / 2]) for (let k = 0; k < 1 + Math.floor(slip * 5); k++) { const a = wheel * 1.7 + k * 2.4, q = wr * (1.32 + .09 * (k % 3)); cx.globalAlpha = .4 + slip * .6; cx.beginPath(); cx.arc(s, 0, q, a, a + .5 + slip); cx.stroke(); } cx.globalAlpha = 1; }
+  cx.restore();
+  // sand over the sunk wheels
+  if (deep > 2) for (const s of [-L / 2, L / 2]) poly([[rx + s - wr * 1.7, ground + 2], [rx + s - wr * .5, ground - deep * .35], [rx + s + wr * .6, ground - deep * .2], [rx + s + wr * 1.7, ground + 2], [rx + s + wr * 1.2, ground + deep + wr * .25], [rx + s - wr * 1.2, ground + deep + wr * .25]], "#b8905a");
+  for (const b of bits) { cx.fillStyle = "#f0d49c"; const s = Math.max(2, b.r * u); cx.fillRect(rx + b.wheel * L / 2 + b.x * u * .6, ground + b.y * u * .35, s, s); }
+  // what the thumb does next: a big arrow, pulsing
+  if (state === "go" || state === "back") {
+    const back = state === "back", ax = rx, ay = H * .86, r = Math.min(46, u * .42) * (holding ? .9 : 1 + .06 * Math.sin(clock * 5));
+    gem(ax, ay, r, 16, holding ? [247, 234, 215] : [232, 98, 44]);
+    const d = back ? -1 : 1; poly([[ax - d * r * .3, ay - r * .45], [ax + d * r * .5, ay], [ax - d * r * .3, ay + r * .45]], "#1b0d06");
+    if (back) { cx.strokeStyle = "#3ddc84"; cx.lineWidth = 6; cx.beginPath(); cx.arc(ax, ay, r + 9, -1.57, -1.57 + 6.283 * clamp(away / need, 0, 1)); cx.stroke(); }
+    if (holding && slip > .15 && (results.filter(Boolean).length < 2 || i < 2)) lift(ax, ay, r);
+    if (!i && !back && !holding && drive === 0) { cx.fillStyle = "#f7ead7"; const q = ay - r - 34 + Math.sin(clock * 6) * 6; poly([[ax - 12, q], [ax + 12, q], [ax, q + 16]], "#f7ead7"); }
+  }
+  // the big sign after a patch
+  if (state === "saved" || state === "dug" || state === "early") {
+    const ax = rx, ay = H * .3, r = u * .42;
+    gem(ax, ay, r, 16, state === "saved" ? [61, 220, 132] : state === "dug" ? [232, 80, 50] : [150, 140, 134]);
+    cx.strokeStyle = "#0d0b0c"; cx.lineWidth = r * .18; cx.lineCap = cx.lineJoin = "round"; cx.beginPath();
+    if (state === "saved") { cx.moveTo(ax - r * .45, ay + r * .02); cx.lineTo(ax - r * .1, ay + r * .38); cx.lineTo(ax + r * .5, ay - r * .32); }
+    else if (state === "dug") { cx.moveTo(ax - r * .38, ay - r * .38); cx.lineTo(ax + r * .38, ay + r * .38); cx.moveTo(ax + r * .38, ay - r * .38); cx.lineTo(ax - r * .38, ay + r * .38); }
+    else { cx.arc(ax, ay - r * .15, r * .26, 3.4, 7.6); cx.lineTo(ax, ay + r * .25); cx.moveTo(ax, ay + r * .52); cx.lineTo(ax, ay + r * .53); }
+    cx.stroke();
+  }
+  // ten rovers
+  const s = Math.min(W > 700 && H > 600 ? 62 : 26, (W - 20) / 10);
+  for (let k = 0; k < 10; k++) { const a = W / 2 - 5 * s + k * s + 2, b = 62, col = k < results.length ? (results[k] ? "#3ddc84" : "#e85032") : k < i || (k === i && state === "early") ? "#8a807a" : "#3d302a";
+    cx.fillStyle = col; cx.fillRect(a + 1, b, s - 7, s * .22); cx.beginPath(); cx.arc(a + 4, b + s * .3, s * .14, 0, 7); cx.arc(a + s - 8, b + s * .3, s * .14, 0, 7); cx.fill(); if (k < results.length) { cx.strokeStyle = results[k] ? "#0d0b0c" : "#f7ead7"; cx.lineWidth = s * .1; cx.beginPath(); if (results[k]) { cx.moveTo(a + s * .2, b + s * .1); cx.lineTo(a + s * .32, b + s * .24); cx.lineTo(a + s * .55, b - s * .04); } else { cx.moveTo(a + s * .15, b - s * .05); cx.lineTo(a + s * .55, b + s * .4); cx.moveTo(a + s * .55, b - s * .05); cx.lineTo(a + s * .15, b + s * .4); } cx.stroke(); } if (k === i) { cx.strokeStyle = "#f7ead7"; cx.lineWidth = 1.5; cx.strokeRect(a - 2, b - 4, s - 2, s * .7); } }
+}
+/* turned-back rovers count as not saved: keep the row honest */
+const settle = () => { while (results.length < i) results.push(false); };
+
+/* ---------- one thumb ---------- */
+let finger = null;
+const down = () => { if (state === "go" || state === "back") holding = true; if (sound) startSound(); };
+const up = () => { holding = false; };
+cv.addEventListener("pointerdown", e => { e.preventDefault(); if (finger !== null) return; finger = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (x) {} down(); });
+for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, e => { if (e.pointerId === finger) { finger = null; up(); } });
+cv.addEventListener("contextmenu", e => e.preventDefault());
+addEventListener("keydown", e => { if ((e.code === "Space" || e.code === "Enter") && state !== "end" && e.target.tagName !== "BUTTON") { e.preventDefault(); if (!e.repeat) down(); } });
+addEventListener("keyup", e => { if (e.code === "Space" || e.code === "Enter") up(); });
+addEventListener("blur", () => { up(); finger = null; });
+$("snd").onclick = () => { sound = !sound; $("snd").textContent = sound ? "🔊" : "🔇"; if (sound) startSound(); else engine(0, 0); };
+$("again").onclick = newGame;
+
+const tick = dt => { const before = i; step(dt); if (i !== before) settle(); if (state === "end" && results.length < 10) { settle(); finish(); } };
+function size() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; }
+addEventListener("resize", size);
+let last = 0, manual = false;
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!document.hidden && !manual) tick(dt); draw(); requestAnimationFrame(frame); }
+size(); newGame(); requestAnimationFrame(frame);
+// for tests only: a page opened with #test can be driven without a clock
+if (location.hash === "#test") window.TEST = { tick, newGame, hold: h => { h ? down() : up(); }, manual: m => { manual = m; }, seed: s => { rnd = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; }, get g() { return { state, i, results: results.slice(), slip, sink, gas, away, need, drive, onset, dig, t: clock }; } };
+})();
+</script>
+</body>
+</html>

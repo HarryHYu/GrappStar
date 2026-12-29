@@ -33,10 +33,10 @@ Arduino: copy `arduino/stuck_alarm/`. `StuckAlarm.h` is the same rule with the s
 
 | Half lost = `lost`, samples = `hold` | false "slipping" per hour | false "stop now" per hour | real dig-ins in time (of 18) | real calls with no dig-in, per 10 min |
 |---|---|---|---|---|
-| 40 %, 3 | 55 | 6 | 16 | 4.1 |
-| 50 %, 1 | 26 | 0.6 | 15 | 3.8 |
-| **50 %, 3 (set)** | **14** | **0.2** | **12** | **3.2** |
-| 60 %, 3 | 3 | 0 | 7 | 2.3 |
+| 40 %, 3 | 55 | 6 | 16 | 4.2 |
+| 50 %, 1 | 26 | 0.5 | 15 | 3.9 |
+| **50 %, 3 (set)** | **14** | **0.1** | **12** | **3.2** |
+| 60 %, 3 | 3 | 0 | 7 | 2.4 |
 | 70 %, 3 | 0.3 | 0 | 4 | 1.6 |
 
 **The choice is a trade:** `hold=1` catches three more real dig-ins and calls falsely twice as often. All pretend dig-ins were caught at every setting, about 1.7 s after they began: they are **too easy**, so trust the real column.
@@ -46,5 +46,6 @@ Arduino: copy `arduino/stuck_alarm/`. `StuckAlarm.h` is the same rule with the s
 - How fast **your** rover digs in. If it is under 2 s, this calls too late.
 - Whether backing out works on your ground. Stopping is safe; backing out can dig too.
 - The depth guess: sums, never measured on a small wheel.
-- Slow crawling under 3 cm/s, sliding sideways, turning on the spot: not handled.
+- Wheels slower than 1 cm/s, sliding sideways, turning on the spot: not handled.
+- A bump of half a second, a frozen sensor, a wheel that is not measured: two numbers cannot tell. See [the drives that fool it](TRICKY.md).
 - Anything about a real webcam, board or rover of ours: **not tested.**

@@ -1,0 +1,6 @@
+SIMULATED. Ten pulls: 5 with the string 3 cm, 5 with it 12 cm over the strip. Each height is read wrong by about 2 mm, for all 5 pulls alike.
+Says holds / WRONG / open, in %
+  one pull spreads by                                        5 %              10 %              15 %              20 %              30 %
+  lever rule true (4 times the pull)                 100 / 0 / 0        99 / 0 / 1       87 / 0 / 13       57 / 0 / 43       12 / 0 / 88
+  height counts half (2 times the pull)              0 / 100 / 0        0 / 97 / 3       0 / 74 / 26       0 / 53 / 47       0 / 27 / 73
+  height does not matter (same pull)                 0 / 100 / 0       0 / 100 / 0       0 / 100 / 0       0 / 100 / 0        0 / 99 / 1

@@ -787,7 +787,7 @@ Said on the page, but in no paper of this project (general workshop knowledge, p
 |  |  | firmware/dart/FAILURE_MODES.md:69 | one phone on the dart at a time |
 | `ds6` | Question: Does it write: draws no current? | firmware/dart/kedge_dart/kedge_logic.h:1272 | deploy draws no current: wire open or shorted |
 | `ds7` | Question: Does it write: over current, or LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1144 | TRIP: over current, all stopped |
-| `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1145 | LOW RAIL: battery flat, all stopped |
+| `ds7b` | Question: Is it LOW RAIL? | firmware/dart/kedge_dart/kedge_logic.h:1145 | LOW RAIL: motor power under 5.6 V (flat or off), all stopped |
 | `ds8` | Answer: It ran against something half way | firmware/dart/BENCH_TEST.md:149 | `stalled: deploy at ... mA, stopped` |
 |  |  | firmware/dart/README.md:169 | are guesses from motor data and older bench |
 | `dr1` | Question: Is the battery above 7.4 volts? | firmware/dart/WIRING.md:99 | Under 7.4 V: charge first. |

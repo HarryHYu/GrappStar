@@ -11,6 +11,7 @@ HELP = """The warning "digging in" is NOT to be relied on. On real recordings of
 
 python3 -m smart_rover check     what can this machine do?
 python3 -m smart_rover demo      the desk demo: MOVING, STUCK, CANNOT TELL
+python3 -m smart_rover scan      the ground scanner: green, yellow, red squares lying on the ground, r records (ground_scanner/README.md)
 python3 -m smart_rover box       the black box: keeps the last 30 seconds of the camera, SPACE saves them
 python3 -m smart_rover rescue    the same, and what it would tell the motors: OFF, then slowly back
 python3 -m smart_rover probe     try the ground: 15 cm asked, how far did it come?
@@ -103,11 +104,21 @@ def main(argv):
     if not argv or what in ("help", "-h"):
         say(HELP)
         return 0
-    if what not in ("check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") and not what.startswith("-"):
+    if what not in ("scan", "check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") and not what.startswith("-"):
         say("I don't know the word \"%s\". These work:\n%s" % (what, HELP))
         return 2
     try:
-        if what == "check":
+        if what == "scan":
+            m = missing()
+            if m:
+                say(m)
+                return 2
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ground_scanner"))
+            from scanner import main as run
+
+            def go(a):
+                return run(a)
+        elif what == "check":
             from smart_rover.check import main as go
         elif what == "result":
             from smart_rover.result import main as go
@@ -131,7 +142,7 @@ def main(argv):
                 from smart_rover.desk import main as go
         signal.signal(signal.SIGINT, signal.default_int_handler)
         sys.unraisablehook = _quiet                              # Ctrl+C in a moment where Python can only print it: start the stop again
-        r = go(argv[1:] if what in ("check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") else argv)
+        r = go(argv[1:] if what in ("scan", "check", "demo", "rescue", "probe", "ruler", "slip", "watch", "digin", "box", "result") else argv)
         return r if isinstance(r, int) else 0
     except KeyboardInterrupt:
         say("Stopped.")

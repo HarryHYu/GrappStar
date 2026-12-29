@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../logo.svg" type="image/svg+xml"><title>Which part of a self-rescue helps a small stuck rover most? A map from guessed inputs</title>
+<style>
+@page{size:A4;margin:15mm 16mm 15mm}
+body{font:9.3pt/1.28 'Liberation Serif',Times,serif;color:#111;margin:0}
+h1{font:bold 16pt/1.15 'Liberation Sans',Arial;margin:0 0 3pt}h2{font:bold 10.4pt/1.2 'Liberation Sans',Arial;margin:7pt 0 2pt;break-after:avoid}
+.by{font-size:9pt;color:#333;margin:0 0 5pt}.abs{border:.6pt solid #444;padding:4pt 7pt;margin:0 0 5pt}p{margin:0 0 4pt;text-align:justify;hyphens:auto}
+table{border-collapse:collapse;width:100%;font-size:8.6pt;line-height:1.2;margin:3pt 0 5pt;break-inside:avoid}th{text-align:left;border-top:.9pt solid #111;border-bottom:.6pt solid #111;padding:1.6pt 4pt}td{padding:1.4pt 4pt;vertical-align:top}tr:last-child td{border-bottom:.9pt solid #111}
+td.n,th.n{text-align:right}figure{margin:4pt 0 6pt;break-inside:avoid}figure img{width:100%;display:block}figcaption,.cap{font-size:8.6pt;line-height:1.22;margin:2pt 0 0}.cap{margin:5pt 0 1pt;break-after:avoid}ol{margin:2pt 0 4pt;padding-left:15pt}li{margin:0 0 2pt}.ref li{font-size:8.2pt;line-height:1.2}a{color:#111;text-decoration:none}
+@media screen{body{margin:0 auto!important;padding:16px!important;max-width:760px;background:#fff;color:#111}img{max-width:100%;height:auto}table{display:block;overflow-x:auto}}
+</style>
+<p><a href="../proof.html" style="display:inline-block;padding:10px 0;color:#111">Back to GrappStar</a></p>
+<h1>Which part of a self-rescue helps a small stuck rover most?<br>A map from guessed inputs</h1>
+<p class="by">Draft of 29 December 2026, a school project. Corrected the same day: tipping was counted too hard (part 8). Everything here is calculated. Nothing was built for this paper or tested for it.</p>
+<div class="abs"><b>In short.</b> A small rover that digs itself into dry sand can be warned early, can drive back out, or can pull itself out with an anchor and a winch. We asked which of these helps most. We followed 40,000 imagined rovers of 5 to 10 kg through the whole rescue, once with our own guesses for the forces and once with forces from a rough simulation of sand grains. Of 100 rovers that cannot go on forward, 15 (guesses) or 6 (simulation) only had to reverse. <b>Of 100 that need more help, an early alarm saves 16 or 6, and a thrown anchor after it saves another 17 or 15.</b> So neither is clearly the best rescue. But the alarm adds almost no mass, and an anchor set adds about 1 kg. These numbers are shares of an invented crowd and not predictions. Their use is to show what to measure first: the pull on a dug in rover with turning wheels.</div>
+
+<h2>1. The question</h2>
+<p>A wheeled rover in loose sand can spin its wheels until it sits on its belly. A person can lift it out, but on another planet nobody is there. Our project began with one answer: throw a small anchor on a rope and pull with a winch. But a throw is only one part of a rescue, and it comes last. So this paper asks: <b>of 100 small rovers that cannot drive on forward, how many does each part of a rescue save?</b> We begin with sand on Earth, because there we could measure it later.</p>
+
+<h2>2. What others did</h2>
+<p><b>Anchors.</b> A university team built a launcher of 543 g that throws a 250 g anchor and pulls with a winch [2]. In dry sand the anchor held about 75 N level, after 60 cm of dragging. On loose simulated Moon soil their rover climbed 15&deg; alone and 17&deg; with the anchor; then the soil gave way. <b>Without an anchor.</b> A 400 kg test vehicle moved like an inchworm: some wheels stand still and hold while the others move. It pulled with about 37 % of its weight, against 27 % when rolling, and it freed itself from a stuck start [3]. Our rover cannot do this, and it is not in our map. <b>Warning.</b> A 15 kg rover found wheel slip with more than 92 % accuracy, without a camera [4]. An open data set shows a robot in forest and snow over a year [1]; in 18 cases it dug itself in, and our alarm rule, played on these recordings, was in time in 13. <b>Forces.</b> Single locked wheels in dry sand needed 0.84 to 0.97 of their load [5]. We found no measured pull for a whole small rover that is dug in, and no comparison of all the parts of a rescue in one sum. That is not proof that none exists.</p>
+
+<h2>3. The chain</h2>
+<p>We look only at rovers of 5, 7 and 10 kg in loose dry sand that cannot drive on <i>forward</i>. Some of them only have to reverse; we show them as their own group. Each one goes through three steps.</p>
+<ol><li><b>Alarm.</b> The rover compares how fast its wheels turn with how fast it moves. If half of the way is lost, it stops. An alarm in time means that the wheels are less deep.</li>
+<li><b>Back out.</b> It drives straight back in its own track, once. This works if the push of the wheels, with the help of the slope, is larger than the drag.</li>
+<li><b>Anchor.</b> If it is still stuck, a winch on the rover pulls on an anchor, while the wheels turn slowly to help. The rover is free if the <i>weakest</i> of three things is still stronger than the needed pull: the hold of the anchor, the winch (80 N, today's 40 N), and the pull at which the rover would tip over (we allow two thirds of it).</li></ol>
+<p>The needed pull is <i>N = W (x</i> cos <i>b</i> + sin <i>b)</i>. <i>W</i> is the weight with the rescue set on board, <i>b</i> the slope, and <i>x</i> the drag of the dug in rover minus the push of its own wheels, both as a share of the weight. If the motors are dead, <i>x</i> is the larger share for blocked wheels. The anchor stands in front (thrown) or behind (set by an arm before the crossing, so that the rover is pulled back).</p>
+<p>We compare today's launcher, which is a test bench: it weighs 6.3 kg, too heavy for a rover of 5 to 10 kg, throws a dart and has no alarm; a light launcher that is cocked by hand and throws one blade (set 1.1 kg); and an arm that sets the same kind of blade (1.7 kg), either every 4 m or only where a camera sees a reason. Only today's launcher was drawn for our project. The other two are ideas.</p>
+
+<h2>4. The inputs, and how unsure they are</h2>
+<p>For the most important number, the needed pull, we have two sets. <b>Set 1</b> is our guess, made from published measurements on single wheels and from judgement. <b>Set 2</b> comes from a simulation of sand grains in our project. It is a first, rough result and not a measurement. We never mix the two (Table 1). All other inputs are the same in both sets (Table 2). Forces, depth and slope are drawn by chance for every rover. Things that happen or not, such as dead motors, have a fixed chance; their ranges are used only in Figure 3. Table 2 describes the rovers before we sort out those that can drive on. After that, 18 of 100 (set 1) and 16 (set 2) have dead motors, and 56 and 51 stand uphill. So the two crowds are not quite the same.</p>
+<p class="cap"><b>Table 1.</b> Pull needed on level ground, as a share of the rover's weight. Middle values. "Drives on" means that no pull is needed.</p>
+<table><tr><th>Rover, depth of the wheels</th><th class=n>Blocked, set 1</th><th class=n>set 2</th><th class=n>Turning slowly, set 1</th><th class=n>set 2</th></tr>
+<tr><td>5 kg, 0.4 of the wheel radius</td><td class=n>0.75</td><td class=n>1.13</td><td class=n>drives on</td><td class=n>0.26</td></tr>
+<tr><td>5 kg, in to the axles</td><td class=n>1.30</td><td class=n>2.38</td><td class=n>0.43</td><td class=n>0.90</td></tr>
+<tr><td>10 kg, 0.4 of the wheel radius</td><td class=n>0.74</td><td class=n>1.05</td><td class=n>drives on</td><td class=n>0.12</td></tr>
+<tr><td>10 kg, in to the axles</td><td class=n>1.17</td><td class=n>1.69</td><td class=n>0.43</td><td class=n>0.77</td></tr></table>
+<p class="cap"><b>Table 2.</b> The other main inputs. M = measured by others, but on other machines. C = calculated in our project. G = guess.</p>
+<table><tr><th>Input</th><th>Middle and range</th><th>From</th></tr>
+<tr><td>Depth of the wheels</td><td>0.3 to 1.5 wheel radii, all equally likely</td><td>G</td></tr>
+<tr><td>Slope</td><td>half of the rovers 0 to 2&deg;, the others 2 to 20&deg;; as often up as down</td><td>G</td></tr>
+<tr><td>Motors dead</td><td>15 of 100 (5 to 30)</td><td>G</td></tr>
+<tr><td>Alarm comes in time</td><td>60 of 100 (35 to 90)</td><td>C: 13 of 18 on recordings of one large robot [1]; made lower by us</td></tr>
+<tr><td>Drag in the own track going back</td><td>0.6 to 1.1 times the drag going forward</td><td>G</td></tr>
+<tr><td>The blade sits at the first try</td><td>thrown 60 of 100 (35 to 80), set by the arm 60 (30 to 85)</td><td>C and G</td></tr>
+<tr><td>What a blade holds if it sits</td><td>about 50 N, 90 of 100 between 20 and 120 N; if it does not sit, 5 N</td><td>M: 75 N for a similar anchor [2]; G</td></tr>
+<tr><td>Rope runs free; blade stays whole; arm works</td><td>90; 80; 85 of 100</td><td>G</td></tr>
+<tr><td>Anchor was set before exactly this hole</td><td>every 4 m: 90 of 100; camera chooses: about 30</td><td>G</td></tr></table>
+
+<h2>5. Results</h2>
+<figure><img src="squares.svg"><figcaption><b>Figure 1.</b> 100 stuck rovers go in. One square is one rover. All machines but today's launcher have the alarm and drive back first. Calculated from guesses, not tested.</figcaption></figure>
+<p class="cap"><b>Table 3.</b> Who saves whom? First the rovers that only had to reverse. Then, of 100 <i>others</i>, those that need more help.</p>
+<table><tr><th></th><th class=n>Set 1, our guesses</th><th class=n>Set 2, grain simulation</th></tr>
+<tr><td>Only had to reverse, of all 100</td><td class=n>15</td><td class=n>6</td></tr>
+<tr><td>Of 100 others: saved by the alarm and reversing</td><td class=n>16</td><td class=n>6</td></tr>
+<tr><td>Of 100 others: saved by the thrown anchor after that</td><td class=n>17</td><td class=n>15</td></tr>
+<tr><td>Of 100 others: saved by the thrown anchor if there is no alarm</td><td class=n>17</td><td class=n>11</td></tr>
+<tr><td>Of 100 others: not saved by alarm and thrown anchor together</td><td class=n>67</td><td class=n>79</td></tr></table>
+<p><b>Alarm or anchor? It depends on the sand.</b> In set 1 they save about the same number, in set 2 the anchor saves twice as many. They also help each other: after an alarm the wheels are less deep, and the anchor has less to pull. But the alarm adds almost no mass if the rover already has a camera and measures its wheel speed. That is a reason to build it first. It is not proof that it saves more.</p>
+<p><b>What an anchor needs.</b> The wheels must turn slowly during the pull. If they stand still, the anchor adds 0 to 3. The rope must leave the rover low: from 3 cm above the deck the launcher frees 44 in all, from 55 cm above the ground 37 (set 1). A simple rule keeps tipping rare: the rope leaves no higher than a third of the wheelbase. Today's launcher frees almost nobody with its dart. Most of the step from it to the light launcher is the alarm and reversing (second column of Figure 1).</p>
+<p><b>Launcher or arm: no winner.</b> In all, both free 44 in set 1. In set 2 it is 27 with the launcher and 33 with the arm. The arm keeps another 18 rovers out of the hole, because it tests its anchor before the crossing. But it must have set the anchor before exactly this hole. If a camera has to choose the place, it frees fewer rovers than the launcher. The arm also brings the rover back and not across.</p>
+<p><b>Most failures are not about the strength of the anchor.</b> With the light launcher (set 1) 21 of 100 fail because the line jams or the blade breaks, and 21 because the needed pull is more than two thirds of the pull that tips the rover over (many of these have dead motors). A blade that does not sit or is too weak stops 15.</p>
+<figure><img src="map.svg"><figcaption><b>Figure 2.</b> The map for dry, level sand: of 100 stuck rovers, how many come out <i>only because of the anchor</i>. Here the anchor is laid well (it sits in 85 of 100), nothing jams or breaks, the rope leaves very low (5 to 17 cm above hard ground at 7 kg), there is no alarm, and the set may weigh at most a third of the rover. This is a kinder case than Figure 1, so do not compare the numbers. The frame marks the place where a real light anchor could exist: 75 N was measured for a thrown anchor of a university team [2]. We know of no set for 200 N or 1000 N that is light enough and was tested.</figcaption></figure>
+<p><b>Each anchor has its own best size of rover.</b> For an anchor that holds 75 N, the map has its best place at about 7 kg in both sets, 54 of 100 in set 1 and 38 in set 2; 5 and 10 kg are close behind. A lighter rover cannot carry the set or tips over. A heavier one needs more pull than the anchor holds. With a higher rope the numbers fall.</p>
+
+<h2>6. What moves the answer most</h2>
+<figure><img src="moves.svg"><figcaption><b>Figure 3.</b> One input at a time is set to its low and to its high end. The line is the result with the middle values: 46 and 29 of 100. This figure is for a light launcher that cocks itself and throws up to three times, which is slightly better than the one in Figure 1.</figcaption></figure>
+<p>In set 2 the forces decide: the drag of the dug in rover alone moves the result from 12 to 46 of 100. In set 1 the slope, the drag, the alarm and dead motors all matter about equally. No single input lifts the result above 53. The slopes also decide who gets the credit. If all rovers stand uphill, alarm and reversing free 43 of all 100 and the thrown anchor 9. If all stand downhill, it is 12 and 22 (set 1). So the numbers are not predictions. Three things hold in both sets: today's launcher is last, an anchor needs turning wheels, and it needs a low rope.</p>
+
+<h2>7. Two programs</h2>
+<p>The rules were written down before each run. Then two programs were written from these rules, the second one without a look at the first. With the light pull test used here they agree within 2 of 100 for the rovers that launcher and arm pull out, and within 2 to 4 for the rovers that stay out. This finds mistakes in the programming. It does not test the guesses or the rules, because both programs use the same rules. Part 8 shows what that can hide.</p>
+<p><b>Use of AI.</b> Both programs, the attack described below and the first draft of this text were made with AI tools under the direction of the student. The two programs came from the same kind of tool, so they may share the same blind spots.</p>
+
+<h2>8. What we got wrong on the way</h2>
+<p>Our first run said that 67 of 100 rovers get out with the light launcher, and 68 with the arm. Both programs agreed, and both were too kind, because the rules were. We then let one helper do nothing but attack the rules. Table 4 shows what changed. Almost every correction made the machine look worse. That is a warning: whoever builds a machine guesses in its favour without noticing. It also went on after that. Our second draft said that the alarm is the best rescue, because it frees 29 of 100. A referee, also an AI tool, saw that 15 of these 29 only had to reverse and never needed the alarm. Table 3 is the answer to that. <b>The third mistake was physics,</b> and this one was against the machine. When the wheels dig in, the whole rover sinks, and the place where the rope is tied sinks too. Our rules had left it at its old height, so the rovers tipped over too easily. Both programs had this mistake, because both followed the same rules. We found it only when we wrote a simple rule for the height of the rope. Corrected, 43 becomes 46 for the launcher that throws three times, and 42 becomes 44 for the arm. We expect that the next careful reader finds the next mistake.</p>
+<p class="cap"><b>Table 4.</b> From 67 to 43 and back to 46: rovers out of 100 (set 1), one correction after the other. In another order the steps would have other sizes.</p>
+<table><tr><th>Correction</th><th class=n>Light launcher, up to 3 throws</th><th class=n>Arm, every 4 m</th></tr>
+<tr><td>First run (for the arm with a rope that can jam, which we had forgotten)</td><td class=n>67</td><td class=n>66</td></tr>
+<tr><td>Half of the slopes go down. We had let all of them go up, where the rover rolls back easily</td><td class=n>64</td><td class=n>57</td></tr>
+<tr><td>The alarm is in time in 60 and not 72 of 100. Its rule had been chosen on the same 18 cases</td><td class=n>60</td><td class=n>53</td></tr>
+<tr><td>The rover is deeper when it stops. A warning of 0.8 s is short</td><td class=n>54</td><td class=n>49</td></tr>
+<tr><td>The blade sits less often and breaks more often. We had taken the best of two different blades</td><td class=n>48</td><td class=n>46</td></tr>
+<tr><td>A second or third throw often fails, and the throw is shorter</td><td class=n>46</td><td class=n>46</td></tr>
+<tr><td>Heavier sets, a harder test of the anchor, no rescue "with zero force"</td><td class=n>43</td><td class=n>42</td></tr>
+<tr><td>The rope sinks with the rover: tipping was counted too hard</td><td class=n>46</td><td class=n>44</td></tr></table>
+
+<h2>9. Three measurements that would decide it</h2>
+<ol><li><b>The pull on a dug in rover of 5 kg with slowly turning wheels</b>, forward and back in its own track, at three depths. It needs a sand box and a luggage scale, and no launcher. In to the axles, set 1 says 21 N in the middle and set 2 says 44 N. The ranges overlap, so one pull is not enough: it needs many pulls in the same sand, and the scatter must be written down too.</li>
+<li><b>The alarm on the real rover</b>, 20 times: is it in time, and how deep are the wheels then?</li>
+<li><b>The blade</b>, laid and dragged 20 times: how often does it sit, and what does it hold?</li></ol>
+
+<h2>10. Limits</h2>
+<p>Most ranges in Table 2 are guesses, and a result from guesses is a guess. We looked at dry sand on Earth only. The first study also has moist sand, garden soil and mud, but there we found almost no measurements for small vehicles. The model has no rocking back and forth, no inching [3], no battery, no time and no false alarms, and it does not count a rover that gets stuck again after the pull. A heavy set costs almost nothing in the model, although a heavier rover digs in more often; this is too kind to today's launcher. The wheel in the grain simulation has another size than the one in our rules, so we compared depths in wheel radii. The simulated push of the wheels comes from a rover on a rope. If we use the push of set 1 instead, only 4 of 100 rovers in set 2 get out with alarm and driving back.</p>
+<p><b>Conclusion.</b> A small rover should first try to reverse, and it should learn to notice early that it digs itself in, because both add almost no mass. In both sets most of the rovers that need help stay stuck even then. An anchor can save some of them, but only with a low rope and turning wheels. We cannot say how many. Before anybody builds more, somebody should put a rover in a sand box and pull.</p>
+
+<h2>Sources</h2>
+<ol class="ref"><li>M. Boxan and others, <i>FoMo: A Multi-Season Dataset for Robot Navigation in For&ecirc;t Montmorency</i>, 2026, arxiv.org/abs/2603.08433. The count of 18 cases is ours, not theirs.</li>
+<li>A. Kainth, A. R. Krohn, K. Johnson, A. Schepelmann, E. W. Hawkes, N. D. Naclerio, <i>Resettable Land Anchor Launcher for Unmanned Rover Rescue and Slope Climbing</i>, 2025, https://aschepelmann.github.io/papers/ICRA2025.pdf</li>
+<li>C. Creager, K. Johnson, M. Plant, S. Moreland, K. Skonieczny, <i>Push&ndash;pull locomotion for vehicle extrication</i>, Journal of Terramechanics 57 (2015) 71&ndash;80.</li>
+<li>C. Kilic, Y. Gu, J. N. Gross, <i>Proprioceptive Slip Detection for Planetary Rovers in Perceptually Degraded Extraterrestrial Environments</i>, 2022, arxiv.org/abs/2207.13629</li>
+<li>Fujiwara and others, on locked wheels in dry sand, 2020, springerprofessional.de, no. 18527786. Values read off their figures.</li></ol>
+<p class="cap">Rules, programs, all tables and the attack: folder <i>docs/report/paper/where_it_helps</i> of the project.</p>
+</html>

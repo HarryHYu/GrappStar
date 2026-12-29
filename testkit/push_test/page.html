@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Push test</title>
 <style>
 body{font:16px/1.4 Arial,sans-serif;margin:0;padding:12px;color:#111;max-width:560px}
-h1{font-size:21px;margin:0 0 6px} h2{font-size:17px;margin:16px 0 6px}
+h1{font-size:21px;margin:0 0 6px} #first{border:2px solid #111;border-radius:8px;padding:8px 10px} #first ol{margin:4px 0;padding-left:20px} h2{font-size:17px;margin:16px 0 6px}
 input[type=text]{font-size:16px;width:100%;box-sizing:border-box;padding:6px 2px;border:1px solid #999;border-radius:4px;text-align:center}
 .tabs{display:flex;gap:4px;margin:10px 0}.tabs button{flex:1;font-size:14px;padding:10px 2px;border:1px solid #333;background:#fff;border-radius:6px}.tabs button.on{background:#111;color:#fff}
 table{border-collapse:collapse;width:100%;table-layout:fixed} td,th{padding:2px;font-size:13px;text-align:center} th:first-child{width:28px}
@@ -10,6 +10,7 @@ label{display:block;margin:6px 0 2px} #say{border-left:5px solid #c50;background
 </style>
 <h1>Push test: how hard is the top 5 cm?</h1>
 <p class="small">Works without internet. Numbers stay on this phone. Never push deeper than 5 cm.</p>
+<div id="first"><b>Ask the owner. Then:</b><ol><li>Take a blunt stick as thick as a pencil. Mark it at 1, 2, 3, 4 and 5 cm.</li><li>Stand a small board and the kitchen scale on top of it.</li><li>Push it straight in and type the grams at each mark, one row for each spot.</li></ol><a href="PUSH_TEST.pdf">Drawing and how to weigh the board</a></div>
 <div class="tabs" id="tabs"></div>
 <label>10 turns of thread round the stick's tip, unwound: length in cm</label><input type="text" inputmode="decimal" id="len" placeholder="e.g. 19">
 <label>Weight of board + kitchen scale, in grams</label><input type="text" inputmode="numeric" id="own" placeholder="e.g. 450">

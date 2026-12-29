@@ -2,6 +2,8 @@
 
 - **What lies here:** programs for the rover's computer with a webcam: does it move, is it digging in?
 - **New:** [stuck_alarm](stuck_alarm/README.md) says ok, warning or stop when the rover seems to dig itself in. Tried in simulation and on recordings of another robot, never on ours.
+- **New:** [stuck_alarm_kit](stuck_alarm_kit/README.md): the same alarm for anybody's rover, one Python file or one Arduino file, two numbers in. Threshold chosen on real records of another robot (12 of 18 dig-ins called in time); never on a rover of ours.
+- **Also new:** [ground_scanner](ground_scanner/README.md) lays green, yellow and red squares on the ground in the webcam picture. A guess from colour and outlines. Ten minute try: [TRY_IT.md](ground_scanner/TRY_IT.md).
 - **What is old:** nothing, all of December 2026.
 - **Where to begin:** [HOW_TO.md](HOW_TO.md), five minutes, with a Jetson and a webcam. Without them read [REAL_SLIP.md](REAL_SLIP.md).
 

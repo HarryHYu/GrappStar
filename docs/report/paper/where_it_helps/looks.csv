@@ -1,0 +1,21 @@
+look,all_6N,all_40N,all_75N,all_200N,all_1000N,drysand_5to15kg_6N,drysand_5to15kg_40N,drysand_5to15kg_75N,drysand_5to15kg_200N,drysand_5to15kg_1000N
+as written in INPUTS.md,3.0,10.8,15.4,17.7,13.3,1.0,14.4,24.8,22.5,0.0
+thrown as today: sits in 15 of 100,0.8,3.3,5.2,6.4,6.3,0.2,3.0,5.9,6.0,0.0
+sits always,4.0,14.6,20.3,23.1,16.6,1.2,17.3,29.4,26.6,0.0
+"rope 0.55 m up, as our launcher of today",1.3,4.0,5.1,6.2,4.6,1.0,6.0,6.2,4.1,0.0
+carries half of its weight,3.4,14.2,19.0,22.8,19.2,1.0,14.4,27.0,35.2,5.0
+carries anything,3.4,16.8,24.6,36.6,51.8,1.0,14.4,27.0,44.9,56.7
+tipping never matters,3.1,11.3,16.2,18.8,14.4,1.0,14.4,25.3,24.4,0.0
+level ground,7.3,20.5,26.9,29.3,20.1,4.1,31.0,44.4,34.9,0.0
+15 degrees uphill,0.3,2.4,4.2,5.8,6.5,0.0,0.7,4.1,7.9,0.0
+wheels in 0.3 to 0.7 of the radius,4.0,10.3,12.7,12.9,8.5,2.4,16.6,20.9,16.1,0.0
+wheels in to the axles and deeper,2.0,9.7,14.8,18.4,15.5,0.1,9.6,21.6,23.7,0.0
+motors never dead,3.5,12.0,16.3,18.5,13.2,1.3,17.0,26.9,23.6,0.0
+motors always dead,0.8,5.3,9.4,13.3,14.1,0.0,2.9,11.5,17.2,0.0
+drag of turning wheels 1.5 times,2.4,9.5,13.9,16.9,13.7,0.7,11.5,20.9,20.7,0.0
+drag of turning wheels two thirds,3.6,11.7,15.6,17.3,12.1,1.5,17.8,26.4,21.7,0.0
+own push of the wheels half,3.7,13.0,17.8,20.3,15.0,1.4,17.8,28.6,25.0,0.0
+"backing out easier, k 0.3 to 0.8",1.4,6.3,9.5,11.6,9.3,0.1,7.3,15.8,16.6,0.0
+"backing out harder, k 0.7 to 1.1",3.3,11.6,16.4,18.6,13.9,1.2,15.4,25.9,23.2,0.0
+all needed pulls 1.5 times,1.8,7.0,10.3,12.2,10.0,0.5,8.7,16.0,15.4,0.0
+all needed pulls two thirds,4.7,15.5,21.1,23.2,15.6,1.9,22.7,35.0,28.6,0.0

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0c">
+<title>Would it get out? A stuck rover calculator</title>
+<meta name="description" content="Set a stuck rover, the ground and the anchor, and see how many of 100 get out. Calculated, nothing measured yet.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+:root{--o:#E8622C;--bone:#f7ead7;--dim:#bfab93;--ink:#0d0b0c;--blue:#2f6fe0;--card:#1b1513;--line:#3d302a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--bone);font:500 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ink);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.back{width:100%;color:var(--dim);font-size:13px;text-decoration:none}
+h1{font-size:19px;text-transform:uppercase;letter-spacing:.02em;flex:1}h1 span{color:var(--o)}
+button,select{font:inherit;font-weight:700;color:var(--bone);background:#241c19;border:2px solid #4a3a30;border-radius:10px;padding:7px 12px;min-height:40px;cursor:pointer}
+button.on,button.go{background:var(--o);border-color:var(--o);color:#1b0d06}
+:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:10px;display:grid;gap:10px;grid-template-columns:1fr}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+#scene{position:sticky;top:0;z-index:3;padding:6px}
+canvas{width:100%;display:block;border-radius:10px}#c{height:30vh;height:30svh;min-height:170px}
+#presets{margin-bottom:4px}#presets button{flex:1 1 44%;padding:6px 4px;font-size:14px}
+.big{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.big b{font-size:64px;line-height:1;color:var(--o);font-variant-numeric:tabular-nums}
+.big span{font-size:18px;font-weight:700}
+#why{font-size:17px;font-weight:700;margin:6px 0}
+.small{color:var(--dim);font-size:13px}
+#dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0}
+#dots button{min-height:0;padding:0;aspect-ratio:1;border:0;border-radius:50%}
+#dots button.sel{outline:2px solid var(--bone)}
+#key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--dim)}
+#key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+label{display:block;margin:9px 0 3px;font-weight:700}label output{float:right;color:var(--o)}
+input[type=range]{width:100%;accent-color:var(--o);height:30px}
+select{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:4px 0}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid var(--line);padding:3px 4px;text-align:left}
+#rule{max-width:1080px;margin:0 auto 14px;scroll-margin-top:8px}@media(max-width:1100px){#rule{margin:0 10px 14px}}
+#rule h2{font-size:19px;text-transform:uppercase}#r{height:250px;margin:8px 0}#rsay{font-weight:700;min-height:2.8em}
+#quiz{display:none}.quiz #quiz{display:block}
+.quiz .answer{display:none}.quiz.open .answer{display:block}
+.quiz #controls input,.quiz #controls select,.quiz #controls button{pointer-events:none;opacity:.8}
+@media(max-width:819px){header{padding:6px 10px}h1{font-size:16px}header button{min-height:32px;padding:3px 10px}#caption{display:none}main.quiz>section{order:3}main.quiz>#scene{order:0}main.quiz>#quiz{order:1}main.quiz>#answer{order:2}}
+@media(min-width:820px){main{grid-template-columns:1.35fr 1fr;align-items:start}#c{height:34vh;min-height:250px}#controls{grid-row:span 3}}
+</style>
+</head>
+<body>
+<header><a class="back" href="../index.html">← Back to GrappStar</a><h1>Would it <span>get out?</span></h1><div class="row"><button id="mExplore" class="on">Explore</button><button id="mQuiz">Your turn</button></div></header>
+<main id="main">
+<section id="scene"><canvas id="c" role="img" aria-label="A rover on the ground pulling itself on a rope towards its anchor"></canvas><p id="caption" class="small" aria-live="polite"></p></section>
+<section id="controls" aria-label="Settings">
+<div class="row" id="presets"><button id="p0">Our launcher today</button><button id="p1">Low rope</button><button id="p2">Best case</button><button id="p3">Today's launcher + five changes</button></div>
+<label for="kg">Rover weight <output id="o_kg"></output></label><input type="range" id="kg" min="0" max="58" step="1">
+<label for="ground">Ground</label><select id="ground"></select>
+<label for="depth">How deep it sits <output id="o_depth"></output></label><input type="range" id="depth" min="3" max="15" step="1">
+<label for="slope">Slope, uphill to the anchor <output id="o_slope"></output></label><input type="range" id="slope" min="0" max="20" step="1">
+<label for="rope">Rope height on hard ground <output id="o_rope"></output></label><input type="range" id="rope" min="5" max="60" step="1">
+<p class="small"><a href="#rule" style="color:var(--o)">Why does the rope height matter? See the rope rule ↓</a></p>
+<label for="anchor">Anchor</label><select id="anchor"></select><p class="small" id="anote"></p>
+<p class="small" id="sits">How often the anchor sits: laid down by hand we assume 85 of 100, thrown about 60, our throw of today about 15; none measured.</p>
+<label>Wheels helping</label><div class="row"><button id="wYes">Yes, turning slowly</button><button id="wNo">No, they stand still</button></div>
+</section>
+<section id="quiz"><p id="qhead" style="font-weight:700"></p><p id="qcase" style="margin:6px 0"></p>
+<label for="guess">Your guess: how many of 100 get out? <output id="o_guess"></output></label><input type="range" id="guess" min="0" max="100" step="1">
+<div class="row"><button class="go" id="qGo">Show me</button></div><p id="qresult" role="status" style="margin-top:8px;font-weight:700"></p></section>
+<section class="answer" id="answer">
+<div class="big"><b id="num">0</b><span id="of">of 100 get out</span></div>
+<p class="small" id="spread"></p>
+<p id="why"></p>
+<div id="dots" aria-label="One hundred cases. Tap one to watch it."></div>
+<div id="key"></div>
+<p class="small" id="extra" style="margin-top:8px"></p>
+</section>
+<section>
+<p class="small">Calculated, not measured</p>
+<details><summary>How is this calculated?</summary>
+<p class="small">The sum is the one of the study "Where does an anchor plus winch really help?" in this project (folder <code>docs/report/paper/where_it_helps</code>). We do not know the ground or the anchor exactly, so the page imagines 1,000 rovers like yours, each with slightly different soil, hold and luck, and counts who gets out. A rover gets out when the smallest of three pulls (what the anchor holds, what the winch can do, what the rover stands without tipping) is at least what it needs. Ranges come from other people's measurements, rules of thumb and our guesses. Tipping: the rope pulls the rover over its front wheels, and we allow two thirds of the pull that would tip it (docs/rover/LOW_ROPE.md). It is one try, with no rocking and no second throw.</p>
+<p class="small" style="margin-top:6px">Hold of each anchor, in newtons, middle value, laid down or set by a person. "Nobody knows" means just that: we do not make a number up.</p><div style="overflow-x:auto"><table id="tab"></table></div>
+</details>
+</section>
+</main>
+<section id="rule" aria-label="The rope rule">
+<h2>The rope rule</h2>
+<p>Raise the rope, then pull harder. Watch the rear wheels.</p>
+<canvas id="r" role="img" aria-label="A rover from the side. When the pull passes the tipping limit, its rear wheels lift."></canvas>
+<p id="rsay" role="status"></p>
+<label for="rrope">Rope height <output id="o_rrope"></output></label><input type="range" id="rrope" min="5" max="60" step="1">
+<label for="rpull">Pull on the rope <output id="o_rpull"></output></label><input type="range" id="rpull" min="0" max="100" step="1" value="40">
+<p class="small">Tipping pull = weight × (distance from the front axle to the balance point) / (height of the rope above the ground the wheels stand on). Here the balance point is in the middle. At one third of the wheelbase the rover stands a pull of one and a half times its weight. Rover weight as set above.</p>
+<p><a href="teachers.html" style="color:var(--o)">For teachers: three tasks, 20 minutes</a></p>
+</section>
+<script>
+"use strict";
+(() => {
+const $ = id => document.getElementById(id);
+/* ---------- numbers ---------- */
+const GROUNDS = [ // name, gravity, s1 wheels still [mid, 5 %, 95 %], d1 wheels turning, own push T, d1 grows for small rovers, colour
+  ["Dry sand", 9.81, [1.3, .5, 2.3], [.65, .3, 1.2], [.09, .35], 0, "#c2a066"],
+  ["Damp sand", 9.81, [1, .5, 2], [.5, .25, 1], [.14, .45], 0, "#96784e"],
+  ["Dug garden soil", 9.81, [.9, .4, 1.8], [.55, .25, 1.1], [.1, .4], 0, "#6e5138"],
+  ["Mud", 9.81, [1, .5, 2], [.8, .4, 1.6], [0, .4], 1, "#4d3f35"],
+  ["Moon dust", 1.62, [1.3, .5, 2.3], [.65, .3, 1.2], [.09, .35], 0, "#77767c"]];
+// Middle hold in N for [dry sand, damp sand, dug garden soil, mud, Moon dust]; null = nobody knows. kg: the whole set the rover carries, [0, 0] = not counted.
+// From the study's session, 29 Dec 2026, all looked up in this repository: M measured by others, P calculated, none measured by us.
+const ANCHORS = {
+  stick:  { name: "Stick, 20 cm deep", hold: [24, 98, 80, null, null], kg: [0, 0], hand: true, note: "2 cm thick. A person hammers it in before the drive, behind the rover; the sum puts the anchor in front, uphill. Its weight is not counted. Calculated; a second soil sum gives only 28 N in damp sand." },
+  dart:   { name: "Our drill dart", hold: [6, 14, 17, null, 5.5], kg: [.4, .8], note: "Only with both drills all the way in (calculated). In firm soil they often stop early and then it holds 2 to 10 N. The set counted here is 0.4 to 0.8 kg, as in the study; our launcher of today weighs about 6 kg." },
+  dive:   { name: "Blade that dives (plough)", hold: [75, null, null, null, 23], kg: [.8, 2], note: "A university team measured 75 N with a 250 g plough in dry sand, after dragging it 60 cm to dig in, pulling level. Moon: calculated, for a soft spot. The set counted here is 0.8 to 2.0 kg, as in the study (theirs: 0.79 kg). Our own 104 g scoop is weaker, about 30 N in dry sand." },
+  slide:  { name: "Blade that only slides", hold: [5, 3.5, 3.5, null, null], kg: [.84, .84], note: "A scoop that does not dig in: under 5 N in dry sand, 2 to 5 N in damp sand and dug soil (calculated)." },
+  screw:  { name: "Deep screw, 30 cm", hold: [119, null, null, null, null], kg: [0, 0], hand: true, note: "4.5 cm wide, turned in 30 cm deep by a person before the drive. Its weight is not counted. Calculated." }};
+const KEYS = Object.keys(ANCHORS), KG = i => i < 9 ? 2 + i * .5 : i < 19 ? 7 + (i - 9) * 1.3 : 20 + (i - 19) * 40 / 39;
+const kgOf = i => { const v = KG(+i); return v < 10 ? Math.round(v * 2) / 2 : Math.round(v); };
+const kgIndex = kg => { let best = 0; for (let i = 0; i <= 58; i++) if (Math.abs(kgOf(i) - kg) < Math.abs(kgOf(best) - kg)) best = i; return best; };
+
+/* ---------- the sum (as helps.py of the study) ---------- */
+const N = 1200, DRAWS = (() => {          // the same imagined rovers for every setting, so that a slider moves smoothly
+  let s = 20261229; const u = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const z = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(6.283185307 * u());
+  return Array.from({ length: N * 3 }, () => ({ z: z(), zd: z(), d0: u(), t: u(), k: u(), zh: z(), sit: u(), m: u() }));
+})();
+const span = ([a, b, c], z) => z > 0 ? a * (c / a) ** (z / 1.645) : a * (a / b) ** (z / 1.645);
+const grow = (d, a, b) => { const t = Math.min(1, Math.max(0, (d - .3) / .7)) ** 1.5; return d <= 1 ? a + (b - a) * t : b * (1 + (d - 1) / .5); };
+function solve(s, o = {}) {               // s: the settings; o: one guess changed
+  const G = GROUNDS[s.ground], A = ANCHORS[s.anchor], size = A.hold[s.ground];
+  if (size == null) return null;
+  const kg = s.kg, g = G[1], b = s.slope * Math.PI / 180, c = Math.cos(b), sn = Math.sin(b), d = s.depth, f = (5 / kg) ** .15, L = .3 * (kg / 5) ** (1 / 3);
+  const sunk = d * .06 * (kg / 5) ** .29, h = Math.max(s.rope / 100 - sunk, 0) + .6 * sunk, p = A.hand ? 1 : o.sits ?? (s.ground === 0 ? .85 : .7);
+  const cases = []; let drawn = 0, drove = 0;
+  for (const r of DRAWS) {
+    if (cases.length >= N) break; drawn++;
+    const S = Math.max(grow(d, span([.72, .5, .97], r.z), f * span(G[2], r.z)), span([.72, .5, .97], r.z));
+    const D = grow(d, .05 + .15 * r.d0, (o.drag ?? 1) * (G[5] ? f : 1) * span(G[3], r.zd)), T = (o.push ?? 1) * (G[4][0] + (G[4][1] - G[4][0]) * r.t), x = D - T;
+    if (s.wheels && x * c + sn <= 0) { drove++; continue; }          // not stuck: it just drives on
+    const back = s.wheels && ((.6 + .5 * r.k) * D - T) * c - sn <= 0; // could reverse out of its own track
+    const m = A.kg[0] + (A.kg[1] - A.kg[0]) * r.m, W = (kg + m) * g, sits = r.sit < p;
+    const hold = (sits ? size * Math.exp(.55 * r.zh) : .1 * size) * Math.max(0, 1 - Math.tan(b) / Math.tan(35 * Math.PI / 180));
+    const tip = W * (.5 * L * c + .35 * L * sn) / h * 2 / 3, winch = 1.25 * size;
+    const need = (o.need ?? 1) * W * ((s.wheels ? Math.min(S, x) : S) * c + sn), F = Math.min(hold, winch, tip);
+    const res = m > kg / 3 ? "heavy" : F >= need ? "out" : tip <= hold && tip <= winch ? "tip" : hold <= winch ? "rip" : "stall";
+    cases.push({ res, back, need, hold, tip, winch, m, sits, at: F });
+  }
+  const n = cases.length, count = k => cases.filter(k).length, stuckShare = n / Math.max(1, drawn);
+  const med = k => { const a = cases.map(c => c[k]).sort((x, y) => x - y); return n ? a[n >> 1] : 0; };
+  const R = { n, stuckShare, out: n ? 100 * count(c => c.res === "out") / n : 0, back: n ? 100 * count(c => c.back) / n : 0, only: n ? 100 * count(c => c.res === "out" && !c.back) / n : 0,
+    need: med("need"), hold: med("hold"), tipN: med("tip"), winch: 1.25 * size, m: med("m"), cases };
+  for (const k of ["heavy", "tip", "rip", "stall"]) R[k] = n ? 100 * count(c => c.res === k) / n : 0;
+  return R;
+}
+const OTHER = [{ need: 1.5 }, { need: 2 / 3 }, { drag: 1.5 }, { drag: 2 / 3 }, { push: .5 }, { sits: .5 }, { sits: 1 }];
+function spread(s) { const v = [solve(s), ...OTHER.filter(o => !(o.sits && ANCHORS[s.anchor].hand)).map(o => solve(s, o))].filter(r => r.n >= 20).map(r => r.out); return [Math.round(Math.min(...v)), Math.round(Math.max(...v))]; }
+const notStuck = R => R.stuckShare < .05;
+
+/* ---------- words ---------- */
+const COL = { out: "#3ddc84", rip: "#E8622C", tip: "#ffd23f", stall: "#8a6cff", heavy: "#7a6f6a" };
+const NAME = { out: "comes out", rip: "anchor gives way", tip: "rover tips over", stall: "winch stops", heavy: "anchor too heavy to carry" };
+const N0 = v => v < 10 ? v.toFixed(1).replace(/\.0$/, "") : Math.round(v).toString();
+function why(s, R) {
+  if (notStuck(R)) return "It is hardly stuck: with its wheels turning it simply drives on. Sink it deeper.";
+  const A = ANCHORS[s.anchor], worst = ["rip", "tip", "stall", "heavy"].sort((a, b) => R[b] - R[a])[0];
+  if (R.heavy > 50) return `The anchor set weighs about ${N0(R.m)} kg, more than a third of this rover: it cannot carry it.`;
+  if (R.out >= 60) return `It needs about ${N0(R.need)} N, and this anchor usually holds about ${N0(R.hold)} N: enough.`;
+  if (worst === "tip") return `It needs about ${N0(R.need)} N, but tips over its front wheels at about ${N0(R.tipN)} N. Lower the rope.`;
+  if (worst === "stall") return `It needs about ${N0(R.need)} N, but the winch is set to stop at about ${N0(R.winch)} N.`;
+  if (worst === "heavy") return `In many cases the anchor set (about ${N0(R.m)} kg) is too heavy for this rover.`;
+  return `It needs about ${N0(R.need)} N, but this anchor holds only about ${N0(R.hold)} N here${s.slope >= 8 ? " on the slope" : ""}: ${s.anchor === "slide" ? "it slides home" : "it gives way"}.`;
+}
+
+/* ---------- the settings on screen ---------- */
+let CHAIN = false, S = { kg: 7, ground: 0, depth: 1, slope: 3, rope: 10, anchor: "dive", wheels: true }, RES = null, pick = 0, t0 = 0, quiz = null;
+GROUNDS.forEach((g, i) => $("ground").add(new Option(g[0], i)));
+KEYS.forEach(k => $("anchor").add(new Option(ANCHORS[k].name, k)));
+$("tab").innerHTML = "<tr><th>Anchor</th>" + GROUNDS.map(g => `<th>${g[0]}</th>`).join("") + "<th>Set, kg</th></tr>" + KEYS.map(k => `<tr><th>${ANCHORS[k].name}</th>${ANCHORS[k].hold.map(v => `<td>${v ?? "nobody knows"}</td>`).join("")}<td>${ANCHORS[k].kg[1] ? [...new Set(ANCHORS[k].kg)].join(" to ") : "not counted"}</td></tr>`).join("");
+const depthWord = d => d <= .5 ? "a little" : d < .95 ? "well in" : d <= 1.05 ? "up to the axles" : "belly drags";
+function show(chain) {
+  CHAIN = chain === true; ruleText();
+  $("kg").value = kgIndex(S.kg); $("ground").value = S.ground; $("depth").value = Math.round(S.depth * 10); $("slope").value = S.slope; $("rope").value = S.rope; $("anchor").value = S.anchor;
+  $("o_kg").textContent = `${S.kg} kg`; $("o_depth").textContent = depthWord(S.depth); $("o_slope").textContent = `${S.slope}°`; $("o_rope").textContent = `${S.rope} cm high`;
+  PRESETS.forEach((p, i) => $("p" + i).classList.toggle("on", Object.keys(p).every(k => p[k] === S[k]))); $("p3").classList.remove("on"); $("wYes").classList.toggle("on", S.wheels); $("wNo").classList.toggle("on", !S.wheels);
+  $("anote").textContent = ANCHORS[S.anchor].note; $("sits").hidden = !!ANCHORS[S.anchor].hand;
+  RES = solve(S); t0 = performance.now();
+  const dots = $("dots"); dots.textContent = ""; $("key").textContent = "";
+  if (!RES) { $("num").textContent = "?"; $("of").textContent = "nobody knows"; $("spread").textContent = ""; $("why").textContent = `Nobody knows what this anchor holds in ${S.ground === 4 ? "Moon dust" : GROUNDS[S.ground][0].toLowerCase()}, so we do not guess.`; $("extra").textContent = ""; pick = -1; return; }
+  const stuck = !notStuck(RES); $("of").textContent = stuck ? "of 100 get out" : "it drives out by itself";
+  $("num").textContent = stuck ? Math.round(RES.out) : "✓";
+  if (stuck) { const [lo, hi] = spread(S); $("spread").textContent = lo === hi ? "The same even if one of our guesses is well off." : `If one of our guesses is well off: anywhere from ${lo} to ${hi}.`; } else $("spread").textContent = "";
+  $("why").textContent = why(S, RES);
+  const list = stuck ? RES.cases.slice(0, 100) : [];
+  list.forEach((c, i) => { const d = document.createElement("button"); d.style.background = COL[c.res]; d.setAttribute("aria-label", `Case ${i + 1}: ${NAME[c.res]}`); d.onclick = () => choose(i); dots.append(d); });
+  $("key").innerHTML = stuck ? Object.keys(COL).filter(k => RES[k] >= .5).map(k => `<span><i style="background:${COL[k]}"></i>${NAME[k]} ${Math.round(RES[k])}</span>`).join("") : "";
+  const bits = [];
+  if (stuck && RES.stuckShare < .5) bits.push(`Only about ${Math.round(100 * RES.stuckShare)} in 100 rovers like this are stuck at all; the rest drive on. The number above counts the stuck ones.`);
+  if (stuck && S.wheels) bits.push(`${Math.round(RES.back)} of 100 could also have just reversed out; ${Math.round(RES.only)} get out only because of the anchor.`);
+  if (stuck && S.rope !== 55) { const hi = solve({ ...S, rope: 55 }), lo = solve({ ...S, rope: 10 }); bits.push(`Rope at 10 cm: ${Math.round(lo.out)}. Rope at 55 cm, as on our launcher today: ${Math.round(hi.out)}.`); }
+  if (stuck && !ANCHORS[S.anchor].hand) bits.push(`This is with the anchor laid down well. Thrown as today (it sits about 15 times in 100): ${Math.round(solve(S, { sits: .15 }).out)}.`);
+  $("extra").textContent = bits.join(" ");
+  if (CHAIN) return showChain();
+  const common = ["out", "rip", "tip", "stall", "heavy"].sort((a, b) => RES[b] - RES[a])[0];
+  choose(stuck ? Math.max(0, list.findIndex(c => c.res === common)) : -1);
+}
+function choose(i) {
+  pick = i; t0 = performance.now();
+  [...$("dots").children].forEach((d, j) => d.classList.toggle("sel", j === i));
+}
+
+function showChain() {                    // from where_it_helps/system/RESULT.md of the study: its whole chain, not the sum of the sliders
+  $("num").innerHTML = '<small style="font-size:24px">about </small>20 to 40'; $("of").textContent = "of 100 imagined rovers, most of them by reversing and an early alarm";
+  $("spread").textContent = "One throw, no pull test: 39 with our guessed pull, 20 with the pull from a simulation of sand grains.";
+  $("why").textContent = "Back straight out, an alarm, wheels turning, a diving blade, a low rope.";
+  $("dots").textContent = ""; $("key").textContent = ""; pick = -1;
+  $("extra").textContent = "This machine weighs about 6 kg, too heavy for a rover this small: it shows what a lighter one should reach. Rovers of 5 to 10 kg stuck in loose dry sand. Today's launcher as it is: 0 to 1. This comes from the study's whole chain, so the sliders cannot show it; move one to go back to them.";
+  PRESETS.forEach((p, i) => $("p" + i).classList.remove("on")); $("p3").classList.add("on"); t0 = performance.now();
+}
+
+/* ---------- the picture ---------- */
+const cv = $("c"), cx = cv.getContext("2d");
+const poly = (pts, fill) => { cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath(); cx.fillStyle = fill; cx.fill(); };
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); return `rgb(${[n >> 16, n >> 8 & 255, n & 255].map(v => Math.min(255, v * f) | 0)})`; };
+const gem = (x, y, r, n, col, turn = 0) => { for (let i = 0; i < n; i++) { const a = turn + i / n * 6.2832, b = turn + (i + 1) / n * 6.2832; poly([[x, y], [x + Math.cos(a) * r, y + Math.sin(a) * r], [x + Math.cos(b) * r, y + Math.sin(b) * r]], shade(col, 1 + .35 * Math.cos((a + b) / 2 + 2.3))); } };
+const noise = i => { const v = Math.sin(i * 127.1) * 43758.5; return v - Math.floor(v); };
+function outcome() {
+  if (quiz && !quiz.open) return "wait";
+  if (CHAIN) return "out";
+  if (!RES) return "none";
+  if (notStuck(RES)) return "drive";
+  return RES.cases[pick]?.res ?? "wait";
+}
+function draw(now) {
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sky = cx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0f151d"); sky.addColorStop(1, S.ground === 4 ? "#22222a" : "#43302c"); cx.fillStyle = sky; cx.fillRect(0, 0, W, H);
+  if (S.ground === 4) { for (let i = 0; i < 40; i++) { cx.fillStyle = "#ffffff88"; cx.fillRect(noise(i) * W, noise(i + 50) * H * .6, 1.5, 1.5); } gem(W * .84, H * .2, 14, 9, "#3f7fd0"); }
+  else gem(W * .84, H * .2, 14, 9, "#f4b350");
+  const kind = outcome(), T = ((now - t0) / 1000) % 3.4, pull = Math.min(1, Math.max(0, (T - .25) / .6)), go = Math.min(1, Math.max(0, (T - .85) / 1.3)), e = go * go * (3 - 2 * go);
+  const jerk = Math.min(1, Math.max(0, (Math.floor(go * 4) + Math.min(1, (go * 4 % 1) * 2.2)) / 4));      // four short jerks
+  const b = S.slope * Math.PI / 180, ground = H * .7, col = GROUNDS[S.ground][6], u = Math.min(W / 5.3, H / 2.5);   // u: one wheel base on screen
+  const size = .78 + .22 * Math.min(1, Math.log(S.kg / 2) / Math.log(30));
+  cx.save(); cx.translate(W * .5, ground); cx.rotate(-b * (W > 500 ? .7 : 1));
+  // ground, faceted
+  const far = W * 1.2;
+  poly([[-far, 0], [far, 0], [far, H], [-far, H]], col);
+  for (let i = -16; i < 16; i++) { const x = i * u * .7, w = u * .7; poly([[x, 0], [x + w, 0], [x + w * noise(i), 14 + noise(i + 3) * 14]], shade(col, 1.14 - noise(i) * .12)); poly([[x, 0], [x + w * noise(i), 14 + noise(i + 3) * 14], [x - w * .3, 44 + noise(i + 7) * 20], [x - w, 20]], shade(col, .84 + noise(i + 9) * .14)); }
+  const wr = u * .31 * size, L = u * 1.35 * size, sunk = S.depth * wr * 1.05;
+  const rx0 = -u * 1.55, ax = u * 1.75;
+  // hole the rover sits in
+  poly([[rx0 - L * .75, 0], [rx0 + L * .75, 0], [rx0 + L * .5, sunk * .9], [rx0 - L * .5, sunk * .9]], shade(col, .55));
+  let dx = 0, lift = 0, rot = 0, adx = 0, ady = 0, taut = pull;
+  if (kind === "out") { dx = jerk * u * 1.3; lift = Math.min(1, jerk * 2); }
+  else if (kind === "drive") { dx = e * u * 1.6; lift = Math.min(1, e * 2.2); taut = 0; }
+  else if (kind === "tip") { rot = go < .7 ? (go / .7) ** 2 * 1.45 : 1.45 - Math.sin((go - .7) / .3 * 3.14) * .12; }
+  else if (kind === "rip") { adx = -jerk * u * 1.7; ady = 3; }
+  else if (kind === "stall") { dx = Math.sin(now / 30) * 2 * (T > .85 ? 1 : 0); }
+  else taut = 0;
+  const rx = rx0 + dx, ry = sunk * (1 - lift) - wr;              // axle height
+  const h = Math.min(H * .5, Math.max(.25, S.rope / 100 / (.3 * (S.kg / 5) ** (1 / 3))) * L * .9);  // rope height in wheel bases
+  cx.save(); cx.translate(rx + L / 2, ry + wr); cx.rotate(rot); cx.translate(-L / 2, -wr);   // tipping: round the front wheels
+  const turning = (S.wheels && (kind === "out" || kind === "stall" || kind === "tip" || kind === "rip")) || kind === "drive" ? now / 130 : kind === "out" ? dx / wr : 0;
+  poly([[-L * .68, -wr * .35], [-L * .55, -wr * 1.5], [L * .48, -wr * 1.5], [L * .72, -wr * .8], [L * .55, -wr * .15]], "#3a3438");
+  poly([[-L * .55, -wr * 1.5], [L * .48, -wr * 1.5], [L * .42, -wr * 1.75], [-L * .5, -wr * 1.75]], "#24407a");
+  const ex = L * .2, ey = wr - h;                                  // the rope's eye, h above the ground under the wheels
+  poly([[ex - 9, -wr * 1.5], [ex - 2, ey], [ex + 3, ey], [ex + 12, -wr * 1.5]], "#2f6fe0"); gem(ex, ey, 6, 7, "#2f6fe0");
+  poly([[-L * .45, -wr * 1.75], [-L * .2, -wr * 1.75], [-L * .22, -wr * 2.3], [-L * .43, -wr * 2.3]], "#E8622C");
+  for (const x of [-L / 2, L / 2]) { gem(x, 0, wr, 10, "#2a2526", turning); gem(x, 0, wr * .45, 6, "#8d8790", turning); }
+  cx.restore();
+  // the sand in front of the wheels
+  if (lift < .99) for (const x of [-L / 2, L / 2]) poly([[rx0 + x - wr * 1.3, 0], [rx0 + x - wr * .3, -Math.min(sunk, wr) * .25], [rx0 + x + wr * 1.3, 0], [rx0 + x + wr, sunk * .55], [rx0 + x - wr, sunk * .55]], shade(col, .95));
+  // the eye in world coordinates, for the rope
+  const cr = Math.cos(rot), sr = Math.sin(rot), px = rx + L / 2 + cr * (ex - L / 2) - sr * (ey - wr), py = ry + wr + sr * (ex - L / 2) + cr * (ey - wr);
+  const A = S.anchor, bx = ax + adx, by = ady;
+  if (kind === "heavy") drawAnchor(A, rx0 - L * 1.05, -6, u, 0);
+  else if (kind !== "drive" && kind !== "none") {
+    cx.strokeStyle = "#E8622C"; cx.lineWidth = 2.6; cx.beginPath(); cx.moveTo(px, py);
+    const [hx, hy] = { dive: [-23, -6], slide: [-23, -8], dart: [-19, -6], stick: [0, -12], screw: [0, -18] }[A], tx = bx + hx * u / 52, ty = by + hy * u / 52;
+    cx.quadraticCurveTo((px + tx) / 2, (py + ty) / 2 + (1 - taut) * u * .8, tx, ty); cx.stroke();
+    if (!(kind === "rip" && go > 0)) drawAnchor(A, bx, by, u, 0);
+  }
+  if (kind === "rip" && go > 0) {          // the anchor ploughs back through the ground: a furrow behind, a heap in front
+    poly([[ax + 6, -1], [bx + 4, -1], [bx + 4, u * .2], [ax - u * .1, u * .06]], shade(col, .5));
+    gem(bx - u * .28, -u * .03 * go, u * (.05 + .1 * go), 7, col);
+    if (go < 1) for (let i = 0; i < 9; i++) { const q = (T * 2.4 + i / 9) % 1; gem(bx - u * .1 - q * u * .6 * noise(i), -Math.sin(q * 3.14) * u * (.2 + .4 * noise(i + 9)), 2 + noise(i + 2) * 3, 5, col); }
+    drawAnchor(A, bx, by, u, .15);
+  }
+  if (kind === "stall" && T > .85) for (let i = 0; i < 4; i++) { cx.globalAlpha = .5; const q = (T * .8 + i / 4) % 1; gem(rx - L * .3 + q * 12, -wr * 3 - q * u, 4 + q * 9, 8, "#8a8a90"); cx.globalAlpha = 1; }
+  cx.restore();
+  // words on the picture
+  const label = { out: "OUT!", drive: "IT DRIVES ON BY ITSELF", tip: "IT TIPS OVER", rip: A === "slide" ? "THE BLADE SLIDES HOME" : "THE ANCHOR GIVES WAY", stall: "THE WINCH STALLS", heavy: "TOO HEAVY TO CARRY", wait: quiz ? "WHAT IS YOUR GUESS?" : "", none: "NOBODY KNOWS" }[kind];
+  if (label && (T > 1.3 || kind === "wait" || kind === "none" || kind === "heavy")) { cx.font = `800 ${Math.min(26, W / 17)}px system-ui,sans-serif`; cx.textAlign = "center"; cx.lineWidth = 5; cx.strokeStyle = "#0d0b0c"; cx.strokeText(label, W / 2, 28); cx.fillStyle = COL[kind] || (kind === "drive" ? COL.out : "#f7ead7"); cx.fillText(label, W / 2, 28); }
+  if (CHAIN || RES && !notStuck(RES) && (!quiz || quiz.open)) {
+    const t = CHAIN ? "about 20 to 40 of 100" : `${Math.round(RES.out)} of 100 get out`; cx.font = "800 20px system-ui,sans-serif"; cx.textAlign = "right"; cx.lineWidth = 5; cx.strokeStyle = "#0d0b0c"; cx.strokeText(t, W - 8, H - 10); cx.fillStyle = "#ff8a4c"; cx.fillText(t, W - 8, H - 10);
+  }
+}
+function drawAnchor(a, x, y, u, flip) {
+  cx.save(); cx.translate(x, y); cx.rotate(-flip * 1.4); const s = u / 52;
+  const P = pts => pts.map(([p, q]) => [p * s, q * s]);
+  if (a === "stick") { poly(P([[-3, -22], [3, -22], [3, 16], [0, 26], [-3, 16]]), "#c99a5b"); }
+  else if (a === "screw") { poly(P([[-3, -16], [3, -16], [3, 40], [0, 50], [-3, 40]]), "#9aa3ae"); for (let i = 0; i < 6; i++) poly(P([[-13, i * 7], [13, i * 7 + 4], [13, i * 7 + 7], [-13, i * 7 + 3]]), "#c6ccd4"); gem(0, -18 * s, 7 * s, 7, "#E8622C"); }
+  else if (a === "dart") { poly(P([[-20, -12], [16, -12], [16, 0], [-20, 0]]), "#2a2526"); poly(P([[16, -12], [28, -6], [16, 0]]), "#E8622C"); for (const q of [-13, 7]) { poly(P([[q, 0], [q + 6, 0], [q + 4, 28], [q + 2, 28]]), "#b9481c"); for (let i = 0; i < 4; i++) poly(P([[q - 3, 4 + i * 6], [q + 9, 7 + i * 6], [q + 9, 9 + i * 6], [q - 3, 6 + i * 6]]), "#b9481c"); } }
+  else if (a === "dive") { poly(P([[-24, -10], [4, -6], [2, 2], [-24, -3]]), "#6d666a"); poly(P([[-4, -10], [14, -14], [34, 24], [16, 22]]), "#9aa3ae"); poly(P([[14, -14], [34, 24], [26, 18]]), "#d8dee6"); }
+  else { poly(P([[-24, -12], [2, -9], [2, -3], [-24, -5]]), "#6d666a"); poly(P([[-2, -10], [34, -6], [30, 1], [-2, 0]]), "#9aa3ae"); poly(P([[-2, -10], [34, -6], [20, -5]]), "#d8dee6"); }
+  cx.restore();
+}
+const frame = now => { draw(now); $("caption").textContent = !quiz && !CHAIN && RES && pick >= 0 && !notStuck(RES) ? `Showing case ${pick + 1} of 100: ${NAME[RES.cases[pick].res]}. It needs ${N0(RES.cases[pick].need)} N; anchor ${N0(RES.cases[pick].hold)} N, tipping at ${N0(RES.cases[pick].tip)} N. Tap a dot for another one.` : ""; drawRule(); requestAnimationFrame(frame); };
+
+/* ---------- the rope rule ---------- */
+const rv = $("r"), rx2 = rv.getContext("2d");
+let angle = 0;
+const rule = () => {
+  const L = .3 * (S.kg / 5) ** (1 / 3), h = S.rope / 100, W = S.kg * GROUNDS[S.ground][1], pull = +$("rpull").value / 100 * 2 * W, tip = W * (L / 2) / h;
+  return { L, h, W, pull, tip };
+};
+const cm = m => Math.round(m * 100);
+function ruleText() {
+  const { L, h, pull, tip, W } = rule();
+  $("rrope").value = S.rope; $("o_rrope").textContent = `${S.rope} cm`; $("o_rpull").textContent = `${N0(pull)} N`;
+  $("rsay").textContent = pull > tip ? `The rear wheels lift: ${N0(pull)} N is more than the tipping pull of ${N0(tip)} N.`
+    : `All wheels down. This ${S.kg} kg rover tips at ${N0(tip)} N (${N0(W)} N × ${cm(L / 2)} cm / ${cm(h)} cm).`;
+}
+function drawRule() {
+  const Wd = rv.clientWidth, H = rv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (!Wd || !H) return;                              // hidden while the visitor guesses
+  if (rv.width !== Wd * dpr || rv.height !== H * dpr) { rv.width = Wd * dpr; rv.height = H * dpr; }
+  const { L, h, pull, tip } = rule(), g = rx2;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#14171d"; g.fillRect(0, 0, Wd, H);
+  const ground = H - 28, m = Math.min(Wd * .42 / L, (H - 46) / .64), Lp = L * m, wr = Lp * .17, front = Math.max(Wd * .42, Lp + wr + 14), rear = front - Lp;
+  const want = pull > tip ? Math.min(.75, .1 + (pull / tip - 1) * .9) : 0; angle += (want - angle) * .12;
+  g.fillStyle = GROUNDS[S.ground][6]; g.fillRect(0, ground, Wd, H - ground);
+  // the line to stay under
+  const third = ground - L / 3 * m; g.setLineDash([8, 6]); g.strokeStyle = "#3ddc84"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, third); g.lineTo(Wd, third); g.stroke(); g.setLineDash([]);
+  const hy = ground - h * m, ax = Wd - 26;
+  // the rover, turned round the point where the front wheel stands
+  g.save(); g.translate(front, ground); g.rotate(angle);
+  const X = x => x - front, Y = y => y - ground, shape = (pts, col) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.closePath(); g.fillStyle = col; g.fill(); };
+  const ball = (x, y, r, col) => { g.beginPath(); g.arc(X(x), Y(y), r, 0, 7); g.fillStyle = col; g.fill(); };
+  shape([[rear - wr, ground - wr * 1.2], [rear, ground - wr * 2.4], [front, ground - wr * 2.4], [front + wr * 1.2, ground - wr * 1.6], [front + wr * .6, ground - wr], [rear - wr * .6, ground - wr]], "#4a4248");
+  for (const x of [rear, front]) { ball(x, ground - wr, wr, "#2a2526"); ball(x, ground - wr, wr * .4, "#a59fa8"); }
+  const mid = (rear + front) / 2; ball(mid, ground - wr * 1.7, 5, "#f7ead7"); ball(mid, ground - wr * 1.7, 2, "#0d0b0c");
+  const ex = front - Lp * .12; shape([[ex - 7, ground - wr * 2.3], [ex - 2, hy], [ex + 2, hy], [ex + 7, ground - wr * 2.3]], "#2f6fe0"); ball(ex, hy, 5, "#2f6fe0");
+  g.restore();
+  // the rope from the eye, wherever it has gone, level to the anchor
+  const c = Math.cos(angle), sn = Math.sin(angle), dx = front - Lp * .12 - front, dy = hy - ground, px = front + c * dx - sn * dy, py = ground + sn * dx + c * dy;
+  g.strokeStyle = "#E8622C"; g.lineWidth = 3; g.beginPath(); g.moveTo(px, py); g.lineTo(ax, hy); g.stroke();
+  g.fillStyle = "#9aa3ae"; g.fillRect(ax - 3, Math.min(hy, ground) - 6, 7, ground - Math.min(hy, ground) + 18);
+  const len = 16 + Math.min(1, pull / (2 * rule().W)) * 46, mx = (px + ax) / 2, my = Math.min(py, hy) - 28;
+  if (pull > 0) { g.fillStyle = "#E8622C"; g.fillRect(mx - len / 2, my - 2, len, 5); g.beginPath(); g.moveTo(mx + len / 2 + 11, my); g.lineTo(mx + len / 2 - 1, my - 8); g.lineTo(mx + len / 2 - 1, my + 9); g.fill(); }
+  g.font = "700 12px system-ui,sans-serif"; g.lineWidth = 4; g.strokeStyle = "#14171d"; g.textAlign = "right"; g.fillStyle = "#3ddc84";
+  g.strokeText("keep the rope below this", Wd - 8, third - 6); g.fillText("keep the rope below this", Wd - 8, third - 6);
+  g.textAlign = "left"; g.fillStyle = "#f7ead7"; g.fillText(`⅓ of the wheelbase = ${cm(L / 3)} cm`, 8, H - 9);
+}
+$("rrope").oninput = e => { S.rope = +e.target.value; show(); };
+$("rpull").oninput = ruleText;
+
+/* ---------- your turn ---------- */
+function randomCase() {
+  const r = a => a[Math.random() * a.length | 0];
+  for (let tries = 0; tries < 400; tries++) {
+    const ground = r([0, 0, 0, 1, 2]), anchor = r(KEYS.filter(k => ANCHORS[k].hold[ground] != null));
+    const s = { kg: r([3, 5, 7, 10, 15, 30]), ground, depth: r([.5, .8, 1, 1.2]), slope: r([0, 0, 3, 8, 15]), rope: r([8, 10, 15, 30, 55]), anchor, wheels: Math.random() < .7 };
+    const R = solve(s); if (notStuck(R) || (R.out < 3 && Math.random() < .85) || R.heavy > 50) continue;
+    return s;
+  }
+  return { ...S };
+}
+function round() {
+  quiz.open = false; S = randomCase(); $("main").classList.remove("open"); $("guess").value = 50; $("o_guess").textContent = 50;
+  $("qhead").textContent = `Round ${quiz.round} of 5 · score ${quiz.score}. Look at the settings, then guess.`; $("qresult").textContent = ""; $("qGo").textContent = "Show me"; show();
+  $("qcase").textContent = `A ${S.kg} kg rover in ${S.ground === 4 ? "Moon dust" : GROUNDS[S.ground][0].toLowerCase()}, ${depthWord(S.depth)}. Slope ${S.slope}°, rope ${S.rope} cm high. Anchor: ${ANCHORS[S.anchor].name.toLowerCase()}. Wheels ${S.wheels ? "turning slowly" : "standing still"}.`;
+  scrollTo(0, 0);
+}
+$("qGo").onclick = () => {
+  if (quiz.done) { quiz = { round: 1, score: 0 }; return round(); }
+  if (quiz.open) { quiz.round++; return round(); }
+  const truth = Math.round(RES.out), g = +$("guess").value, pts = Math.max(0, 100 - 3 * Math.abs(g - truth));
+  quiz.open = true; quiz.score += pts; $("main").classList.add("open"); t0 = performance.now();
+  $("qhead").textContent = `Round ${quiz.round} of 5 · score ${quiz.score}`;
+  $("qresult").textContent = `You said ${g}, the sum says ${truth}: ${pts} points.`;
+  if (quiz.round === 5) { quiz.done = true; $("qresult").textContent += ` Final score: ${quiz.score} of 500.`; $("qGo").textContent = "Play again"; } else $("qGo").textContent = "Next round";
+};
+$("guess").oninput = () => $("o_guess").textContent = $("guess").value;
+let saved = null;
+function mode(q) {
+  if (!!quiz === q) return;
+  if (q) { saved = { ...S }; quiz = { round: 1, score: 0 }; } else { quiz = null; S = saved; }
+  $("main").classList.toggle("quiz", q); $("rule").hidden = q; $("main").classList.remove("open"); $("mQuiz").classList.toggle("on", q); $("mExplore").classList.toggle("on", !q);
+  if (q) round(); else show();
+}
+$("mQuiz").onclick = () => mode(true); $("mExplore").onclick = () => mode(false);
+$("kg").oninput = e => { S.kg = kgOf(e.target.value); show(); };
+$("ground").onchange = e => { S.ground = +e.target.value; show(); };
+$("depth").oninput = e => { S.depth = e.target.value / 10; show(); };
+$("slope").oninput = e => { S.slope = +e.target.value; show(); };
+$("rope").oninput = e => { S.rope = +e.target.value; show(); };
+$("anchor").onchange = e => { S.anchor = e.target.value; show(); };
+const PRESETS = [
+  { kg: 7, ground: 0, depth: 1, slope: 0, rope: 55, anchor: "dart", wheels: true },
+  { kg: 7, ground: 0, depth: 1, slope: 0, rope: 10, anchor: "dive", wheels: true },
+  { kg: 10, ground: 0, depth: .8, slope: 0, rope: 5, anchor: "screw", wheels: true }];
+PRESETS.forEach((p, i) => $("p" + i).onclick = () => { Object.assign(S, p); show(); });
+$("p3").onclick = () => { Object.assign(S, PRESETS[1]); show(true); };
+$("wYes").onclick = () => { S.wheels = true; show(); }; $("wNo").onclick = () => { S.wheels = false; show(); };
+show(); requestAnimationFrame(frame);
+if (location.hash === "#test") window.TEST = { solve, spread, ANCHORS, GROUNDS, get S() { return S; }, set: s => { Object.assign(S, s); show(); }, get R() { return RES; }, choose, outcome, get quiz() { return quiz; } };
+})();
+</script>
+</body>
+</html>

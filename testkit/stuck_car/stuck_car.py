@@ -51,7 +51,7 @@ def grid(title):
         for r in ("sits: U / S / B", "dives? y / n", "best kg"): out += f"<tr><td>{block}: {r}</td>" + "<td></td>" * 10 + "</tr>"
     return out + "</table>"
 ANCHOR = f"""<h1>Anchor counts: laid and thrown</h1>
-<p>The dragged blade (trowel and stick from the beach day, or the printed blade D). For every try write how it <b>sits when the pull begins</b>: <b>U</b> upright, <b>S</b> on its side, <b>B</b> on its back. Then drag 60 cm, slowly. <b>Dives</b> = the blade goes under. <b>Stop at 3 kg</b> and write "3+". Cork or ring almost buried: stop.</p>
+<p>The dragged blade: a garden trowel (ask first), point to the pull, <b>nothing flat under it</b>, point 1 × 1 cm at most; a stick tied to its neck and wedged up over it at <b>30°</b>; the string tied to the stick <b>20 to 28 cm</b> from the blade's middle; 50 to 70 g of coins taped near the point. Same safety as page 1. For every try write how it <b>sits when the pull begins</b>: <b>U</b> upright, <b>S</b> on its side, <b>B</b> on its back. Then drag 60 cm, slowly. <b>Dives</b> = the blade goes under. <b>Stop at 3 kg</b> and write "3+". Wedge almost buried: stop.</p>
 {grid("Laid: set down upright by hand")}
 {grid("Thrown: a gentle underarm toss of about 1 m, on empty sand, nobody in front")}
 <p>Count: laid sat upright __ of 20, thrown __ of 20. Dived after sitting U: __ of __, after S: __ of __, after B: __ of __. Middle best pull: under 3 kg is the bad case, 3+ is good.</p>"""

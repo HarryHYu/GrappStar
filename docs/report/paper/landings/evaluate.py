@@ -45,6 +45,8 @@ if __name__ == "__main__":
         Q = [r for r in M if r["touch"]]; print("moves to upright (good ones)", sorted(Counter(int(r["moves"]) for r in Q).items()), "leg used in", pc(Q, lambda r: r["leg"] > 0), "seconds median, 9 of 10", med([r["secs"] for r in Q])[:2])
         B = [r for r in L if r["rest"] == "back"]; print("on the back, up after the FIRST leg flip", pc(B, lambda r: r["touch"] and r["leg"] == 1))
         print("why not good:", Counter("rope" if r["touch"] else "a drill hangs in the air" if r["upright"] else "wrongly called upright" if r["result"] == "upright" else r["result"] for r in M if not r["ok"]))
+        q = lambda r: r["ok"] or (r["result"] == "gave up" and r["tilt"] < 45 and min(r["tipL"], r["tipR"]) >= 0 and not r["wrap"]); print("gave up although it lies under 45 deg to the ground and both drills would reach:", sum(q(r) and not r["ok"] for r in M), "of", sum(r["result"] == "gave up" for r in M), "that gave up. If the program drilled there instead: good would be", pc(M, q)); [print(f"      {CL[c]:20s} {pc([r for r in M if r['cls'] == c], q)}") for c in range(5)]
+        print("reasons on 'all together':", Counter(("rope" if r["touch"] else "drill in the air" if r["upright"] else "slid or rolled over 1 m" if r["result"] in ("slid away", "off the field") else "gave up, lies fairly right" if r["tilt"] < 45 else "gave up on its side" if r["tilt"] < 110 else "gave up on its back") for r in M if r["cls"] == 4 and not r["ok"]))
         print("false 'upright' of the program", pc([r for r in M if r["result"] == "upright"], lambda r: r["tilt"] >= 45 or min(r["tipL"], r["tipR"]) < 0))
         BINS = {}
         for c in range(5):

@@ -46,7 +46,6 @@ Read by `test_honest_words.py`. Each one is true as it stands: a thing somebody 
 - `docs/report/GrappStar_Report.md` Hold in dry sand
 - `docs/report/GrappStar_Report.md` It was built and tested.
 - `docs/report/GrappStar_Report.md` Section 10 lists the few things that were built and measured.
-- `docs/report/GrappStar_Report.md` So the speed of the wheels must be measured, and even then it is short: in 12 dig-ins from two public recordings, half of the way lost came 1.1 s before standstill in the middle, and the simplest wheel speed rule warned at least 1 s ahead in 5 of 12 (its setting chosen on 9 of them) [S63].
 - `docs/report/GrappStar_Report.md` Still, in dry sand the plough is clearly better, simpler and proven.
 - `docs/report/GrappStar_Report.md` The big gear comes to a gap without teeth, the sled is free, the springs throw the dart.
 - `docs/report/GrappStar_Report.md` The closest work is the Resettable Land Anchor Launcher of 2025 [R1].

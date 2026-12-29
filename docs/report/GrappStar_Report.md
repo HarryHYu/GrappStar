@@ -19,19 +19,11 @@ Engineering report. A design study of a small rover recovery system, before fiel
 | How hard in dry sand? | about 6 N, 3 to 14 N is likely, only if the drills get in | a plough of the same mass was **measured** at 75 N by others, after being dragged in |
 | Does the rover stay on its wheels? | with our launcher on top, line at 55 cm, a 5 kg rover tips at 27 N | a lower line needs another launcher |
 
-**What we found. For a rover of 3 kg: most likely, none of the machines drawn so far.** We put all our guesses into one sum. In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before. Nothing thrown is among them. These are guesses, not measured chances (section 8). For rovers of 5 to 10 kg a sum of 29 December gives a light thrown anchor, not built, 14 to 17 more of 100 [S62]. The idea is not new: a patent of 1986 already has it [R31]. As drawn, the present machine would weigh about 6 kg empty, about 6.6 kg with battery and dart, and its line leaves 55 cm above the ground: by our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool.
+**What we found.** Two sums, both from guesses, answer for different rovers. **For a rover of 3 kg: most likely, none of the machines drawn so far.** In 58 of 100 imagined places no machine of ours is worth building, in 32 it is a scoop that a person lays out by hand before the crossing, and in 10 a small screw that is also set before (section 8). **For rovers of 5 to 10 kg with a line that leaves low,** a sum of 29 December gives a light thrown anchor, not built, 14 to 17 more of 100 [S62]. What decides between them is the rover's weight and the height of the line: at 2 to 3 kg an anchor that is strong enough is too heavy to carry, and a high line tips the rover. The idea is not new: a patent of 1986 already has it [R31]. As drawn, the present machine would weigh about 6 kg empty, about 6.6 kg with battery and dart, and its line leaves 55 cm above the ground: by our own sums it probably cannot free a small rover from sand. It is a test bench for the idea, not a rescue tool.
 
 **What would prove us wrong.** A printed drill turned by hand that bites nearly every time in settled soil, or never in dug soil. A dug in cart of 5 kg that needs much less than 0.3 of its weight with turning wheels, or a small anchor that holds it after a throw far more often than 15 times in 100.
 
-**What comes first.** Not more design. A dug-in toy car, does it back out: ten minutes. One drill of the dart turned into the garden by hand, 20 minutes, then pulls in the garden. A stuck cart of 5 kg in dry sand comes after that (section 11).
-
-@@pagebreak
-
-> **Read this first.** No complete system has been built. No shot has ever been fired. No drill of the dart has been in soil. So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation. Section 10 lists the few things that were built and measured. Most of the drawings, sums and texts were made by an AI tool under the direction of one student (section 14). Where it says "we read" or "we calculated", the AI tool did the reading or the sum. This is a draft: two gaps marked [GAP] wait for the student's photos and own words.
-
-> **What changed on 29 December 2026.** A newer sum (the study where_it_helps) for rovers of 5 to 10 kg in dry sand says that a light anchor, which is not built, could get about 14 to 17 more of 100 out, after stopping early and backing out, and only with the wheels turning slowly and a line that leaves the rover low. For the machines that are drawn the answer stays no. The drill numbers now say what they rest on: how hard the first 5 cm are. All calculated from guesses, nothing tested.
-
-<!-- contents -->
+**What comes first.** A dug-in toy car, does it back out: ten minutes. One drill of the dart turned into the garden by hand, 20 minutes, then pulls in the garden. A stuck cart of 5 kg in dry sand comes after that (section 11).
 
 @@pagebreak
 
@@ -57,7 +49,7 @@ The student's goals:
 
 **Does anybody need it?** Too late, after most of the design was done, we read 25 public reports of robots that got stuck [S36]. Five were never recovered. But 9 were caught on hard things such as rails and pipes, 5 were in mud, and **only 3 in loose soil**. Those three weigh 40, 104 and 470 kg, too heavy for our anchor. Nobody in these reports asks for a thrown anchor. These are collections, not counts of how often things happen. Mars, the Moon, dunes and sand tests are left out of this list on purpose; they stand in another one [S34]. So it says: around us robots mostly get stuck on other ground than the loose sand that our anchor was drawn for, and there it holds least.
 
-**Not getting stuck is better.** A rover that compares the turning of its wheels with the way it really moved can stop in time, but it must be quick [S46]. A warning from the camera alone was bad on real recordings by others: the warning came in time in 1 of 8 cases when the wheel speed was known, and in 0 of 8 with the webcam alone [S55]. So the speed of the wheels must be measured, and even then it is short: in 12 dig-ins from two public recordings, half of the way lost came 1.1 s before standstill in the middle, and the simplest wheel speed rule warned at least 1 s ahead in 5 of 12 (its setting chosen on 9 of them) [S63]. A thrown anchor is a last resort, where nobody can walk.
+**Not getting stuck is better.** A rover that compares the turning of its wheels with the way it really moved can stop in time, but it must be quick [S46]. A warning from the camera alone was bad on real recordings by others: the warning came in time in 1 of 8 cases when the wheel speed was known, and in 0 of 8 with the webcam alone [S55]. So the speed of the wheels must be measured, and even then it is short: in 12 events that others recorded, 8 of them on tracks, about one second lay between half of the way lost and nearly standing [S63]. A thrown anchor is a last resort, where nobody can walk.
 
 ## 2. What others did
 
@@ -474,7 +466,7 @@ Paths start at the top of the project folder. S34, S50, S53 and S57 name every m
 | S60 | `docs/next_version/anchor_tests/GARDEN_PULL_TEST.md` | the garden pulls |
 | S61 | `docs/next_version/anchor_tests/LOW_END.md` | our two sums for the hold in soil, and which decisions stand with both |
 | S62 | `docs/report/paper/where_it_helps/note/paper.pdf`, `REFEREE.md` in the same folder | pull low: line height and turning wheels; `system/RESULT.md` there for the 14 to 17 |
-| S63 | `docs/report/paper/alarm_study/paper.pdf` | how early a slip alarm can warn, on public recordings |
+| S63 | `docs/report/paper/alarm_study/v2/paper.pdf` | how early a slip alarm can warn, on public recordings |
 
 ## Appendix E. References
 

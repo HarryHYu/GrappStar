@@ -1,0 +1,24 @@
+left out  obstacle_avoidance/artemis/drive_around-1-166-2023-06-28-14-30: no RTK position
+left out  sill_crossing/artemis/moist-compacted-traveled-double_sided-400-1-190-2023-06-27-16-06: no RTK position
+left out  sill_crossing/artemis/moist-compacted-traveled-double_sided-500-1-191-2023-06-27-16-10: no RTK position
+left out  sill_crossing/artemis/moist-compacted-traveled-single_sided-400-1-189-2023-06-27-16-01-INVALID: marked INVALID by its makers
+left out  sill_crossing/artemis/moist-compacted-untraveled-short-275-1-204-2023-06-28-11-27: no RTK position
+left out  sill_crossing/artemis/moist-compacted-untraveled-short-340-1-203-2023-06-28-11-21: no RTK position
+left out  sill_crossing/artemis/moist-compacted-untraveled-single_sided-100-1-185-2023-06-27-15-49: no RTK position
+left out  sill_crossing/artemis/moist-compacted-untraveled-single_sided-200-1-187-2023-06-27-15-54: no RTK position
+left out  sill_crossing/artemis/moist-compacted-untraveled-single_sided-300-1-186-2023-06-27-15-51: no RTK position
+left out  sill_crossing/artemis/moist-compacted-untraveled-single_sided-400-1-188-2023-06-27-15-58: no RTK position
+left out  turn_around/artemis/moist-tilled-1-151-2023-06-27-10-37: no RTK position
+left out  turn_around/artemis/moist-tilled-2-152-2023-06-27-10-41: no RTK position
+left out  turn_around/artemis/moist-tilled-3-153-2023-06-27-10-42: no RTK position
+runs used 4
+  fixed  sill_crossing/artemis/moist-compacted-untraveled-short-085-1-199-2023-06-28-11-09: forward 22 s, events [], calls at [15.2, 17.9]
+  fixed  sill_crossing/artemis/moist-compacted-untraveled-short-170-1-200-2023-06-28-11-11: forward 20 s, events [], calls at [9.7, 11.7]
+  fixed  sill_crossing/artemis/moist-compacted-untraveled-short-255-1-201-2023-06-28-11-15: forward 9 s, events [], calls at []
+  fixed  sill_crossing/artemis/moist-compacted-untraveled-short-255-2-202-2023-06-28-11-17: forward 23 s, events [12.4], calls at [12.0, 14.3, 16.4]
+fixed rule (0.3 s, quiet 3 s): events 1: in time 0, late 1, missed 0; other calls 4 in 1.2 min = 32.3 per 10 min
+  old p  sill_crossing/artemis/moist-compacted-untraveled-short-085-1-199-2023-06-28-11-09: forward 22 s, events [], calls at []
+  old p  sill_crossing/artemis/moist-compacted-untraveled-short-170-1-200-2023-06-28-11-11: forward 20 s, events [], calls at [10.2]
+  old p  sill_crossing/artemis/moist-compacted-untraveled-short-255-1-201-2023-06-28-11-15: forward 9 s, events [], calls at []
+  old p  sill_crossing/artemis/moist-compacted-untraveled-short-255-2-202-2023-06-28-11-17: forward 23 s, events [12.4], calls at [12.3, 15.0, 16.8]
+old plan rule (1 s, no quiet): events 1: in time 0, late 1, missed 0; other calls 1 in 1.2 min = 8.1 per 10 min

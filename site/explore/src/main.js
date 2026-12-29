@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { toCreasedNormals, mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const M = window.GS_MODEL, V3 = THREE.Vector3, M4 = THREE.Matrix4, $ = q => document.querySelector(q);
 const HOT = new THREE.Color("#e8622c"), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => (x = clamp(x), x * x * (3 - 2 * x)), seg = (t, a, b) => ease((t - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
@@ -27,21 +27,23 @@ const piv = {}; for (const [k, p] of Object.entries(M.piv)) piv[k.slice(5)] = ne
 const EX = new V3(...M.piv.dart_leg.x).normalize(), EY = new V3(...M.piv.dart_leg.y).normalize(), EZ = new V3().crossVectors(EX, EY).normalize();
 const AIM = new V3(M.R[0][0], M.R[1][0], M.R[2][0]).normalize();          // the way the rail points: forward and up
 
+const mats = {};
+function material(key, ghost = 0, hot = false) {
+  const id = key + "|" + ghost + "|" + hot; if (mats[id]) return mats[id];
+  const [c, metal, rough, alpha] = M.mats[key];
+  const m = new THREE.MeshStandardMaterial({ color: c, metalness: metal, roughness: rough, transparent: !!ghost || alpha !== undefined, opacity: ghost || (alpha ?? 1), depthWrite: !ghost && alpha === undefined, side: THREE.DoubleSide, forceSinglePass: true });
+  if (hot) { m.color.copy(HOT); m.emissive.copy(HOT); m.emissiveIntensity = 0.25; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }
+  return (mats[id] = m);
+}
 function build(buf) {
-  const mats = {};
-  const material = (key, part) => {
-    const id = key + "|" + part; if (mats[id]) return mats[id];
-    const [c, metal, rough, alpha] = M.mats[key];
-    return (mats[id] = new THREE.MeshStandardMaterial({ color: c, metalness: metal, roughness: rough, transparent: alpha !== undefined, opacity: alpha ?? 1, depthWrite: alpha === undefined, side: THREE.DoubleSide }));
-  };
-  M.parts.forEach((p, i) => { const g = new THREE.Group(); machine.add(g); parts.push({ ...p, i, group: g, meshes: [], box: new THREE.Box3(), mats: new Set() }); });
+  M.parts.forEach((p, i) => { const g = new THREE.Group(); machine.add(g); parts.push({ ...p, i, group: g, meshes: [], box: new THREE.Box3(), shown: true, ghost: 0 }); });
   for (const [pi, mat, joint, vo, vn, io, ic] of M.meshes) {
     const q = new Int16Array(buf, vo, vn * 3), pos = new Float32Array(vn * 3);
     for (let i = 0; i < pos.length; i++) pos[i] = q[i] * M.step + M.mid[i % 3];
     let geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, io, ic).slice(), 1));
     geo = toCreasedNormals(geo, Math.PI * 38 / 180);
-    const p = parts[pi], m = material(mat, pi), mesh = new THREE.Mesh(geo, m); mesh.matrixAutoUpdate = false; mesh.userData = { part: p, joint, mat };
-    p.group.add(mesh); p.meshes.push(mesh); p.mats.add(m); geo.computeBoundingBox(); p.box.union(geo.boundingBox); pick.push(mesh);
+    const p = parts[pi], mesh = new THREE.Mesh(geo, material(mat)); mesh.matrixAutoUpdate = false; mesh.userData = { part: p, joint, mat };
+    p.group.add(mesh); p.meshes.push(mesh); geo.computeBoundingBox(); p.box.union(geo.boundingBox); pick.push(mesh);
   }
   for (const p of parts) p.c = p.box.getCenter(new V3());
   layout();
@@ -65,7 +67,7 @@ function layout() {
       off.copy(r).multiplyScalar(0.62); off.z *= 1.3;
       if (p.k === "plate") off.set(0, 0, -90);
       if (p.k === "deck") off.z -= 40;
-      const up = { screws: 190, linserts: -55, springs: 130, blid: 150, ebox: 20, computer: 110 }[p.k]; if (up) off.z += up;
+      const up = { screws: 115, linserts: -45, springs: 130, blid: 150, ebox: 20, computer: 110 }[p.k]; if (up) off.z += up;
     }
     p.off = off;
   });
@@ -76,7 +78,7 @@ function place(e) {
 }
 function visibleBox(e) {
   const out = [];
-  for (const p of parts) if (p.group.visible && !p.ghost) { const q = ease(e * 1.7 - (1 - p.order) * 0.7); out.push(p.box.clone().translate(p.off.clone().multiplyScalar(q))); }
+  for (const p of parts) if (p.shown && !p.faint) { const q = ease(e * 1.7 - (1 - p.order) * 0.7); out.push(p.box.clone().translate(p.off.clone().multiplyScalar(q))); }
   return out;
 }
 
@@ -86,8 +88,9 @@ const VIEW = { all: [0.55, -1, 0.55], dart: [0.45, -1, 0.5], launcher: [0.55, -1
 function fit(boxes, dir, fill = 1, quick = false) {
   const list = [boxes].flat(), all = list.reduce((a, b) => a.union(b), new THREE.Box3());
   const d = new V3(...dir).normalize(), c = all.getCenter(new V3()), x = new V3().crossVectors(new V3(0, 0, 1), d).normalize(), y = new V3().crossVectors(d, x);
-  const w = innerWidth, h = innerHeight, wide = w >= 900, how = view === "how", top = $("header").offsetHeight - 6, bottom = how ? (wide ? 60 : $("#how").offsetHeight + 56) : wide ? 90 : 92;
-  const left = wide && how ? 440 : 8, right = wide ? (how ? 30 : 60) : 8, usew = (w - left - right) / w, useh = Math.max(0.25, (h - top - bottom) / h);
+  const w = innerWidth, h = innerHeight, wide = w >= 900, how = view === "how", top = $("header").offsetHeight - 8, bottom = how ? (wide ? 60 : $("#how").offsetHeight + 56) : $("footer").offsetHeight - 14;
+  const names = how || quickLoop ? 0 : seg(apart, 0.3, 0.8) * (wide ? 150 : 46);
+  const left = wide && how ? 440 : 8 + names, right = (wide ? (how ? 30 : 60) : 8) + names, usew = (w - left - right) / w, useh = Math.max(0.25, (h - top - bottom) / h);
   const tv = Math.tan(camera.fov * Math.PI / 360), th = tv * w / h;
   const pts = []; for (const b of list) for (let i = 0; i < 8; i++) pts.push(new V3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(c));
   const mid = new V3(); let dist = 0;
@@ -105,39 +108,54 @@ function fit(boxes, dir, fill = 1, quick = false) {
   redraw();
 }
 
+// ------------------------------------------------------------------ together: all parts of one look are drawn as one (far fewer draw calls)
+const merged = {}; let joined = false;
+function mergedFor(v) {
+  if (merged[v]) return merged[v];
+  const g = new THREE.Group(), bins = new Map();
+  for (const p of parts) if (p.shown) for (const m of p.meshes) { const k = m.userData.mat + "|" + p.ghost; if (!bins.has(k)) bins.set(k, [m.userData.mat, p.ghost, []]); bins.get(k)[2].push(m.geometry); }
+  for (const [mat, gh, geos] of bins.values()) g.add(new THREE.Mesh(mergeGeometries(geos, false), material(mat, gh)));
+  machine.add(g); return (merged[v] = g);
+}
+function show() {                                                            // which meshes are drawn now
+  joined = view !== "how" && apart < 0.002;
+  if (joined) mergedFor(view);
+  for (const [v, g] of Object.entries(merged)) g.visible = joined && v === view;
+  for (const p of parts) {
+    const hot = p === selected;
+    p.group.visible = p.shown && (!joined || hot);
+    for (const m of p.meshes) m.material = material(m.userData.mat, hot ? 0 : p.ghost, hot);
+  }
+  redraw();
+}
+
 // ------------------------------------------------------------------ views
 let view = "all", selected = null;
 function setView(v, quick = false) {
   if (view === "how" && v !== "how") leaveHow();
-  view = v; select(null);
+  view = v; selected = null; $("#card").hidden = true;
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
   $("#how").hidden = v !== "how"; $("#slide").hidden = v === "how";
   for (const p of parts) {
-    p.group.visible = v === "dart" ? p.g === "dart" : v === "launcher" ? p.g === "launcher" : true;
-    p.ghost = v === "electronics" && !p.e;
-    for (const m of p.mats) ghost(m, p.ghost ? 0.035 : v === "electronics" && (p.k === "ebox" || p.k === "blid" || p.k === "frame") ? 0.16 : 0);
+    p.shown = v === "dart" ? p.g === "dart" : v === "launcher" ? p.g === "launcher" : true;
+    p.ghost = v !== "electronics" ? 0 : !p.e ? 0.035 : p.k === "ebox" || p.k === "blid" || p.k === "frame" ? 0.16 : 0;
+    p.faint = v === "electronics" && !p.e;
   }
+  show();
   if (v === "how") { apart = 0; $("#apart").value = 0; place(0); enterHow(quick); }
   else { place(apart); fit(visibleBox(apart), VIEW[v], 1.02, quick); }
   redraw();
 }
-function ghost(m, a) {
-  if (!m.userData.base) m.userData.base = { o: m.opacity, t: m.transparent, d: m.depthWrite };
-  const b = m.userData.base; m.opacity = a || b.o; m.transparent = !!a || b.t; m.depthWrite = a ? false : b.d; m.needsUpdate = true;
-}
-
 // ------------------------------------------------------------------ a tapped part
 function select(p) {
-  if (selected) for (const m of selected.mats) { m.emissive.set(0); if (m.userData.color) m.color.copy(m.userData.color); }
-  selected = p; const card = $("#card");
+  selected = p; const card = $("#card"); if (parts.length) show();
   if (!p) { card.hidden = true; redraw(); return; }
-  for (const m of p.mats) { m.userData.color ??= m.color.clone(); m.color.copy(HOT); m.emissive.copy(HOT); m.emissiveIntensity = 0.25; }
   card.hidden = false; card.querySelector("h2").textContent = p.n; card.querySelector("small").textContent = p.d; card.querySelector("div").textContent = p.s; redraw();
 }
 const ray = new THREE.Raycaster(); let down = null, fingers = 0;
 function partAt(x, y) {
   ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), camera);
-  const hits = ray.intersectObjects(pick.filter(m => m.userData.part.group.visible && !m.userData.part.ghost && m.visible), false);
+  const hits = ray.intersectObjects(pick.filter(m => m.userData.part.shown && !m.userData.part.faint && m.visible), false);
   const solid = hits.find(h => h.object.userData.mat !== "petg");                // a tap goes through the clear covers to what one sees behind them
   return (solid && hits[0] && solid.distance - hits[0].distance < 45 ? solid : hits[0])?.object.userData.part ?? null;
 }
@@ -151,7 +169,7 @@ addEventListener("pointerup", e => {
 $("#card button").onclick = () => select(null);
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => setView(b.dataset.view));
 $("#apart").addEventListener("input", e => {
-  apart = e.target.value / 1000; place(apart);
+  apart = e.target.value / 1000; place(apart); show();
   fit(visibleBox(apart), camera.position.clone().sub(controls.target).toArray(), 1.02, true);
 });
 const zoom = k => { fly = null; camera.position.sub(controls.target).multiplyScalar(k).clampLength(controls.minDistance, controls.maxDistance).add(controls.target); redraw(); };
@@ -159,6 +177,44 @@ $("#in").onclick = () => zoom(0.8); $("#out").onclick = () => zoom(1.25);
 $("#home").onclick = () => { if (view === "how") return step(cur, false); fit(visibleBox(apart), VIEW[view], 1.02); };
 addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
 controls.addEventListener("change", redraw);
+
+// ------------------------------------------------------------------ pulled apart: thin lines with the names of the most important parts
+const NAMES = {
+  all: "drills leg camera cells springs sled rail big motor drum computer battery",
+  dart: "frame drills drm leg nose cells camera brain vtx armm covers tail",
+  launcher: "rail sled springs big drive motor drum sider three wframe watch computer",
+  electronics: "computer control driver receiver watch battery ebox brain cells camera vtx up",
+};
+const svg = $("#names"), tags = new Map();
+function tag(p) {
+  if (tags.has(p)) return tags.get(p);
+  const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g"), line = document.createElementNS(ns, "polyline"), dot = document.createElementNS(ns, "circle"), text = document.createElementNS(ns, "text");
+  dot.setAttribute("r", 2); text.textContent = p.n; text.addEventListener("click", () => select(p)); g.append(line, dot, text); svg.append(g);
+  const t = { g, line, dot, text, w: 0 }; tags.set(p, t); return t;
+}
+function names() {
+  const a = view === "how" || quickLoop ? 0 : seg(apart, 0.45, 0.8);
+  svg.style.opacity = a; svg.style.display = a ? "" : "none"; for (const t of tags.values()) t.g.style.display = "none";
+  if (!a) return;
+  const w = innerWidth, h = innerHeight, wide = w >= 900, top = $("header").offsetHeight + 4, low = h - $("footer").offsetHeight - 4 - (wide ? 0 : 0), v = new V3();
+  camera.updateMatrixWorld();
+  const list = NAMES[view].split(" ").map(k => parts.find(p => p.k === k && p.shown && !p.faint)).filter(Boolean).map(p => {
+    v.copy(p.c).add(p.group.position).project(camera); return { p, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h };
+  }).sort((a, b) => a.x - b.x);
+  const half = Math.ceil(list.length / 2), gap = wide ? 30 : 24;
+  for (const side of [0, 1]) {
+    const col = (side ? list.slice(half) : list.slice(0, half)).sort((a, b) => a.y - b.y);
+    let y = top + 8; for (const q of col) { q.ly = Math.max(y, q.y); y = q.ly + gap; }
+    y = low; for (let i = col.length - 1; i >= 0; i--) { col[i].ly = Math.min(col[i].ly, y); y = col[i].ly - gap; }
+    for (const q of col) {
+      const t = tag(q.p), x = side ? w - (wide ? 40 : 6) : wide ? 40 : 6; t.g.style.display = "";
+      t.text.setAttribute("x", x); t.text.setAttribute("y", q.ly - 3); t.text.setAttribute("text-anchor", side ? "end" : "start");
+      t.w ||= t.text.getComputedTextLength();
+      const end = side ? x - t.w - 4 : x + t.w + 4;
+      t.line.setAttribute("points", `${x},${q.ly + 2} ${end},${q.ly + 2} ${q.x},${q.y}`); t.dot.setAttribute("cx", q.x); t.dot.setAttribute("cy", q.y);
+    }
+  }
+}
 
 // ------------------------------------------------------------------ how it works
 const STEPS = [
@@ -323,7 +379,29 @@ function leaveHow() {
 STEPS.forEach((s, i) => { const b = document.createElement("button"); b.className = "step"; b.textContent = i + 1; b.setAttribute("aria-label", s[0]); b.onclick = () => step(i); $("#how .steps").append(b); });
 
 // ------------------------------------------------------------------ run
-let lastW = 0, lastH = 0, bench = false;
+let lastW = 0, lastH = 0, bench = false, quickLoop = false, balls = null;
+const LOOP_EL = 0.45;
+function loopFrame(u) {                                                       // u = 0..1, the last picture leads back into the first
+  if (!quickLoop) {
+    quickLoop = true; setView("all", true); document.body.classList.add("loop"); resize(); controls.enableDamping = false;
+    balls = [0, 1].map(e => {                                                   // how far the camera must be so that no part leaves the picture at any angle
+      const boxes = visibleBox(e), c = boxes.reduce((a, b) => a.union(b), new THREE.Box3()).getCenter(new V3()), tv = Math.tan(camera.fov * Math.PI / 360), o = new V3(), z = new V3(0, 0, 1);
+      let far = 0;
+      for (let i = 0; i < 72; i++) {
+        const az = i / 72 * Math.PI * 2, d = new V3(Math.cos(LOOP_EL) * Math.cos(az), Math.cos(LOOP_EL) * Math.sin(az), Math.sin(LOOP_EL)), right = new V3().crossVectors(z, d).normalize(), up = new V3().crossVectors(d, right);
+        for (const bx of boxes) for (let k = 0; k < 8; k++) {
+          o.set(k & 1 ? bx.max.x : bx.min.x, k & 2 ? bx.max.y : bx.min.y, k & 4 ? bx.max.z : bx.min.z).sub(c);
+          const y = o.dot(up); far = Math.max(far, o.dot(d) + Math.max(Math.abs(o.dot(right)) / (0.95 * tv), Math.abs(y) / ((y > 0 ? 0.82 : 0.92) * tv)));
+        }
+      }
+      return { c, far };
+    });
+  }
+  apart = seg(u, 0.1, 0.42) - seg(u, 0.6, 0.93); place(apart); show();
+  const c = balls[0].c.clone().lerp(balls[1].c, apart), far = lerp(balls[0].far, balls[1].far, apart);
+  const az = -1.05 + u * Math.PI * 2, d = new V3(Math.cos(LOOP_EL) * Math.cos(az), Math.cos(LOOP_EL) * Math.sin(az), Math.sin(LOOP_EL));
+  camera.position.copy(c).addScaledVector(d, far); controls.target.copy(c); camera.lookAt(c); camera.updateMatrixWorld(); fly = null; renderer.render(scene, camera); dirty = false;
+}
 function resize() {
   const w = innerWidth, h = innerHeight; if (w === lastW && h === lastH) return; lastW = w; lastH = h;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -337,7 +415,7 @@ function tick(now) {
   }
   if (playing) { const t = (now - t0) / (STEPS[cur][2] * 1000); frame(cur, clamp(t)); if (t >= 1.35) t0 = now + 200; }      // each step runs again and again
   controls.update();
-  if (dirty || bench) { dirty = false; renderer.render(scene, camera); }
+  if (dirty || bench) { dirty = false; renderer.render(scene, camera); names(); }
   requestAnimationFrame(tick);
 }
 
@@ -347,8 +425,8 @@ function tick(now) {
   catch (e) { $("#load").textContent = "This browser cannot show the model"; throw e; }
   stage(); resize(); setView("all", true); $("#load").hidden = true;
   requestAnimationFrame(tick);
-  window.GS = {                                                                   // for the tests
-    ready: performance.now() - started, parts, select, setView, step, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
+  window.GS = {                                                                   // for the tests and the loop
+    ready: performance.now() - started, parts, select, setView, step, loopFrame, camera, frame: (i, t) => { playing = false; window.GS.settle(); frame(i, t); },
     settle: () => { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.c1); fly = null; controls.update(); } dirty = true; },
     apart: v => { $("#apart").value = v * 1000; $("#apart").dispatchEvent(new Event("input")); }, partAt, info: () => renderer.info.render,
     fps: ms => new Promise(res => { let n = 0; const t = performance.now(); bench = true; const c = () => { camera.position.sub(controls.target).applyAxisAngle(new V3(0, 0, 1), 0.02).add(controls.target); n++; if (performance.now() - t < ms) requestAnimationFrame(c); else { bench = false; res(n * 1000 / (performance.now() - t)); } }; requestAnimationFrame(c); }),

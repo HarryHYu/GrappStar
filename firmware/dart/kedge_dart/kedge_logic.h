@@ -1174,6 +1174,9 @@ struct Kedge {
         bool kickRawOut = dir[KICK] > 0;
         // pods held up by hand until they stop by themselves: folded, whatever was counted before (also the way out of a PODS_JAM)
         if (nrun == 1 && dir[DEPLOY] < 0) { deployPos = 0 - podsPlay; deployKnown = true; podsAssumed = false; armsOnStops = 0; armsHand = false; }
+        // the leg folded by hand until it stops, but the count says it is still out (it ran too far while the leg lifted the dart): the
+        // count is dropped. The next AUTO or RELEASE drives it to its stop first, else KICK_JAM would come back for ever
+        if (nrun == 1 && dir[KICK] < 0 && !legFolded()) kickKnown = false;
         char b[64]; int n = snprintf(b, sizeof b, "stalled:");
         for (int m = 0; m < NMOT; m++) if (stopMask & (1 << m)) { n += snprintf(b + n, sizeof b - n, " %s", motorName(m)); stallLock[m] = dir[m]; capHit[m] = false; drive(m, 0, 0, now); }
         snprintf(b + n, sizeof b - n, " at %.0f mA, stopped", ma); ev(b); manOn = false;

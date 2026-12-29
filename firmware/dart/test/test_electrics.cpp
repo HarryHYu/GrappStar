@@ -12,6 +12,14 @@ int main() {
     char b[120]; snprintf(b, sizeof b, "speed %d: the arms start at full duty (%d), fault '%s', %s", K.spd, d, faultName(K.fault), ph().c_str());
     CHECK(d == 255 && K.fault == F_NONE && ph() == "ANCHORED", b);
   }
+  section("the leg swung by hand, folded with '@' until it stops by itself, then /auto and /release");
+  { fresh(); P.physV = true; P.railV = 8.0f; P.pose(175, 1); run(500);
+    for (int i = 0; i < 60 && P.inv; i++) { K.key('2', 350, NOW); run(150); }
+    K.stop(NOW, false); run(700); bool over = !P.inv;
+    for (int i = 0; i < 60 && !logged("stalled: leg"); i++) { K.key('@', 350, NOW); run(150); }
+    run(1000); double k0 = P.kick, cnt = K.kickPos; const char* arm = K.arm(true, false, NOW); K.stop(NOW); K.startAuto(NOW); run(60000);
+    char b[160]; snprintf(b, sizeof b, "over %d, leg at %.0f (count %.0f), arm: %s, fault '%s', %s", over, k0, cnt, arm ? arm : "yes", faultName(K.fault), ph().c_str());
+    CHECK(over && k0 == 0 && !arm && K.fault == F_NONE && ph() == "ANCHORED", b); }
   printf("\n%s (%d checks, %d failed)\n", fails ? "FAILED" : "ALL PASS", checks, fails);
   return fails ? 1 : 0;
 }

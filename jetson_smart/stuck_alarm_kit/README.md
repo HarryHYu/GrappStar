@@ -2,7 +2,7 @@
 
 A wheel that turns while the rover stands digs a pit. This says so early, so that you can stop and drive back the way you came. **It only warns. It touches no motor.** Never run on a rover by us.
 
-**It needs two numbers, ten times a second:** how fast the wheel rim goes, and how fast the rover really moves. It answers `fine`, `slipping` (half of the way is lost) or `stop now` (still so a second later, or nearly all lost). **`fine` can also mean "cannot tell"** (standing, first second, movement unknown: `sure` is then false).
+**It needs two numbers, ten times a second:** how fast the wheel rim goes, and how fast the rover really moves. It answers `fine`, `slipping` (half of the way is lost) or `stop now` (still so a second later, or nearly all lost). **`fine` can also mean "cannot tell"** (standing, the first 3 seconds after the wheels begin, movement unknown: `sure` is then false). **What the 3 quiet seconds cost: a rover stuck from the first moment is told up to 3 s later** (2 s later than with the 1 quiet second before).
 
 ## Plug it in
 
@@ -33,11 +33,11 @@ Arduino: copy `arduino/stuck_alarm/`. `StuckAlarm.h` is the same rule with the s
 
 | Half lost = `lost`, samples = `hold` | false "slipping" per hour | false "stop now" per hour | real dig-ins in time (of 18) | real calls with no dig-in, per 10 min |
 |---|---|---|---|---|
-| 40 %, 3 | 55 | 6 | 16 | 4.2 |
-| 50 %, 1 | 26 | 0.5 | 15 | 3.9 |
-| **50 %, 3 (set)** | **14** | **0.1** | **12** | **3.2** |
-| 60 %, 3 | 3 | 0 | 7 | 2.4 |
-| 70 %, 3 | 0.3 | 0 | 4 | 1.6 |
+| 40 %, 3 | 49 | 5 | 16 | 3.3 |
+| 50 %, 1 | 22 | 0.5 | 15 | 2.9 |
+| **50 %, 3 (set)** | **12** | **0.1** | **12** | **2.4** |
+| 60 %, 3 | 3 | 0 | 7 | 1.6 |
+| 70 %, 3 | 0.3 | 0 | 4 | 1.1 |
 
 **The choice is a trade:** `hold=1` catches three more real dig-ins and calls falsely twice as often. All pretend dig-ins were caught at every setting, about 1.7 s after they began: they are **too easy**, so trust the real column.
 

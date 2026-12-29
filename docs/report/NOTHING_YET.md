@@ -19,6 +19,7 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [stays] `docs/report/GrappStar_Report.md` No shot has ever been fired.
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.
 - [stays] `docs/report/GrappStar_Report.md` So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation.
+- [??] `docs/report/GrappStar_Report.md` All calculated from guesses, nothing tested. @@pagebreak > **Read this first.** No complete system has been built.
 - [stays] `docs/report/GrappStar_Report.md` All calculated from guesses, nothing tested. ## 1.
 - [stays] `docs/report/GrappStar_Report.md` Hollow: our designs, calculated, never tested.
 - [drill] `docs/report/GrappStar_Report.md` Nothing is tested.

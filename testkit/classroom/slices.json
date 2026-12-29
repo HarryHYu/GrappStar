@@ -1,22 +1,22 @@
 {
  "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
  "plate_1_rover": {
-  "time": "3h 21m 59s",
-  "grams": 63.85,
+  "time": "3h 55m 32s",
+  "grams": 91.23,
   "layers": 356,
   "support": false,
   "slicer_said": []
  },
  "plate_2_anchors": {
-  "time": "1h 46m 20s",
-  "grams": 30.4,
+  "time": "2h 4m 4s",
+  "grams": 51.51,
   "layers": 455,
   "support": false,
   "slicer_said": []
  },
  "plate_draft_all": {
-  "time": "2h 56m 24s",
-  "grams": 90.93,
+  "time": "3h 33m 21s",
+  "grams": 141.3,
   "layers": 325,
   "support": false,
   "slicer_said": []
@@ -24,7 +24,7 @@
  "draft_settings": {
   "layer_height": 0.28,
   "perimeters": 2,
-  "fill_density": "5%",
+  "fill_density": "100%",
   "top_solid_layers": 3,
   "bottom_solid_layers": 3,
   "brim_width": 0,

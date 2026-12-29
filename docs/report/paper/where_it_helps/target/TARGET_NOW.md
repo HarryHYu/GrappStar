@@ -38,7 +38,7 @@ What the machines of this project give, by their own pages (calculated, nothing 
 | **Launcher, two rollers that turn, line at 8 cm** | about 32 to 36 N of 40, if each roller takes 5 to 10 % (guess) | yes | saves 10, nearly 20 | saves 10, not 20 |
 | **The same, both rollers stuck with sand** | about 18 to 25 N of 40, friction 0.15 to 0.25 round two right angles (our sum) | saves 10, at best nearly 20 | about 10 | no |
 
-- **So the limit of the launcher is its program (40 N) and the bends, not the pins.** We were told that the pins of today's reel give way at about 11 to 16 kg (108 to 157 N). We did not find that page and did not check it. If it is true, the pins are far above every number here. The launcher's own specification gives 55 N at the dart as the most it should pull.
+- **So the limit of the launcher is its program (40 N) and the bends, not the pins.** The pins of today's reel break at 149 N (full drum) to 202 N (empty), at the reel itself ([RANGE_NOTE](../../../../../base/out/d51/physics/RANGE_NOTE.md)). After two bends that is still about 70 to 160 N, depending on the friction. So the pins are above every number here. The launcher's own specification gives 55 N at the dart as the most it should pull.
 - **A dirty roller costs about as much as a lighter rover brings:** from 34 to 22 N the 7 kg rover falls from about 18 to about 12 saved.
 - **Do not simply bend the line down on today's launcher.** By [LOW_ROPE](../../../../rover/LOW_ROPE.md) the line then pushes the sled back and can draw the springs. That page says no to it. A low line needs its own winch, low on the rover.
 - The launcher weighs 6 kg. These numbers count a kit of 1 kg.

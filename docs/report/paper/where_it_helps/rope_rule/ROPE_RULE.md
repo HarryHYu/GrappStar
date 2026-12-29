@@ -44,16 +44,21 @@ Wheels in to the axles and turning, kit of 1 kg in the middle of the deck. Wheel
 
 ## Ten minutes on the kitchen table
 
-You need: a toy car of about 300 g with a wheelbase of about 10 cm, cardboard, tape, string, a spring scale or luggage scale.
+*Repaired on 29 December: the first version had a thin strip and free wheels. A free wheel climbs a thin strip before the car tips.*
 
-1. Tape a stiff cardboard mast upright near the front axle. Make holes 3, 6 and 12 cm above the table. Tape a thin strip to the table in front of the front wheels.
-2. Balance the car on a pencil. From the pencil to the front axle is a.
-3. Forecast in grams: **weight x a / height.** For 300 g and a = 5 cm: 500, 250 and 125 g.
-4. Pull level and slowly until the rear wheels just lift. Three times at each height. Write it down.
-5. Tape 100 g over the front wheels, then over the rear wheels. Pull again at 6 cm.
+You need: a toy car of about 300 g with a wheelbase of about 10 cm, cardboard, sticky tape, a pencil, string, a spring scale or luggage scale.
 
-- **The rule holds** if pull x height is the same at all three heights within about 20 %, and the weight at the rear needs more pull than the weight in front.
-- **It fails** if twice as high does not need about half the pull. First check: is the string level, is the mast stiff, does the car climb over the strip?
+1. **Tape all four wheels so that they cannot turn.** Tape a pencil flat to the table, across, and put the car with its front wheels against it.
+2. Tape a stiff cardboard mast upright near the front axle. Make holes 3, 6 and 12 cm above the table.
+3. Balance the car on another pencil and mark that place. The car will turn over **the place where the front wheel touches the pencil**, not over the table. So measure from there: **a** = back to the balance point, **h** = up to the string.
+4. Forecast in grams: **weight x a / h.** Example: 300 g, wheels 24 mm across, balance point 5 cm behind the front axle, pencil 7 mm thick. Then a = 6.1 cm and h = 2.3, 5.3 and 11.3 cm: about 795, 345 and 160 g.
+5. Pull level and slowly until the rear wheels just lift. Three times at each height. Write it down.
+6. Tape 100 g over the front wheels, then over the rear wheels. Pull again at 6 cm.
+
+- **The rule holds** if pull x h is the same at all three heights within about 20 %, and the weight at the rear needs more pull than the weight in front.
+- **It fails** if twice the h does not need about half the pull. First check:
+  - **Does a front wheel climb over the strip? Then you measure climbing, not tipping.** A free wheel of 12 mm radius climbs a 2 mm strip at about 0.7 of the car's weight, but at 3 cm height the car tips only at about 1.7. So the wheels must be taped, and the strip must be a pencil.
+  - Is the string level, and is the mast stiff?
 - It shows tipping on a hard table. It does not show what pull sand needs.
 
 ## Checks

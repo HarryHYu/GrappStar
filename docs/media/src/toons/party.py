@@ -5,25 +5,22 @@ import dance as DN, films as FI, gs_env as E
 V3 = lambda *a: np.array(a, float)
 BLUE, WARM = (0.16, 0.50, 1.0), (1.0, 0.40, 0.10)
 GEARS = {"base_launch_big_gear": 1, "base_launch_drive_gear": -1, "base_drum_coupler": 1, "base_winch_idler_1": -1, "base_winch_idler_2": 1, "base_winch_idler_3": -1, "base_winch_gear": 1}
-STILL = ("frame", "plate")                                             # the first one of each: the others jump away from it
 
 
 def wide(a): return float(np.linalg.norm(a[3:6] - a[:3])) * 36 / a[6]         # how much the picture is wide where the eye looks (m, own metres)
 
 
-def ways(plan, most, r_of):
-    """how each part jumps: out from the middle of the whole thing (the top goes up, the belly down, the nose forward: it bursts open a little and snaps together again) and back the way it came in; the later it came the further, so that nothing jumps through a part that sits outside of it"""
-    g = np.random.default_rng(4); C = np.array([q.c for q in plan]); m = (C.min(0) + C.max(0)) / 2; H = np.maximum((C.max(0) - C.min(0)) / 2, 0.012)
-    for k, q in enumerate(plan):
-        same = [p for p in plan if p.dir @ q.dir > 0.8]; early = sum(p.click < q.click - 0.01 for p in same); e = np.clip((np.array(q.c) - m) / H, -1, 1) * (0.75, 0.55, 0.85) - 0.45 * q.dir; q.beat = dict(k=k, out=Vector(e * min(1.0, 1.1 / max(np.linalg.norm(e), 1e-6))), amp=0.0 if q.name in STILL else 0.55 + 0.45 * early / max(len(same) - 1, 1), most=most, r=max(r_of(q), 0.004), ax=Vector(g.normal(size=3)).normalized(), s=1 if k % 2 else -1)
+def ways(plan, most, eps):
+    """how each part jumps: the whole thing bursts open a little and snaps together again: every part goes away from the middle by the same share of its distance. So a part that sits inside another one stays inside it (a motor in its drill), and nothing cuts through anything"""
+    C = np.array([q.c for q in plan]); m = (C.min(0) + C.max(0)) / 2
+    for k, q in enumerate(plan): q.beat = dict(k=k, out=np.array(q.c, float) - m, most=most, eps=eps)
 
 
 def part(q, s, wd):
     """-> out of its place (m, in the frame of dart or launcher), turn (4x4) at the second s"""
-    b = q.beat; w = min(wd, b["most"]); on = 1.0 if s < 0 else min(max((s - q.click) / 0.05, 0.0), 1.0)
-    if not on or s > DN.QUIET: return Vector((0, 0, 0)), None
-    sw = DN.swing(round(s, 5), q.click, b["k"]); x = Vector(DN.tremble(s, b["k"])) * (DN.SHIVER * w * on * (0.5 if b["amp"] == 0 and s > 0 else 1.0)); d = b["out"] * (sw * b["amp"] * DN.POP * w)
-    return d + x, Matrix.Rotation(b["s"] * sw * b["amp"] * min(DN.TILT * w / b["r"], 0.13), 4, b["ax"]) if b["amp"] else None
+    b = q.beat
+    if (s > 0 and s < q.click - 0.013) or s > DN.QUIET: return Vector((0, 0, 0)), None
+    e = b["eps"] * min(max(wd / b["most"], 0.6), 1.4); l, r = DN.burst(round(s, 5)); return Vector(b["out"] * (l * e, r * e, r * e)) + Vector(DN.tremble(s, b["k"])) * (DN.SHIVER * min(wd, 1.3)), None
 
 
 def gear(name, s, home, r, wd):
@@ -34,6 +31,11 @@ def gear(name, s, home, r, wd):
 def nod(s, wd, up=0.020, deg=3.4):
     """the whole thing takes the blow: down and up again, tilts to the left on one beat, to the right on the next -> 4x4 round its own middle"""
     u, v = DN.nod(s); return Vector((0, 0, u * up * wd)), Matrix.Rotation(math.radians(deg * v), 4, "Y") @ Matrix.Rotation(math.radians(0.6 * deg * v), 4, "X")
+
+
+def rattle(s, wd, eye, across=0.020, up=0.008, deg=2.0):
+    """the whole thing rattles, seen from the eye (x to the right of the picture) -> way (m), 4x4 round its own middle"""
+    x, z, r = DN.rattle(s); X, Z = Vector(eye[0]), Vector(eye[1]); return X * (x * across * wd) + Z * (z * up * wd), Matrix.Rotation(math.radians(deg * r), 4, Vector(eye[2]))
 
 
 # ------------------------------------------------------------------ light that flies: little bodies that are drawn out as long as they move in half a picture

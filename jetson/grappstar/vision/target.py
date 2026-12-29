@@ -216,7 +216,18 @@ class CameraModel:
     @classmethod
     def load(cls, path: str) -> "CameraModel":
         with open(path) as f:
-            return cls.from_dict(json.load(f))
+            m = cls.from_dict(json.load(f))
+        m.check()
+        return m
+
+    def check(self) -> None:
+        """ValueError when no real camera has these numbers (null, NaN from a calibration that went wrong, 0)."""
+        v = [self.fx, self.fy, self.cx, self.cy, self.height_m, self.pitch_deg, self.roll_deg, self.yaw_deg]
+        v += list(self.dist or []) + list(self.calib_size or [])
+        if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in v):
+            raise ValueError("it holds a value that is not a number")
+        if self.fx <= 0 or self.fy <= 0 or self.height_m <= 0 or min(self.calib_size or (1,)) <= 0:
+            raise ValueError("the focal length, the height or the picture size is not above 0")
 
 
 # ================================================================ orange marker

@@ -93,3 +93,23 @@ def test_broken_dart_lens_file_is_not_used(tmp_path, d):
     assert any("dartcam.json" in n for n in a.cfg.notes)
     ground = np.random.default_rng(1).integers(60, 200, (480, 720, 3), dtype=np.uint8)
     assert lens.rectify(ground).mean() > 40
+
+
+def _rover_file(**kw):
+    return dict({"fx": 900.0, "fy": 900.0, "cx": 639.5, "cy": 359.5, "height_m": 0.4, "pitch_deg": 10.0,
+                 "calib_size": [1280, 720]}, **kw)
+
+
+@pytest.mark.parametrize("d", [_rover_file(height_m=None), _rover_file(pitch_deg=float("nan")), _rover_file(fx=0),
+                               _rover_file(dist=[0.1, float("nan"), 0, 0]), _rover_file(height_m=-0.4), {}],
+                         ids=["null", "nan", "zero", "nan bend", "under the ground", "empty"])
+def test_broken_rover_camera_file_gives_no_false_target(tmp_path, d):
+    """rovercam.json with NaN or null: a tap gave a target "NaN m" that counts as "the rover stands right", or no answer."""
+    p = tmp_path / "rovercam.json"
+    p.write_text(json.dumps(d))
+    a = App(AppConfig(runs_dir=str(tmp_path), calib_path=str(p)))
+    a._load_cam_model()
+    r = a.act_target_click(0.5, 0.9)
+    assert r["ok"] and 0.1 < r["target"]["range_m"] < 20, r
+    assert a.cam_model.uncalibrated
+    assert any("rovercam.json" in n for n in a.cfg.notes)

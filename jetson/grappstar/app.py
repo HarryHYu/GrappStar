@@ -172,6 +172,9 @@ class App:
             self.cam_model = camera_model(self.cfg.calib_path, tuple(self.cfg.rover_size),
                                           deck_height_m=self.cfg.deck_height_m)
             self.syslog.info(f"rover camera pose from {self.cam_model.pose_source}")
+            for n in self.cam_model.bad_files:
+                self.cfg.notes.append(n)
+                self.syslog.warn(n)
         except Exception as e:
             self.cam_model = default_rover_model(*self.cfg.rover_size)
             self.syslog.warn(f"rover camera model: default guesses ({e})")

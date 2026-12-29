@@ -54,7 +54,7 @@ bench($('.bench'), 'dart');
 
 // ---------- how it stands up: 80 simulated landings, each at the angle it came to rest, further out = slower.
 // The dart in the middle, seen end on, lies the way it landed and does the push of the leg, about four times as fast as calculated.
-{
+if ($('.stand')) {
   const small = matchMedia('(max-width:640px)').matches ? 13 : 8.5;
   const svg = $('.stand svg'), tip = $('.stand .say'), R = t => 26 + t * 7.2;
   const at = (roll, t) => { const a = (roll + 90) * Math.PI / 180; return [Math.cos(a) * R(t), Math.sin(a) * R(t)]; };

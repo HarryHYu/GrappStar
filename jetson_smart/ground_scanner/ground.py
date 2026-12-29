@@ -85,15 +85,18 @@ class Camera:
 
     @classmethod
     def load(cls, path, **given):
-        d = {}
+        d, problem = {}, ""
         if os.path.exists(path):
             try:
                 with open(path) as f:
                     d = {k: float(v) for k, v in json.load(f).items() if k in ("height", "tilt", "hfov")}
             except (OSError, ValueError, AttributeError, TypeError):
-                print("settings file not readable, using the standard values:", path)
+                problem = "settings not readable: standard height and tilt"
+                print(problem + " (" + path + ")")
         d.update({k: v for k, v in given.items() if v is not None})
         for k, (low, high) in LIMITS.items():
             if k in d:
                 d[k] = min(max(d[k], low), high) if math.isfinite(d[k]) else STANDARD[k]
-        return cls(**d)
+        camera = cls(**d)
+        camera.problem = problem
+        return camera

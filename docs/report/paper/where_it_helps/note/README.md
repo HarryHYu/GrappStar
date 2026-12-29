@@ -1,3 +1,5 @@
+**Replaced by the [second version](../note_2/paper.pdf).** The conclusion below, that a low line changes more than a stronger anchor, is true only when the line starts at 55 cm and the anchor holds about 20 N or more.
+
 # The short paper
 
 [paper.pdf](paper.pdf), 4 pages: "Pull low and let the wheels turn". Calculated from guesses, nothing tested. [REFEREE.md](REFEREE.md): what a strict reader would attack, and our answers.

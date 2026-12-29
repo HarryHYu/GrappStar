@@ -186,11 +186,12 @@ You need git and Python 3.10, 3.11 or 3.12. Copy the address of the project from
 ```bash
 git clone --depth 1 --filter=blob:none --sparse -b dart-v1 ADDRESS grappstar
 cd grappstar && git sparse-checkout set jetson && cd jetson
+python3 -m venv .venv && . .venv/bin/activate      # a place of its own for the packages
 python3 -m pip install -r requirements.txt opencv-python-headless
 python3 -m grappstar serve --sim
 ```
 
-On Windows type `py` instead of `python3` and use the program Git Bash (not tried on Windows). Then open http://localhost:8080 in your browser. Ctrl and C ends it. You can play a whole mission on the operator's page, against a simulated launcher, dart and cameras.
+On Windows type `py` instead of `python3`, use the program Git Bash, and `. .venv/Scripts/activate` instead of `. .venv/bin/activate` (not tried on Windows). For the exact versions that were last tried: `jetson/requirements_pc_exact.txt`. Then open http://localhost:8080 in your browser. Ctrl and C ends it. You can play a whole mission on the operator's page, against a simulated launcher, dart and cameras.
 
 ## Run the tests
 

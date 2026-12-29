@@ -4,7 +4,7 @@ Made by `python3 docs/build/test_nothing_yet.py --write`. Change only the mark i
 
 Marks: **any** false after any first number. **drill, screw, garden, cart, scoop** false after that test. **program** the program changes it by itself. **stays** still true after the five January tests.
 
-- [any] `README.md` In real life nothing has been thrown, drilled or pulled yet. ## How it should work 1.
+- [any] `README.md` In real life nothing has been thrown, drilled or pulled yet.
 - [any] `docs/README_long.md` …bring it home for the next throw. > **Honest state, 24 December 2026: nothing has been thrown, drilled or pulled yet.** > - **Real:** a plastic test build of the dart, printed but no…
 - [stays] `docs/README_long.md` calculated, the springs were never measured
 - [stays] `docs/README_long.md` simulated with dart program 4.8, not tested with a real dart yet
@@ -12,7 +12,7 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [stays] `docs/README_long.md` calculated by the same tool, never tested
 - [garden] `docs/README_long.md` Nobody has measured our garden.
 - [drill] `docs/README_long.md` Nothing is tested.
-- [stays] `docs/README_long.md` …Windows type `py` instead of `python3` and use the program Git Bash (not tried on Windows).…
+- [stays] `docs/README_long.md` …sh, and `. .venv/Scripts/activate` instead of `. .venv/bin/activate` (not tried on Windows).…
 - [any] `docs/report/GrappStar_Report.md` A design study of a small rover recovery system, before field tests.
 - [stays] `docs/report/GrappStar_Report.md` No shot has ever been fired.
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.

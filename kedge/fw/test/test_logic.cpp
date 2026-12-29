@@ -576,8 +576,8 @@ int main() {
     K.key('2', 1500, NOW); run(100); CHECK(ph() == "IDLE", "landed, then a manual motor runs: phase IDLE, not LANDED"); run(1500); CHECK(ph() == "LANDED", "...and LANDED again when it stops"); }
 
   { fresh(); K.startRelease(NOW); run(20000);         // right after a power-on nobody has measured the pods: they push for 5 s in pulses
-    CHECK(K.seq == RELEASED && K.fault == F_NONE && allOff() && when("look: are") < 12500 && !logged("leg folding") && (K.warn & Kedge::W_PODS_LIMIT) && logged("look: are the pods up?"),
-          "release right after a power-on, legs stowed: ends by itself, no leg step, and says to look at the pods");
+    CHECK(K.seq == RELEASED && K.fault == F_NONE && allOff() && when("look: are") < 14500 && logged("leg folding") && P.kick == 0 && (K.warn & Kedge::W_PODS_LIMIT) && logged("look: are the pods up?"),
+          "release right after a power-on, legs stowed: ends by itself, the leg pressed to its stop once (nobody measured it either), and says to look at the pods");
     LOG.clear(); uint32_t t0 = NOW; K.startRelease(NOW); while (K.seqRunning() && NOW - t0 < 30000) run(5);
     CHECK(K.seq == RELEASED && K.warn == 0 && NOW - t0 < 6000 + 2500, "...the next release knows them folded: the pods stop within 2.5 s, no warning"); }
   { fresh(); P.pose(175, 1); run(500); K.startAuto(NOW); while (K.seq != RT_LEG_OUT && NOW < 5000) run(5); run(1500); K.stop(NOW); run(500);   // stopped mid flip
@@ -934,7 +934,7 @@ int main() {
 
   // ===================================================================================================== v4.3 (dart v34)
   section("v4.3 (dart v34): righting first, then pods + drills; no foot, no kick");
-  CHECK(std::string(FW_VERSION) == "kedge-dart-v5.2", "fw version kedge-dart-v5.2");
+  CHECK(std::string(FW_VERSION) == "kedge-dart-v5.3", "fw version kedge-dart-v5.3");
   { Tuning t; CHECK(t.rightedMaxDeg == 15 && t.rightTries == 6 && t.legOverDeg == 60 && t.legOverMs == 600 && t.rollLevelDeg == 10 && t.rightInvDeg == 110,
           "righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg"); }
   // runs an /auto to its end and records what moved when

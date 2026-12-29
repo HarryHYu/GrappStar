@@ -51,7 +51,7 @@ namespace kedge {
 
 // THE number of this program, written here and nowhere else in the code. docs/build/test_dart_version.py goes red when a paper or a
 // page that tells somebody what to expect names another one
-#define KEDGE_FW_NUMBER "5.2"
+#define KEDGE_FW_NUMBER "5.3"
 // THE LEG OUT IN FRONT (v5.0), a switch that is OFF. Set it to 1 and flash again only after BOTH: the 10 minute table test in
 // kedge/round11/LEG_HOLD.md (the worm does not creep) AND a yes in docs/next_version/drill_bite/TABLE_CHECK.md
 #ifndef KEDGE_LEG_FRONT

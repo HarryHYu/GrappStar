@@ -211,7 +211,7 @@ ok:   lowest speed: a free-running leg is not taken as stalled
 ok:   a key tapped in FLIGHT and its keyup stop (disarm=0) do not cancel auto on landing
 ok:   landed, then a manual motor runs: phase IDLE, not LANDED
 ok:   ...and LANDED again when it stops
-ok:   release right after a power-on, legs stowed: ends by itself, no leg step, and says to look at the pods
+ok:   release right after a power-on, legs stowed: ends by itself, the leg pressed to its stop once (nobody measured it either), and says to look at the pods
 ok:   ...the next release knows them folded: the pods stop within 2.5 s, no warning
 ok:   auto stopped in the middle of a righting flip and retried: leg folded first, righted again, anchored
 
@@ -396,7 +396,7 @@ ok:   after a pod roll from 30 deg the pods hold the tail up: not read as a slop
 ok:   after a pod roll from 90 deg the pods hold the tail up: not read as a slope, the drills go on until it is down (49 mm in)
 
 == v4.3 (dart v34): righting first, then pods + drills; no foot, no kick
-ok:   fw version kedge-dart-v5.2
+ok:   fw version kedge-dart-v5.3
 ok:   righting uses the study sim's policy numbers: belly down under 15 deg, 6 moves, flip until under 60 deg + 0.6 s, pods roll to under 10 deg
 ok:   belly up: /auto starts a leg flip (seq 'righting: leg out')
        1705 ms  righting 1: leg flip (tilt 175 deg)

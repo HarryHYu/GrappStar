@@ -5,7 +5,7 @@
     python3 scanner.py --check             is everything there? does the camera answer?
     python3 scanner.py --video FILE        a film or a photo instead of the webcam
 
-Keys: h = camera higher, H = lower, t = look more down, T = less, f = full screen, r = record on/off, p = photo, q = quit.
+Keys: h = camera higher, H = lower, t = look more down, T = less, f (or r) = film on/off, p = photo, w = window / full screen, q = quit.
 It only looks and draws. It is not connected to any motor or launcher and sends nothing anywhere."""
 import argparse
 import glob
@@ -343,10 +343,10 @@ def main(argv=None):
                 scanner.steady.clear()
                 set_until = message_until = now + 4
                 message = "camera %.2f m high, looks down %.0f degrees" % (camera.height, camera.tilt)
-            elif k in (ord("f"), ord("F")):
+            elif k in (ord("w"), ord("W")):
                 full = not full
                 cv2.setWindowProperty(NAME, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if full else cv2.WINDOW_NORMAL)
-            elif k in (ord("r"), ord("R")):
+            elif k in (ord("f"), ord("F"), ord("r"), ord("R")):
                 if film:
                     film.close()
                     message, film = "saved " + film.path, None

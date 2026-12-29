@@ -57,9 +57,9 @@ The two settings are remembered.
 |---|---|
 | `h` / `H` | camera height up / down |
 | `t` / `T` | look more / less down |
-| `r` | record on / off: a 1080p film with the squares, in `~/ground_scanner_films` |
+| `f` (or `r`) | film on / off: a 1080p film with the squares, in `~/ground_scanner_films` |
 | `p` | one photo, same folder |
-| `f` | full screen on / off |
+| `w` | window / full screen |
 | `q` | quit |
 
 A red dot on the screen shows that it records. The dot is not in the film.

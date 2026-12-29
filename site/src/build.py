@@ -327,6 +327,9 @@ def stamp():
         p=S+f
         if not os.path.exists(p): continue
         t=old=open(p).read()
+        if FACT.get('site_url'):                                # share pictures need the whole address
+            base=FACT['site_url']+(f.rsplit('/',1)[0]+'/' if '/' in f else '')
+            t=re.sub(r'(<meta property="og:image" content=")(?!https?:)',lambda m:m[1]+base,t)
         if 'og:title' not in t: t=t.replace('<title>',share('',tit,desc,'../')+'\n<title>',1)
         if '<noscript' not in t:
             t=t.replace('<body>','<body>\n<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This page needs JavaScript. <a href="../dart.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to the start</a>.</p></noscript>',1)

@@ -2,29 +2,61 @@
 
 29 December 2026. **CALCULATED with a finite element program. Nothing was printed, loaded or broken to check it.** No part file was changed.
 
-## Short answer
+## Second round: the decisive pulls, with the team's strength values
+**80 N straight and 60 N at 45 degrees; factor wanted: at least 2 against 60 MPa (along the layers) and 30 MPa (across).** Factor = strength / stress, the lower of the two. Under 1 = breaks.
+
+| part | 80 N straight | 60 N at 45 deg | breaks at about (straight / 45 deg) |
+|---|---|---|---|
+| Arm, as drawn | **0.55** | **0.75** | 44 N / 45 N |
+| Drill, as drawn | **0.8** | **0.8** | 63 N / 48 N |
+| Frame, as drawn | 4.6 | **0.87** (0.8 with the finer mesh) | over 300 N / 52 N (47 N) |
+| Drill with thicker neck | 1.95 | 2.9 | about 155 N / 170 N |
+| Arm with +1 mm ring | **0.9** | **1.7** | 72 N / 100 N |
+| Frame with walls 1 mm thicker | over 4 | **1.3** | over 300 N / 80 N |
+
+**The soil is expected to let go at 30 to 60 N. At 60 N the arm and the drill as drawn are under 1 (they break), and so is the frame at 45 degrees; at 30 N they stand at about 1.5 to 2.**
+
+### What to change (turn it on the plate, or make it thicker?)
+| weak spot: file, place | turn on the plate? | thicker? |
+|---|---|---|
+| **Drill**: `drill_leg_L_auger` and `R`, outer face of the neck, 41 to 58 mm from the hinge axis (worst at 49.5) | lying instead of standing: 1.2 to 1.5. **Not enough** | **Yes, cheaper cure.** Outer radius 9.6 at 41 mm, 7.2 at 47, 6.2 at 54, 4.6 at 58 (inside unchanged), about 2 mm more than now: **1.95** at 80 N straight, 2.9 at 60 N 45 deg. Add 0.2 mm radius for a full 2 (estimate) |
+| **Arm**: `drill_leg_L.step` and `R`, roots of the two tongues, 26.3 mm from the hinge axis, inner faces z = +5.85 and -4.6 | no: it is printed the best way already | **+1 mm on the outer radius (7.95 to 8.95) from 24 to 34.7 mm, as a full ring** (the drill bore must grow 1 mm). Tongues are then good; the next spot takes over: factor 0.9 at 80 N, 1.7 at 45 deg. **2 is not reached** |
+| **Arm**, next spot: root of the stop lug (keel horn), about 8 mm from the hinge axis, z -6 to -9, y -4 to -10 | no | tried: a 3 mm slope on the lug's +x face: stress down only a quarter; a wider and thicker lug: the same. **No 1 to 2 mm cure found.** Needs a redesign of lug and neck root, or a stop face nearer the root (not calculated) |
+| **Frame**: `frame.step`, keel strip bottom face z -19.5, at x 61 to 63 where it leaves the front block | no: it is printed the best way already | **not the keel** (taper and wider keel did not help). **Thicken the two side walls outwards** (outer faces at y = +-13.3, x 61 to 148, z -14 to +14). +1 mm: **1.3** at 60 N 45 deg. +2 mm: no better (1.24), because the next spot is where the walls meet the tail blocks, x 147, y = +-10.6, z -7.3: **2 is not reached**. Check that covers, folded legs and launcher still fit |
+
+The repaired shapes were calculated once, with one mesh (no finer-mesh check; on the shapes as drawn it moved the arm, drill and frame by up to 10 %). The stop lug is held below z -15.5 in the model; the drawn stop face bears between 11 and 18.5 mm from the pivot.
+
+Also tried for the arm: shaving the tongues so the drill bears only on the closed tube. It moves the load to the lug (arm 0.9) and the drill's mouth (drill 1.0): **do not do it.**
+
+### This part breaks first if ...
+- **Frame:** the rope pulls 45 degrees to the side with about 50 N while something holds the front (keel strip just behind the front block).
+- **Arm:** the rope pulls with about 45 N and the drill is stuck in the soil (a tongue cracks off at its root).
+- **Drill:** the rope pulls with about 50 to 60 N on a stuck drill (it snaps just behind the sleeve, at the start of the thread).
+- **Leg:** it stands out and is stepped on or hits a stone from the side.
+- **Hinge cap:** a stone hits it from the side very fast (factor about 1.2 with the team values; not under a rope pull).
+- **Leg motor holder:** not found in these loads.
+- **Top cover:** a person steps on the dart or it falls on a stone top first.
+- **Belly cover:** a stone hits it from below at speed (stepping: near the limit).
+- **Hatch:** a person steps on it, or it falls on a stone.
+- **Tail cover:** the dart lands tail first on a stone.
+
+**Correction to the first report:** its variant "arm with side walls only" was modelled wrongly (the walls did not touch the tongues), so it says nothing. Its "about 2 at 40 N" for arm and drill was with data sheet values; with the team's 60 / 30 the arm is about 1.1 and the drill 1.6 at 40 N straight.
+
+## First round (data sheet values): short answer
 - **Straight rope pull on the frame: strong** (80 N: 9 times, 120 N: 6 times).
-- **Drill and arm are the weak parts under a rope pull, between the layers.** At 80 N: drill 1.2 to 1.5 times, arm about 1.0. At 120 N both are at or under 1. **At the team's limit of 40 N both have about 2 times or more** (stress halves). With one drill holding alone the stress doubles.
-- **A rope 45 degrees to the side, frame held rigid:** 1.8 times at 80 N, 1.2 at 120 N, in the thin keel strip (with the finer mesh: 1.65 and 1.1).
-- **A stone at 7 m/s:** nose first holds (2.1), nose corner is at the limit (1.1). On the side, under a cover, or against a drill, arm or leg that stands out: it breaks.
+- **Stone at 7 m/s:** nose first holds (2.1), nose corner is at the limit (1.1). On the side, under a cover, or against a drill, arm or leg that stands out: it breaks.
 - **A 15 year old stepping on it:** the folded frame and caps hold; covers are at the limit (0.7 to 1.0); a drill, arm or leg that stands out breaks.
 - Motors at full torque (drill blocked, leg), hinge cap, leg motor holder: no problem.
 
-## Smallest repairs (all re-calculated except where marked)
-| weak place | repair | result |
+## For the list only (stones, stepping, 120 N)
+| weak place | what helps | result (data sheet) |
 |---|---|---|
-| **Drill**, neck behind the sleeve (across 1.5 at 80 N, 1.0 at 120 N) | **thicker neck:** outside a straight cone, radius 9.6 at 41 mm, 7.2 at 47, 6.2 at 54, 4.6 at 58 from the hinge; inside unchanged | **3.7 or more at 80 N, 2.5 or more at 120 N** |
-| Drill, other way | print it lying instead of standing, same shape | 2.2 at 80 N, 1.45 at 120 N |
-| **Arm**, roots of the two tongues (across 1.0 at 80 N) | **neck and tongues 1.0 mm thicker (radius 7.95 to 8.95) and side walls closing the gap between the tongues.** The drill's bore must grow 1 mm too (each drill 2 mm thicker, the dart wider) | **2.5 or more at 80 N**; 120 N: 1.7 straight, 2.4 at 45 deg |
-| Arm, no size change | side walls only | 1.2 at 80 N: **not enough** |
-| Arm and drill, nothing changed | keep the rope pull at 40 N or less | about 2 (arm), 2.3 or more (drill) |
-| Frame, nose corner on a stone (1.1) | a nose that gives 8 mm, not 4 (scaled, force halves; soft nose shape not drawn) | 2.1 |
+| Frame, nose corner on a stone (1.1) | a nose that gives 8 mm, not 4 (scaled; soft nose shape not drawn) | 2.1 |
 | Tail cover, stone tail first (0.35) | a soft pad that gives 5 mm on the tail (scaled; check the launcher's pusher) | about 2 |
-| Frame, rope 45 deg (1.8 at 80 N) | keel taper and wider keel both tried: **no help**. Keep this pull under 65 N (scaled, with the finer mesh: 2.0) | |
-| Covers, stepped on (0.7 to 1.3) | print in PPA-CF: top 3.8, belly 3.2, hatch 2.3. **But carbon fibre shields radio: check the antennas first.** PETG 0.8 and 1.6 mm thicker both calculated: **not enough** |
+| Covers, stepped on (0.7 to 1.3) | print in PPA-CF: top 3.8, belly 3.2, hatch 2.3. **But carbon fibre shields radio: check the antennas first.** PETG 0.8 and 1.6 mm thicker: **not enough** |
 | Stone against side wall, side at hinge, under a cover, against drill / arm / leg; shoe on drill / arm / leg that stands out | **no small repair** (factors 0.04 to 0.5). The drill is meant to give way first; carry spares | |
 
-Not checked for the repairs: that the folded dart and the launcher still fit, the motor wires' path, and the drill sleeve with the 1 mm larger bore.
+Not checked for any repair: that the folded dart and the launcher still fit, the motor wires' path, and the drill sleeve with a larger bore.
 
 ### Numbers of the repaired shapes
 @@REPAIRS@@
@@ -52,7 +84,7 @@ SF = strength / stress; under 2 is weak, under 1 breaks. PLA columns: the same s
 | PLA | 39 / 35 | 2680 / 2160 | [Bambu PLA Basic data sheet](https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf) |
 | PETG | 34 / 23 | 1810 / 1540 | [Bambu PETG HF data sheet](https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PETG_HF_Technical_Data_Sheet.pdf) |
 
-**These are good-day values.** The dart team reckons with 60 / 30 MPa for PPA-CF as really printed. Then multiply "SF along" by 0.36 and "SF across" by 0.53, and the repaired drill and arm are near 1.3 to 2 at 80 N, not 2.5 to 4.
+**These are good-day values.** The dart team reckons with 60 / 30 MPa for PPA-CF as really printed: then multiply "SF along" by 0.36 and "SF across" by 0.53 (done in the second round above).
 
 ## Loads
 - **Rope** 80 N (test) and 120 N (limit) on the frame's post. On each drill and arm: half the pull times 1.31 for the drill's lean (52 and 79 N sideways, 80 mm from the hinge).

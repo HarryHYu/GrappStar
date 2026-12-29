@@ -58,3 +58,20 @@ if name == "drill":
     u = (M(trimesh.load(fe.OUT + "/drill_leg_L_auger.stl")) + M(s)).to_mesh()
     os.makedirs(fe.WORK + "/out", exist_ok=True); trimesh.Trimesh(np.asarray(u.vert_properties)[:, :3], np.asarray(u.tri_verts)).export(fe.WORK + "/out/drill_leg_L_auger.stl")
     subprocess.run([sys.executable, "augmesh.py", "1.1", "62"], env=dict(os.environ, WORK=fe.WORK, AUGER=fe.WORK + "/out/drill_leg_L_auger.stl"), check=True)
+if name in ("wall", "wall2"):
+    # outer face of both side walls moved 1 mm outwards (outer face is at |y| = 13.3), x 61..148, z -14..14
+    def add(o):
+        t = float(os.environ.get("THICK", "1"))
+        return [(3, o.addBox(61, y0, -14, 87, t + .3, 28)) for y0 in (13.0, -13.3 - t)]
+    occ_mesh("frame", 1.5, add)
+if name == "horn":
+    # the arm's stop lug: a slope on its +x face, 3 mm deep at the root (z -5), running out at z -14
+    def add(o):
+        p = [o.addPoint(x, -9.6, z) for x, z in ((7.5, -5.0), (11.0, -6.0), (7.8, -14.0))]; l = [o.addLine(p[i], p[(i + 1) % 3]) for i in range(3)]
+        f = o.addPlaneSurface([o.addCurveLoop(l)]); return [e for e in o.extrude([(2, f)], 0, 5.4, 0) if e[0] == 3]
+    occ_mesh("drill_leg_L", .9, add)
+if name == "horn2":
+    # the stop lug wider (x up to 11 instead of 8) and thicker (y out to -11.1 instead of -9.6) from its root down to z -13
+    def add(o):
+        return [(3, o.addBox(3.2, -11.1, -13.0, 7.8, 6.9, 7.5))]
+    occ_mesh("drill_leg_L", .9, add)

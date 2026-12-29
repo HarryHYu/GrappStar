@@ -382,7 +382,7 @@ C = c z (1 + cot b cot(b + f)) (w + s)         stickiness on its base
 r = z (cot a + cot b)    s = z root(cot2 b + 2 cot a cot b)
 ```
 
-z depth 46 mm, w width 16 mm, a lean 50 degrees, d friction on the drill (0 to 0.67 f), b the slip angle that gives the smallest H, c stickiness 3 to 8 kPa, f friction angle 27 to 33 degrees, g soil weight. The drills stand 46 mm apart, and where one shared wedge is weaker than two, it counts. The nose then tips up before both drills reach H, because the line pulls 18 mm above the ground and the drills hold below it. That last step needs the program: `kedge/soil/dart_hold.py`. For c 5 kPa and f 28 degrees it gives 30 to 43 N for the whole dart. Checked against six forces that others worked out with the paper's method (Chi and Kushwaha 1989): the paper's way gives four of them within 1 %, one within 7 %, and misses one, a flat and deep blade, by 40 %.
+z depth 46 mm, w width 16 mm, a lean 50 degrees, d friction on the drill (0 to 0.67 f), b the slip angle that gives the smallest H, c stickiness 3 to 8 kPa, f friction angle 27 to 33 degrees, g soil weight. The drills stand 46 mm apart, and where one shared wedge is weaker than two, it counts. The nose then tips up before both drills reach H, because the line pulls 18 mm above the ground and the drills hold below it. That last step needs the program: `kedge/soil/dart_hold.py`. For c 5 kPa and f 28 degrees it gives 30 to 42 N for the whole dart. Checked against six forces that others worked out with the paper's method (Chi and Kushwaha 1989): the paper's way gives four of them within 1 %, one within 7 %, and misses one, a flat and deep blade, by 40 %.
 
 ### Do it again yourself
 

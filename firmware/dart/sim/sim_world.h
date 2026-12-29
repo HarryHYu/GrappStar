@@ -42,7 +42,7 @@ void playTrace(const std::vector<TraceStep>& steps);
 std::vector<TraceStep> launchTrace(double pushMs, double flightMs, bool impact);
 
 // ---- boot options and fault knobs
-struct BootOptions { bool inaPresent = true, bnoPresent = true; };
+struct BootOptions { bool inaPresent = true, bnoPresent = true, accPresent = true; };
 void boot(const BootOptions& o);
 // key=value knobs (see sim_world.cpp for the list). Returns false and fills err for an unknown key or bad value.
 bool setKnob(const std::string& key, const std::string& value, std::string& err);

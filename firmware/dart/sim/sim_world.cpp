@@ -332,7 +332,7 @@ std::vector<TraceStep> launchTrace(double pushMs, double flightMs, bool impact) 
 
 void boot(const BootOptions& o) {
   Lock l(mu);
-  bnoPresent = o.bnoPresent; K.inaDead = !o.inaPresent;
+  bnoPresent = o.bnoPresent; K.inaDead = !o.inaPresent; K.accDead = !o.accPresent;
   inaPowerOn(); lastAdvanceUs = nowUs();
 }
 

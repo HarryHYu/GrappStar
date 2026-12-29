@@ -11,6 +11,8 @@ if [ -d ../../../kedge/fw/kedge_dart ]; then
 fi
 g++ -std=c++17 -O1 -Wall -Wextra -I../kedge_dart -o test_logic test_logic.cpp
 ./test_logic
+g++ -std=c++17 -O1 -Wall -Wextra -I../kedge_dart -o test_electrics test_electrics.cpp
+./test_electrics
 g++ -std=c++17 -O2 -Wall -Wextra -I../kedge_dart -o fuzz_logic fuzz_logic.cpp
 # randomized property test, 1000 episodes on each of two seeds (full run: ./fuzz_logic [seed]). The output goes to a
 # file first so a failure is not hidden by the pipe to tail.

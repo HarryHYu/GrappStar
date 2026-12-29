@@ -561,6 +561,21 @@ class SimTest(unittest.TestCase):
         finally:
             self.sim_set(acc_dead=0, pose=0); self.get("/stop"); self.get("/arm?on=0"); time.sleep(2.5)
 
+    def test_176_no_tilt_before_the_first_accelerometer_report(self):
+        """Power-on and the accelerometer never reports: the start value must not read as "belly down, 0 deg"."""
+        port = free_port()
+        p = subprocess.Popen([SIM, "--port", str(port), "--no-acc"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            seen = set(); t0 = time.time()
+            while time.time() - t0 < 6:
+                try:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{port}/status", timeout=2) as r: seen.add(json.loads(r.read())["orient"])
+                except OSError: pass
+                time.sleep(0.05)
+            self.assertEqual(seen, {"unknown"})
+        finally:
+            p.terminate(); p.wait(5)
+
     def test_18_stuck_i2c_bus_leaves_the_web_server_alive(self):
         """A data line held low: every transfer takes 20 ms and fails, so a tick is longer than its 5 ms period."""
         self.get("/stop"); time.sleep(0.6)

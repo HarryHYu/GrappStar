@@ -67,7 +67,7 @@ class Bno : public Adafruit_BNO08x {
 Bno bno;
 bool inaPresent = false, bnoPresent = false;
 float roll = 0, pitch = 0;
-float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 9.81f};
+float quat[4] = {1, 0, 0, 0}, accV[3] = {0, 0, 0};   // zeros: no tilt before the first real reading
 uint32_t lastImuMs = 0, lastQuatMs = 0, lastImuRetry = 0, imuNow = 0;   // imuNow: the tick's time, used for every IMU event
 // The web server holds one connection at a time, and one that sends nothing (browsers open spare ones) for 5 s. Meanwhile no STOP
 // comes through, and a running step stops itself after 3 s without a request. So such a connection is closed after 1 s.

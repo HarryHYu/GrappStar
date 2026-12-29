@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GrappStar in 3D: take it apart">
+<meta property="og:description" content="Turn the dart and the launcher, pull them apart and tap a part. Computer drawing from our own part files.">
+<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title>GrappStar in 3D</title>
 <meta name="description" content="Turn GrappStar with a finger, take it apart, tap a part to see what it does. A computer drawing of a student&#x27;s rover anchor.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
@@ -66,10 +71,13 @@ body.loop::after{content:"Computer drawing";position:fixed;left:14px;bottom:12px
 </style>
 </head>
 <body>
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This 3D view needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to GrappStar</a>.</p><style>#load,#menu,#result{display:none!important}</style></noscript>
+<main style="display:contents">
 <canvas id="c" aria-label="3D model of GrappStar. Drag to turn, pinch or scroll to zoom, tap a part for its name."></canvas>
 <picture id="poster"><source media="(min-aspect-ratio:1/1)" srcset="poster_wide.jpg"><img src="poster.jpg" alt="GrappStar" fetchpriority="high"></picture>
 <div id="load">Loading the machine</div>
 <svg id="names" aria-hidden="true"></svg>
+</main>
 <header>
   <a href="../index.html" style="display:inline-block;pointer-events:auto;color:#E8622C;font-size:13px;line-height:24px">&larr; Back to GrappStar</a>
   <h1>Grapp<b>Star</b></h1>

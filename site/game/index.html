@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GrappStar: stuck rover, a game">
+<meta property="og:description" content="Your rover is stuck. Throw the anchor, drill it in, winch yourself out. A game, not a simulation of the real machine.">
+<meta property="og:image" content="../media/press/grappstar-dart-holding.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title>GrappStar: stuck rover</title>
 <meta name="description" content="A small game: throw the anchor dart, drill it in, winch your stuck rover out. On a field, a beach, Mars and the Moon.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
@@ -60,6 +65,8 @@ body:has(.screen:not([hidden])) #note{display:none}
 </style>
 </head>
 <body>
+<noscript><p style="position:relative;z-index:99;max-width:32em;margin:0 auto;padding:16px;background:#181513;color:#f4efe8;font:1rem/1.5 system-ui,sans-serif">This game needs JavaScript. <a href="../machine.html" style="color:#E8622C">See the pictures and numbers instead</a>, or go <a href="../index.html" style="color:#E8622C">back to GrappStar</a>.</p><style>#load,#menu,#result{display:none!important}</style></noscript>
+<main style="display:contents">
 <canvas id="c" aria-label="Game field. Swipe to throw, tap to drill, hold to winch. The space bar taps and holds too."></canvas>
 <div class="hud" id="hud" hidden><button id="bMenu" aria-label="Levels">☰</button><b id="title"></b><button id="bAgain" aria-label="Start this level again">↻</button><button id="bMute" aria-label="Sound on or off">🔊</button></div>
 <div id="heads" hidden><button id="hDrill">▼ Drill head</button><button id="hBlade">◣ Blade head</button></div>
@@ -71,7 +78,7 @@ body:has(.screen:not([hidden])) #note{display:none}
   <p>Your rover is stuck. Throw the anchor, drill it in, winch yourself out.</p>
   <div class="grid" id="grid"></div>
   <p id="total"></p>
-  <h3>Stuck for real</h3>
+  <h3 role="heading" aria-level="2">Stuck for real</h3>
   <div class="grid" id="grid2"></div>
   <div class="row"><button class="go" id="bPlay">Play</button><button id="bDaily">Daily throw</button><button id="bMute2">Sound: on</button></div>
   <p><button id="bDel" hidden>Delete best times</button></p>
@@ -83,6 +90,7 @@ body:has(.screen:not([hidden])) #note{display:none}
   <div id="share" hidden><textarea id="shareText" rows="3" readonly aria-label="Your result"></textarea><div class="row"><button id="bCopy">Share</button></div></div>
   <div class="row"><button id="rMenu">Levels</button><button id="rAgain">Again</button><button class="go" id="rNext">Next</button></div>
 </div></div>
+</main>
 <script>
 "use strict";
 (() => {

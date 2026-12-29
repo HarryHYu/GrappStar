@@ -87,7 +87,7 @@ m = re.search(r'In settled, moist garden soil the black dart gets past 2 cm in r
 soil3 = f'roughly {m[1]} of 100 places in settled, moist garden soil, in {m[2]} in lawns, in dry ground hardly ever'
 gentle = round(max(expect[f'dart|dug bed|{w}|1|True']['full'] for w in ('first', 'second')))
 own = nums(row(third, 'Settled garden soil, moist', 'SECOND_CHANCE.md')[1]); allbed = '%d to %d' % tuple(sorted(want['bed'][s]['out'][1] for s in ('one', 'two')))
-for page, words in {'index': [f'roughly {m[1]} of 100 places in settled, moist garden soil, {m[2]} in lawns, hardly any in dry ground'], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + f' in a dug bed, up to {gentle} with a gentle pull'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'about {allbed.split()[0]} to {gentle} of 100 tries'],
+for page, words in {'mission': [f'roughly {m[1]} of 100 places in settled, moist garden soil, {m[2]} in lawns, hardly any in dry ground'], 'dart': [soil3, 'only {today} of 100 in settled, moist soil', '{bed} of 100, in damp sand {damp}', allbed + f' in a dug bed, up to {gentle} with a gentle pull'], 'proof': [soil3 + '. In a freshly dug bed {bed}, in damp sand {damp}'], 'build': [f'about {allbed.split()[0]} to {gentle} of 100 tries'],
                     'try': ['A third sum, made later on its own, says %d to %d of 100 there, so all three together say roughly %s. In lawns it is %s' % (*own, m[1], m[2])]}.items():
     text = open(f'{SITE}/src/build.py' if page == 'build' else f'{SITE}/src/pages/{page}.html', encoding='utf8').read(); sp = lambda k, how='out': '%d to %d' % tuple(sorted(want[k][s][how][0] for s in ('one', 'two')))
     for w in words:

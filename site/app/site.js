@@ -768,7 +768,7 @@ function mechanism(root) {
   const dark = (k, id = k) => g(id, c[k] || c.big, path(k, `fill="${BLACK}" ${line}`) + '<circle r="4.5" fill="#141210"/>');
   // the 13 missing teeth: a piece of a ring on the layer that touches the sled
   const arc = (r, a) => `${(r * Math.cos(a * DEG)).toFixed(2)} ${(r * Math.sin(a * DEG)).toFixed(2)}`, gap = `<path data-gap d="M${arc(47.4, 144.5)}L${arc(53, 144.5)}A53 53 0 0 1 ${arc(53, 257)}L${arc(47.4, 257)}A47.4 47.4 0 0 0 ${arc(47.4, 144.5)}Z" fill="#ff6a1f"/>`;
-  svg.innerHTML = `<defs><linearGradient id="away" gradientUnits="userSpaceOnUse" x1="250" x2="352" y1="0" y2="0"><stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient></defs>
+  svg.innerHTML = `<defs><linearGradient id="away" gradientUnits="userSpaceOnUse" x1="250" x2="352" y1="0" y2="0"><stop stop-color="#E8622C"/><stop offset="1" stop-color="#E8622C" stop-opacity="0"/></linearGradient></defs>
     ${path('deck', `fill="${GREY}"`)}${path('side', `fill="${BLUE}" fill-opacity=".13" stroke="${BLUE}" stroke-width="1.6"`)}
     ${path('stand', 'fill="#5d6166"')}${path('rail', 'fill="#6c7176" stroke="#a3a7ab" stroke-width="1"')}
     ${path('gearbox', 'fill="#b9bdc2"')}${path('bumper', 'fill="#f56b13"')}
@@ -778,7 +778,7 @@ function mechanism(root) {
     <path data-g="spring" fill="none" stroke="#d9d2c6" stroke-width="2.6" stroke-linejoin="round"/>
     <circle cx="${c.launch_pin_gate_r[0]}" cy="${c.launch_pin_gate_r[1]}" r="6" fill="#d9d2c6"/>
     <g class="t-launch">${g('big_full', c.big, path('big_full', 'fill="#292c31" stroke="#6b717a" stroke-width="1"'))}${g('big_sector', c.big, gap + path('big_sector', `fill="${BLACK}" ${line}`) + '<circle r="5" fill="#141210"/>')}</g>
-    <g class="t-winch">${wheel('i1', BLUE)}${wheel('i2', BLUE)}${wheel('i3', BLUE)}${dark('drum')}<circle cx="${c.drum[0]}" cy="${c.drum[1]}" r="${RD}" fill="none" stroke="#ff5a1f" stroke-width="4"/>${dark('wgear')}</g>
+    <g class="t-winch">${wheel('i1', BLUE)}${wheel('i2', BLUE)}${wheel('i3', BLUE)}${dark('drum')}<circle cx="${c.drum[0]}" cy="${c.drum[1]}" r="${RD}" fill="none" stroke="#E8622C" stroke-width="4"/>${dark('wgear')}</g>
     <g class="t-motor">${wheel('main', '#2f7bf0')}${dark('pinion')}</g>
     <g class="t-launch">${dark('drive')}</g>`;
   const el = {};

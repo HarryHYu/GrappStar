@@ -77,8 +77,9 @@ def wheel_page():
     if not os.path.exists(to) or open(to).read() != t: open(to, 'w').write(t)
 wheel_page()
 bundle.write()
-NAV=[('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
-FLOW=[('index','Home',''),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
+NAV=[('machine','Machine'),('where','Where'),('help','Help us'),('dart','Dart'),('launcher','Launcher'),('proof','Proven?'),('why','Why'),('build','Build'),('next','Next'),('try','Try it')]
+MENU=['machine','where','help','dart','launcher','proof','try']           # in the bar of the old pages; the rest is at the foot
+FLOW=[('index','Home',''),('mission','The mission in 3D','Scroll or play: the whole plan, thrown, drilled and wound home.'),('dart','The dart','160 mm long, 255 g, and it has to stand up by itself.'),('launcher','The launcher','One motor draws, fires and winds in.'),('proof','What is proven','What was checked, what broke, and what nobody has tested yet.'),
 ('why','Who needs it','The problem, the people who have it, and who came close before.'),('build','Build it','The print files in order, the price of the parts, the safety limits.'),('next','What comes next','Four small tests first, then the machine, and three ways to do better.'),('try','Try the numbers','Will an anchor free your rover? Weight, wheels and ground, and an honest answer.')]
 have=lambda f: os.path.exists(S+f)
 FACT=dict(re.findall(r'^(\w+) = (.*?)\s*$',open(f'{W}/facts.txt').read(),re.M))
@@ -140,6 +141,47 @@ def quiet(html):
     soils=re.findall(r"\bname: '([^']+)'[^}]*?\blo: ([\d.]+)[^}]*?\bhold: ([\d.]+)[^}]*?\bhi: ([\d.]+)",open(S+'js/physics.js').read())
     html=re.sub(r'(<div class="holds[^>]*id="holds">)</div>',lambda m:m.group(1)+'<noscript><ul>'+''.join(f'<li>{n}: about {b} N, somewhere between {a} and {c}</li>' for n,a,b,c in soils if float(b))+'</ul></noscript></div>',html) if soils else html
     return html.replace('</head>',f'<noscript><style>video[data-play],svg.draw:empty,body:not(.p-try) label.c,body:not(.p-try) .seg,.bench .open,.bench .told,.bench .pick,.again,.arrows,.stage,.pick.big,.cap .pick{{display:none!important}}[data-for][hidden]{{display:block!important}}</style></noscript>\n</head>')
+FRONT=[('machine','The machine'),('where','Where it could go'),('help','Help us')]
+SHORT=dict(machine='Machine',where='Where',help='Help')
+def front(name,meta,body,tit):
+    """the four pages a stranger meets first: their own light frame, css/front.css and a few lines of script, nothing else"""
+    nav=''.join(f'<a href="{n}.html" aria-label="{t}"{" aria-current=\'page\'" if n==name else ""}><span class="long">{t}</span><span class="short">{SHORT[n]}</span></a>' for n,t in FRONT)
+    html=f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{tit}</title>
+<meta name="claude:search" content="{meta['search']}">
+<meta name="description" content="{meta['desc']}">
+<meta name="theme-color" content="#0f0d0c">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/front.css">
+</head>
+<body class="p-{name}">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><a class="name" href="index.html"><img src="logo.svg" alt="" width="32" height="32">GrappStar</a><nav aria-label="Pages">{nav}</nav></header>
+<main id="main">
+{body.strip()}
+</main>
+<footer class="foot">
+  <nav aria-label="All pages">{''.join(f'<a href="{n}.html">{t}</a>' for n,t in [('index','Home'),('mission','The mission in 3D'),('dart','The dart'),('launcher','The launcher'),('proof','What is proven'),('why','Who needs it'),('build','Build it'),('next','What comes next'),('try','Try the numbers'),('data','Open data')])}</nav>
+  <p>A student project. No complete machine exists yet, nothing has been fired, and no drill has been in soil. Pictures are rendered from the drawings, not photographs. An AI tool made most of the drawings, the programs and the sums.</p>
+</footer>
+<script>{LOOPS}</script>
+</body>
+</html>
+'''
+    assert '\u2014' not in html and '\u2013' not in html, name
+    open(S+name+'.html','w').write(html); return len(html)
+# a loop plays while it is on the screen. With "less motion" set it waits for a tap.
+LOOPS="""(function(){var v=[].slice.call(document.querySelectorAll('video[data-loop]'));if(!v.length)return;
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+if(calm){v.forEach(function(x){x.controls=true});return}
+if(!('IntersectionObserver'in window)){v.forEach(function(x){x.autoplay=true;x.play()});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p)p.catch(function(){x.controls=true})}else x.pause()})},{threshold:.25});
+v.forEach(function(x){o.observe(x)})})();"""
 def page(name):
     src=open(f'{W}/pages/{name}.html').read()
     meta=dict(re.findall(r'^@(\w+) (.*)$',src,re.M)); body=re.sub(r'^@\w+ .*\n','',src,flags=re.M)
@@ -149,10 +191,11 @@ def page(name):
     body=re.sub(r'\{\{(.*?)\}\}',lambda m:next((f for f in m.group(1).split(',') if have(f)),m.group(1).split(',')[-1]),body)
     body=tables.fill(body)
     cur=lambda n:' aria-current="page"' if n==name else ''
-    nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV)
+    nav=''.join(f'<li><a href="{n}.html"{cur(n)}>{t}</a></li>' for n,t in NAV if n in MENU)
     at=[f[0] for f in FLOW]; nx=FLOW[(at.index(name)+1)%len(FLOW)] if name in at else FLOW[at.index('proof')]   # a page outside the round leads to Proof
     ftxt=nx[2] or 'Back to the beginning.'
     tit='GrappStar, a student project: an anchor that a stuck rover throws for itself' if name=='index' else meta['title']+', GrappStar'
+    if 'front' in meta: return front(name,meta,body,tit)
     html=f'''<!DOCTYPE html>
 <html lang="en" class="nojs">
 <head>
@@ -162,7 +205,7 @@ def page(name):
 <meta name="claude:search" content="{meta['search']}">
 <meta name="description" content="{meta['desc']}">
 <meta name="theme-color" content="#141210">
-<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/edges.css">
 <link rel="stylesheet" href="css/site.css">
@@ -171,7 +214,7 @@ def page(name):
 <body class="p-{name}" data-kg="{FACT['launcher_kg']}" data-ready="{FACT['launcher_ready_kg']}">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar">
-  <a class="name" href="index.html"{cur('index')}>GrappStar</a>
+  <a class="name" href="index.html"{cur('index')}><img src="logo.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:-6px;margin-right:9px">GrappStar</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
   <nav id="nav" aria-label="Pages"><ul>{nav}</ul></nav>
   <div class="tow" aria-hidden="true"></div>

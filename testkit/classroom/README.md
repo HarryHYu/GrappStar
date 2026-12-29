@@ -2,63 +2,82 @@
 
 The whole idea on a table: **a rover pulls itself towards an anchor in sand.** A hand winch, no motor, no spring, nothing is thrown.
 
-**Nothing of it is printed or tried yet.** The files are drawn by a program, checked by it and sliced with PrusaSlicer. All forces below are sums and guesses.
+**Nothing of it is printed or tried yet.** The files are drawn by a program, checked by it and sliced with PrusaSlicer. All forces below are by our sums.
 
-![the rover, high line](pictures/rover_high.png)
+![the rover, high line](pictures/rover_high.webp)
 
-| | |
+| Paper | |
 |---|---|
 | For the table | [classroom_sheet.pdf](classroom_sheet.pdf), one page: "20 minutes, 4 people" |
-| Rover | 12 cm long, four wheels that turn, a hand wheel with a catch (pawl), the line leaves 2 cm or 9 cm over the table |
-| Anchors | round peg, screw, flat plate. Each 75 mm below the same kind of grip |
-| To add at home | lunch box with 6 cm of dry sand or rice, 1 m of sewing thread, a book, a paper cup, coins, tape |
+| For building | [how_it_goes_together.pdf](how_it_goes_together.pdf), one page, five pictures and the click |
+| The fourth anchor | [draw_your_own_card.pdf](draw_your_own_card.pdf) (two cards on a page) and [draw_your_own.scad](draw_your_own.scad) |
+| For the teacher | [teacher_answers.pdf](teacher_answers.pdf), half a page |
 
 ## Print
 
-| File | Parts | Time | Grams |
-|---|---|---|---|
-| `plate_1_rover.3mf` | two sides, two wheel sets, winch, catch | 3 h 12 | 57 |
-| `plate_2_anchors.3mf` | the three anchors | 1 h 25 | 21 |
-| **both** | 9 parts | **4 h 38** | **79** |
+**A school, eight sets:** [`plate_draft_all.3mf`](plate_draft_all.3mf), all nine parts on one bed, **2 h 56, 91 g** a set.
+0.4 mm nozzle, **0.28 mm layers**, 2 walls, 5 % infill, 3 top and bottom layers, 0.55 mm lines, no brim, no supports.
+Only 4 minutes under three hours, by PrusaSlicer's estimate; the exact settings are in `draft.py` and `slices.json`. Another slicer or a slower printer will differ.
 
-PLA, 0.4 mm nozzle, 0.2 mm layers, 2 walls, 15 % infill, **no supports, no screws, no glue**, 3 mm outer brim. PrusaSlicer 2.7.2 gave **no warnings** (`slices.json`); Bambu Studio will show its own times.
+| Finer | Parts | Time | Grams |
+|---|---|---|---|
+| `plate_1_rover.3mf` | two sides, two wheel pairs, winch, catch | 3 h 22 | 64 |
+| `plate_2_anchors.3mf` | the three anchors | 1 h 46 | 30 |
+
+Finer: PLA, 0.2 mm layers, 2 walls, 15 % infill, 3 mm outer brim. No supports, no screws, no glue. PrusaSlicer 2.7.2 gave no warnings.
+
+The fourth anchor is printed by itself: draw it, save the STL, print it standing on the knob. `stl/anchor_yours_example.stl` is the example in the template.
 
 ## Put the rover together
 
-1. Lay the side plate with the bars flat, bars up. Put the catch on the bar with the collar.
-2. Press the other side plate on, all five bars, until they click.
-3. Lift the catch and press the winch down into the middle slots, hand wheel outside the plate that carries the bars.
-4. Press the two wheel sets up into the slots underneath.
+![step 1](pictures/step_1.webp)
+
+1. Lay the side plate with the bars flat, bars up. Slide the catch onto its bar. Either way round works.
+2. Press the other side plate on, at both ends, until it clicks.
+3. Swing the catch over to the front. Press the winch down into the middle slots, hand wheel outside the plate that carries the bars.
+4. Swing the catch back onto the teeth. Press the two wheel pairs up into the slots underneath.
 5. Tie the thread through the hole in the drum. Turn the wheel so that the thread winds on from the top.
 
-## Small parts
+## Attacked like a class of thirty
 
-Every loose part is longer than 45 mm (the shortest: the catch, 46 mm). No screws, no small pins. A part that breaks could still make a small piece: check the set before children get it. The thread is 1 m long: watch small children with it.
+| What a kid does | What we changed | Still possible |
+|---|---|---|
+| Forces the wheel against the catch | Shaft 11 mm where it carries the twist (was 8), teeth 3 mm deep, the catch's bar 6.4 mm and close to a plate | With a tool anything breaks |
+| Drops it from the table | All bars 7 mm (was 6), pegs 5.2 mm (was 4), wheel axles 9 mm (was 7), wider mast | The click may open, or a wheel pair or the winch pops out; press it back. The mast is the thinnest place to watch |
+| Winch in the wrong way round | Its two ends differ (11 and 8 mm): it does not go in | nothing |
+| Wheels or axle the wrong way round | Both ends are the same | nothing |
+| Catch on the wrong way round | It reaches the teeth either way | nothing |
+| Plates mixed up | Bars only fit holes, and only one way | nothing |
+
+**The 32 mm ring:** a program turns every loose part in all directions and finds the smallest ring it would pass (`check.json`).
+All are over 32 mm; the closest is the catch at 33.3 mm. Wheels are 35 mm, the hand wheel and the knobs 36 mm, the catch is as wide as the rover inside.
+
+**After a break, honestly:** the big ends (wheels, knobs, hand wheel, catch body, the flat plate's blade) stay over 32 mm.
+A **snapped bar, axle, anchor shaft, mast tip or thin piece of your own anchor can pass the ring**. Check every set before children get it. The thread is 1 m long: watch small children with it.
 
 ## Every part
 
-![every part](pictures/every_part.png)
+![every part](pictures/every_part.webp)
 
-![the anchors](pictures/anchors.png)
+![the four anchors](pictures/anchors.webp)
 
-![the rover, low line](pictures/rover_low.png)
+![the rover, low line](pictures/rover_low.webp)
 
 ## The sums behind the sheet
 
-- Rover about 55 g, its middle of weight about 30 mm behind the front axle.
-- Wheels blocked by a book, the body turns about the front axle. The back lifts when pull x (height of the line over the axle) is more than weight x 30 mm.
-- High line: about 80 mm over the axle, so **about 20 g**. Low line: under 10 mm, so **more than 150 g**. The height of the sand box changes both numbers.
-- Anchors: pulled sideways in loose sand, mainly the width facing the pull counts (plate 28 mm, screw 14 mm, peg 9 mm), so we **expect** plate, screw, peg. Not tested. The table test (`docs/next_version/table_test/`) and `testkit/` go on from here with better numbers.
+- Rover about 65 g, its middle of weight about 35 mm behind the front axle (front wheels at the book).
+- The body turns about the front axle. The back lifts when pull x (distance of the line from the axle) is more than weight x 35 mm.
+- Rover on books, level with the sand. High line: about 75 mm from the axle, so **about 30 g**. Low line: about 1 cm, so **more than 200 g**.
+- Anchors, 45 mm deep in dry sand, pulled sideways about 35 mm over the sand (Broms' sum for a short pile): flat plate 34 mm **about 110 g**, screw 16 mm **about 55 g**, peg 10 mm **about 35 g**. Half or double would not surprise us.
 
-## Checked by the program (`check.json`)
+## Not checked
 
-All 9 parts closed, each one body; nothing overlaps, also with the winch turned; every loose part over 45 mm; the catch is heavier on its nose side, so it falls onto the teeth by itself.
-
-**Not checked:** that the clicks (0.2 mm) are neither too stiff nor too loose, that the rover holds the pull, that the hand wheel is easy enough to turn.
+Nothing is printed. That the clicks are neither too stiff nor too loose, that the catch slides and falls freely, that the hand wheel is easy to turn, that the rover holds the pull and survives a fall: only a print tells.
 
 ## Run it again
 
-    python make.py                        # check.json, stl/, the two .3mf   (manifold3d trimesh numpy scipy lxml networkx)
-    python ../desk_model/slice.py $PWD/plate_1_rover.3mf $PWD/plate_2_anchors.3mf
-    python make.py --dump parts.npz       # then, with a Python that has Blender:  python render.py parts.npz
-    python sheet.py                       # reportlab, pillow, Liberation Sans
+    python make.py                        # check.json, stl/, the .3mf   (manifold3d trimesh numpy scipy lxml networkx, openscad)
+    python draft.py                       # slices.json                  (prusa-slicer)
+    python make.py --dump parts.npz       # then, with a Python that has Blender:  python render.py parts.npz TMPDIR
+    python pictures.py TMPDIR             # pictures/*.webp
+    python sheet.py                       # the four .pdf                (reportlab, pillow, Liberation Sans)

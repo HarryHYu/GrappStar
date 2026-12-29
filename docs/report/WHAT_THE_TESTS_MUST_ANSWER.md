@@ -18,7 +18,7 @@ Our guesses are calculated. Nothing has been tested.
 | Does so light a scoop dig in, and how hard does it hold? | Ten drops of the small one, then sand morning 2 | 6 of 10 bites. 5.5 kg for the 140 g scoop |
 | Do ribs help our cart? | Sand morning 2, five pairs | farther in 5 of 5 |
 | Does the dart get upright on a real slope? | T3, board and doormat, dart on its side | 10 of 10, in a simulation in which the drills bite easily |
-| How hard can the winch really pull? | T6, winch against a luggage scale, **on a dummy post, before any tow** | the program stops at 50 N. Without it, by our guess of the motor, about 170 N, or less if the filament fuse breaks first (149 N with a full drum, 201 with an empty one) |
+| How hard can the winch really pull? | T6, winch against a luggage scale, **on a dummy post, before any tow** | the program stops at 50 N. Without it, by our guess of the motor, 149 N with a full drum to 202 N with an empty one, then a pin breaks or the motor stops |
 | Does the hold fall when the rover comes near and the line gets steep? | T2, five more pulls with the line 28 degrees up | only 6 % less, by our sum |
 | Does a turned in screw differ from a tapped in peg because of the thread, or because of the way in? | Not in the plan: it would need pegs turned into a hole | we cannot say |
 | How much does one strip of garden differ from the next for the same pin? | The strips of the screw and peg test | 5 to 25 %, a guess |

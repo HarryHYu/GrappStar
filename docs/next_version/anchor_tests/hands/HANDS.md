@@ -43,7 +43,7 @@
 
 ## 3. Does the hole cut the 1 mm line?
 
-**At 5 kg: no.** Each side of the loop carries 25 N, the line holds roughly 100 kg new (guessed). The plastic is softer than the line, so **the line dents the edge** by about half a millimetre and makes it round.
+**At 5 kg: no.** Each side of the loop carries 25 N, the line holds about 60 kg (assumed). The plastic is softer than the line, so **the line dents the edge** by about half a millimetre and makes it round.
 - The sticks and screws have no hole for the line, only a smooth groove.
 - **Plate and ploughs are the sharp ones,** at 15 kg most of all. Rub the edges of the holes round with the back of a knife.
 - A knot and a sharp edge can take half of the line's strength (guessed). Still 3 times enough at 15 kg. Look at the line at the hole after every round: fuzzy = cut off that end.

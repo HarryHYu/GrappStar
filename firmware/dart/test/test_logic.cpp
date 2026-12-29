@@ -63,6 +63,7 @@ struct Plant {
   // 10.8 s at 7.2 V, 15.9 s at 6.6 V; 143, 158, 172 mA at refV)
   double podStep() const { return !physV ? (carrying() ? loadSpeed : 1.0) : fmax(0.02, railV / 8.0 - (carrying() ? 1 - loadSpeed : 0.0)); }
   double legStep() const { return !physV ? 1.0 : fmax(0.0, railV / 8.0 - (lifting() ? 0.70 : 0.0)); }
+  float drillMa = -1;                           // drill check: what the pair takes in air (-1 = the plant)
   bool drillFree = false;                       // v4.9: the drills turn and bite nothing (100 mA)
   bool drillHeavy = false;                      // drills near their stall while the pods push in soil (560 mA)
   bool soilStuck(uint32_t now) const { return (!inv && flankRest == 0 && lowest() >= firmAt && mdir[DEPLOY] > 0) || (!inv && flankRest == 0 && soilAt >= 0 && ((pushes(0) && pod(0) >= soilAt && pod(0) < deployEnd) || (pushes(1) && pod(1) >= soilAt && pod(1) < deployEnd)) && (now - deployOnT > 300 || mdir[DRILLS] <= 0)); }
@@ -103,6 +104,7 @@ struct Plant {
         return jamBack() || atFold() ? podStall : 30;
       case DRILLS:
         // digging once the augers are in the soil; slightly less while the pods pause (the auger keeps cutting)
+        if (d > 0 && drillMa >= 0) return drillMa;
         if (d > 0 && drillFree) return 100;
         if (d > 0 && drillHeavy && lowest() > 200) return 520;
         if (d > 0) return drillStallFwd ? 700 : lowest() > 200 ? ((mdir[DEPLOY] > 0 || lowest() >= deployEnd) ? 420 : drillPaused) : (mdir[DEPLOY] > 0 ? 300 : 140);
@@ -1234,6 +1236,20 @@ int main() {
     CHECK(!K.linkStopped, "asked every 0.4 s: no stop");
     run(2900); K.heard(NOW); run(2900); CHECK(!K.linkStopped, "gaps of 2.9 s: no stop"); run(400); CHECK(K.linkStopped && allOff() && statusJson().find("\"link_stopped\":\"") != std::string::npos, "3 s of silence: stopped, and the status says in which step");
     K.stop(NOW); CHECK(!K.linkStopped && statusJson().find("\"link_stopped\":null") != std::string::npos, "STOP clears the note"); }
+
+  section("bench drill check (keys c / C): one dead or blocked motor of two, a warning only");
+  { auto go = [](char c, float ma) { P.drillMa = ma; LOG.clear(); run(1000); const char* w = K.key(c, 1500, NOW); run(2000); return std::string(w ? w : ""); };
+    fresh(); CHECK(go('c', 70).find("no good value") == 0 && !logged("drill check"), "no stored value: refused, nothing turns");
+    fresh(); go('C', 35); CHECK(K.drillGood == 0 && logged("NOT stored"), "one motor's current is not stored as good");
+    go('C', 70); CHECK(fabs(K.drillGood - 70) < 2 && logged("good value stored") && allOff(), "two good motors: stored, motors off again");
+    go('c', 75); CHECK(logged("looks right") && !logged("WARNING"), "healthy: no warning");
+    go('c', 35); CHECK(logged("one motor dead?") && K.fault == F_NONE, "one dead: warned, no fault");
+    go('c', 385); CHECK(logged("one blocked?") && K.fault == F_NONE, "one blocked: warned, no fault");
+    CHECK(go('3', 35).empty(), "after a warning the drills still obey");
+    P.drillMa = 35; run(1000); K.key('c', 0, NOW); run(2000); CHECK(K.startAuto(NOW) == nullptr, "after a warning AUTO still starts");
+    K.stop(NOW); run(2000); LOG.clear(); K.key('c', 0, NOW); run(500); K.stop(NOW); run(100); CHECK(logged("nothing judged") && !logged("WARNING"), "stopped half way: nothing judged");
+    fresh(); K.drillGood = 70; K.key('-', 0, NOW); CHECK(K.key('c', 0, NOW) != nullptr, "not at full speed: refused");
+    fresh(); K.drillGood = 70; P.inaDead = true; run(200); CHECK(K.key('c', 0, NOW) != nullptr, "no current sensor: refused"); }
 
   printf("longest event: \"%s\"\n", LONGEST.c_str()); CHECK(LONGEST.size() <= 63, "every event line fits the sketch's queue (63 characters)");
   printf("\n%d checks, %s\n", checks, fails ? "FAILURES" : "ALL PASS");

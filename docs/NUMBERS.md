@@ -26,13 +26,13 @@ Made by `docs/build/machine_numbers.py`. **Change nothing here by hand.** Each n
 | Hold in a dug bed, all the way in | **17 N (10 to 28)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
 | Hold in damp sand, all the way in | **14 N (8 to 25)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
 | Hold in dry sand, all the way in | **6 N (3 to 14)** | calculated | [SOIL_CHECK.md](../kedge/soil/SOIL_CHECK.md) | 23 Dec 2026 |
-| Hold in settled soil at the depth it really reaches | **2 or 10 N, by two sums** | calculated | [HOLD_THERE.md](next_version/drill_bite/hold_there/HOLD_THERE.md) | 24 Dec 2026 |
+| Hold in settled soil at the depth it really reaches | **2 or 5 N, by two sums** | calculated | [HOLD_THERE.md](next_version/drill_bite/hold_there/HOLD_THERE.md) | 24 Dec 2026 |
 | Time to drill in | **9 to 15 seconds** | calculated | [second_sums.md](review/second_sums.md) | 23 Dec 2026 |
 | Stands up on smooth ground, up to 15 degrees | **1409 or 1410 of 1410 landings** | simulated | [REPORT.md](../kedge/sim_righting/ground_check/REPORT.md) | 23 Dec 2026 |
 | Pull that tips a 5 kg rover, wheels 30 cm apart | **about 27 N** | calculated | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | The rope leaves the rover | **55 cm above the ground** | calculated, the rover's height is guessed | [ROVER_FIT.md](rover/ROVER_FIT.md) | 23 Dec 2026 |
 | Pull for a rover dug in to its axles, wheels dead | **1.3 times its weight (0.5 to 2.3)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
-| The same, wheels turning slowly | **0.3 times its weight (0 to 0.8)** | calculated from guesses | [HOW_HARD_SOURCES.md](report/HOW_HARD_SOURCES.md) | 24 Dec 2026 |
+| The same, wheels turning slowly | **0.43 times its weight (guess) or 0.9 times (sand grains), 5 kg sunk to the axles** | calculated from guesses | [RESULT.md](report/paper/where_it_helps/system/RESULT.md) | 29 Dec 2026 |
 | Thrown scoop, 104 g, dry sand: holds after | **12 to 17 of 100 throws** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
 | Scoop laid down by hand, 140 g, dry sand: holds | **10 to 100 of 100, we plan with 85** | calculated | [THROWN.md](next_version/scoop_tips/THROWN.md) | 24 Dec 2026 |
 | Missions with the thrown 104 g scoop, 3 kg rover | **9 to 13 of 100 free it** | calculated, two of the four factors guessed | [missions.txt](next_version/scoop_tips/missions.txt) | 24 Dec 2026 |
@@ -50,6 +50,7 @@ You find one of these in a paper, and it does not say "old"? Then the paper is b
 |---|---|
 | 18.1 J, 8.2 m/s, 5.8 m with three springs | 14.8 J, 7.2 m/s, 4.8 m |
 | 12.1 J, 6.85 m/s (the launcher of November) | that launcher is gone |
+| slowly turning wheels need 0.3 times the weight (0 to 0.8) | 0.43 by a newer guess, 0.9 by sand grains, for 5 kg sunk to the axles |
 | holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |
 | "the winch stalls at about 75 N" | only the program keeps the pull low |
 | rope test 150 N | 80 N |

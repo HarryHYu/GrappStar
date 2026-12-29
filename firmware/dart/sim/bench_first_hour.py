@@ -58,6 +58,10 @@ run("5 weak motor", [], [knob(rail_v=8.0, drill_ma=25), key("3", NODRAW, wait=2)
 run("5 one motor held: NOT stopped", [], [knob(rail_v=8.0, drill_ma=350), key("3", wait=2.2), key("i", "peak 350 mA")])
 run("5 short", [], [knob(rail_v=8.0, drill_ma=2500), key("3", "TRIP: over current, all stopped", wait=2)])
 run("6 both", [], [knob(rail_v=8.0, drill_ma=70), key("3", wait=2.2), key("i", "peak 70 mA")])
+run("6 drill check", [], [knob(rail_v=8.0, drill_ma=70), key("c", "no good value yet: C with two good motors"),
+    key("C", "drill check: good value stored, 70 mA", wait=2.2), key("c", "drill check: 70 mA, good 70: looks right", wait=2.2),
+    knob(drill_ma=35), key("c", "WARNING drills 35 mA, good 70: one motor dead?", wait=2.2),
+    knob(drill_ma=385), key("c", "WARNING drills 385 mA, good 70: one blocked?", wait=2.2)])
 run("6 both held", [], [knob(rail_v=8.0, drill_ma=700), key("3", "stalled: drills at 700 mA, stopped", wait=2.5), key("3", "stalled", wait=0.6),
     key("3", "refused: stalled: release the key first")])
 print("\n".join(bad) if bad else "all answers as printed")

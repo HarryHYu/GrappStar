@@ -23,7 +23,7 @@
 - **The points: 77 for the screw, 73 for the plough.** With only the one screw that is drawn it is 72. If the plough only skates in settled soil it gets 67. If saving a robot that is already stuck counts double, the plough leads. A gap this small says nothing.
 - **Both paths need the same low winch.** So nothing is lost by starting there.
 - **Added 23 December 2026: which first?** **Changed on 24 December: nobody can say yet, and most likely no machine.** On the 23rd this line said "path A in a small version, the screw set before the crossing". Today's sums for a 3 kg rover, of 100 imagined places: no machine 58, a scoop laid out by hand 32, the small screw 10. The small rover cannot press the screw deep enough into settled soil. Two cheap tests decide: the small screw by hand (the first hour), and the sand day with turning wheels. Page: `which_way/`.
-- **Added 24 December 2026: today's drill is in no ground the best for its weight.** We worked out what it holds at the depth it really reaches ([HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md)). Settled soil 2 to 10 N, dug bed 2 to 18, damp sand 14, dry sand 5 to 8. For each 100 g a plain steel peg, pushed in 10 cm by a person, holds 6 to over 100 times as much in soil and damp sand. In dry sand the scoop leads. Among things a robot can throw and leave alone, the dart is about level with the scoop in damp sand and a dug bed, and nowhere clearly ahead. All calculated. What speaks for the drill is that it lets go again and that nobody has measured one: that is a reason for the experiment, not for the machine.
+- **Added 24 December 2026: today's drill is in no ground the best for its weight.** We worked out what it holds at the depth it really reaches ([HOLD_THERE](drill_bite/hold_there/HOLD_THERE.md)). Settled soil 2 to 5 N, dug bed 2 to 18, damp sand 14, dry sand 5 to 8. For each 100 g a plain steel peg, pushed in 10 cm by a person, holds 6 to over 100 times as much in soil and damp sand. In dry sand the scoop leads. Among things a robot can throw and leave alone, the dart is about level with the scoop in damp sand and a dug bed, and nowhere clearly ahead. All calculated. What speaks for the drill is that it lets go again and that nobody has measured one: that is a reason for the experiment, not for the machine.
 - The present machine is the wrong road to 150 N. It is still the right thing to finish as a test bench. Section 6 says why.
 
 ## 2. What the job asks for
@@ -195,7 +195,7 @@ A 1 kg car with four wheels leaves the robot and drags the line 5 m away. It is 
 | 8 | about 60 J for two holes | 0.2 to 0.6 N m each drill | 7 | 40 |
 
 - **Screw motor:** 4.4 N m when held, 2.5 N m allowed for a short time. Enough for loam, not for every firm lawn.
-- **Winch:** 150 N on a 26 mm drum is 1.9 N m, 44 % of the stall. It winds 6 cm a second at 2.5 A. The maker allows only 1.0 N m for long, so pull for a minute, then pause. The present 1 mm line breaks at 667 N, over 4 times more.
+- **Winch:** 150 N on a 26 mm drum is 1.9 N m, 44 % of the stall. It winds 6 cm a second at 2.5 A. The maker allows only 1.0 N m for long, so pull for a minute, then pause. We assume that the present 1 mm line holds about 600 N, less at a knot. Nobody has pulled it.
 - **Screw core:** 200 N bends it with 16 N m. That is 163 MPa in a 10 mm steel rod, fine. A printed 14 mm core would see 59 MPa and break.
 
 ## 5. The decision

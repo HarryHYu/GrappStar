@@ -153,6 +153,7 @@ Too much for one weekend? Leave out the side rows of T2 first, then T3. Never do
 - **Both arms of the dart fully down on their stops before anybody pulls harder than half a kilo.** Else the pull lands on the small gear of the arm motor.
 - The scoop: the same limit as the dart, and never over 7 kg.
 - PLA dart: never over 4 kg. Strong dart: never over 4 kg too, with its drills in the ground: the drill's sleeve is thin. The plough in sand: never over 3 kg.
+- **First the hang test with one spare arm (10 minutes, testkit/hang_test). Until a black arm has held 6 litres: stop at 2.5 kg with the black dart, 2 kg with the plastic one. Calculated, nothing broken yet.**
 - Never stand in line with a rope that is pulled. In T2 the cord goes round a stake and you pull from the side. Glasses for springs and sticks.
 - No spring on the launcher before the written answer about the law and an adult beside you.
 

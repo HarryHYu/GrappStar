@@ -37,7 +37,7 @@ Read this page before a judge says it. **Every number of ours is calculated, not
 | "Why not throw the plough?" | Perhaps that is right. Both are being compared for the next version. |
 | "It drills with the push of 20 grams?" | About 26 by our sums, about 50 with the long leg out in front. In most garden soil that is not enough, by the same sums. One drill in the hand answers it in twenty minutes. |
 | "616 checks, 23 missions?" | They test programs, not the machine. The same AI tool wrote the programs and the checks. Do not begin with them. |
-| "Is the idea new?" | No. A patent of 1974 has a rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out. An application of 2017 has one that drills itself in. |
+| "Is the idea new?" | No. A German patent of 1986 (DE 36 17 566) has the whole chain: throw, stand up, screw in, winch. A patent of 1974 has a rocket thrown anchor that rights itself, so that an armoured vehicle can winch itself out. An application of 2017 has one that drills itself in. |
 | "What did you do yourself?" | Only you can answer this. Have dates and things to show. |
 | "Is it legal?" | Say if the police have answered, and what. |
 

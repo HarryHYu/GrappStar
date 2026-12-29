@@ -4,7 +4,7 @@
 
 ## 1. The answer in short
 
-- **Robots do get stuck, and it costs something.** 5 of the 25 machines were lost for good. In 7 cases people had to go to the machine.
+- **Robots do get stuck, and it costs something.** 5 of the 25 machines were lost for good, none of them in soft ground. In 7 cases people had to go to the machine.
 - **But most were not stuck in our kind of ground.** Only 3 of 25 were in loose soil. 9 were caught on hard things like rails, pipes and rubble. 5 were in mud.
 - **None of the 25 fits our anchor as it is today.** By our own sums it can help in loose sand, up to about 4 kg with dead wheels and about 7 to 19 kg with wheels that turn slowly ([which ground](../which_ground/WHICH_GROUND.md)). The three machines in loose soil weigh 40 kg, 104 kg and 470 kg.
 - **Nobody in these pages asks for an anchor that is thrown.** One owner of a yard robot wishes for "a recovery mechanism" and another jokes about a second robot with a winch (case 9). That is a wish for the job, not for our way to do it.
@@ -14,7 +14,7 @@
 
 **What would have helped them?** See [what_would_help](what_would_help/WHAT_WOULD_HELP.md).
 
-**A true sentence for the judges:** *"We read 25 public reports of robots that got stuck. Five were never recovered. Only three were in the loose soil our anchor is made for, and all three were heavier than it can help today. So we now ask people who drive rovers on loose ground before we build more."*
+**A true sentence for the judges:** *"We read 25 public reports of robots that got stuck. Five were never recovered, none of those in soft ground. Only three were in the loose soil our anchor is made for, and all three were heavier than it can help today. So we now ask people who drive rovers on loose ground before we build more."*
 
 ## 2. How the sample was chosen, and what it cannot show
 

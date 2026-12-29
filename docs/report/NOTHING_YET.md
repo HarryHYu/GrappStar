@@ -15,7 +15,6 @@ Marks: **any** false after any first number. **drill, screw, garden, cart, scoop
 - [any] `docs/report/GrappStar_Report.md` A design study of a small rover recovery system, before field tests.
 - [any] `docs/report/GrappStar_Report.md` Nothing has been thrown, drilled or pulled.
 - [drill] `docs/report/GrappStar_Report.md` nobody has tried one drill yet
-- [stays] `docs/report/GrappStar_Report.md` These are guesses, not measured chances (section 8).
 - [stays] `docs/report/GrappStar_Report.md` No shot has ever been fired.
 - [drill] `docs/report/GrappStar_Report.md` No drill of the dart has been in soil.
 - [stays] `docs/report/GrappStar_Report.md` So every number for distance, turning upright and holding force in this report comes from a calculation or a simulation.

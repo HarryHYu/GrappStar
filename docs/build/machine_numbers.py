@@ -38,13 +38,13 @@ NUMBERS = [
     ("Hold in a dug bed, all the way in", "17 N (10 to 28)", C, SOIL, r"Freshly dug garden bed \| \*\*17 N\*\* \| 10 to 28 N", D),
     ("Hold in damp sand, all the way in", "14 N (8 to 25)", C, SOIL, r"Damp sand \| \*\*14 N\*\* \| 8 to 25 N", D),
     ("Hold in dry sand, all the way in", "6 N (3 to 14)", C, SOIL, r"Dry sand \| \*\*6 N\*\* \| 3 to 14 N", D),
-    ("Hold in settled soil at the depth it really reaches", "2 or 10 N, by two sums", C, HOLD, r"Settled soil \|.*\*\*2 \(2 to 26\) / 10 \(1 to 36\)\*\*", "24 Dec 2026"),
+    ("Hold in settled soil at the depth it really reaches", "2 or 5 N, by two sums", C, HOLD, r"With 800 the second sum gives 5\.4 N", "24 Dec 2026"),
     ("Time to drill in", "9 to 15 seconds", C, SUMS, r"Time to drill in \| 9 to 15 s", D),
     ("Stands up on smooth ground, up to 15 degrees", "1409 or 1410 of 1410 landings", "simulated", "kedge/sim_righting/ground_check/REPORT.md", r"1409 of 1410 simulated landings", D),
     ("Pull that tips a 5 kg rover, wheels 30 cm apart", "about 27 N", C, FIT, r"5 kg rover with 30 cm wheel base tips forward at about 27 N", D),
     ("The rope leaves the rover", "55 cm above the ground", C + ", the rover's height is guessed", FIT, r"The rope pulls 55 cm above the ground", D),
     ("Pull for a rover dug in to its axles, wheels dead", "1.3 times its weight (0.5 to 2.3)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0\.5 to 2\.3, middle 1\.3 \(5 kg rover", "24 Dec 2026"),
-    ("The same, wheels turning slowly", "0.3 times its weight (0 to 0.8)", C + " from guesses", "docs/report/HOW_HARD_SOURCES.md", r"Ours is 0 to 0\.8, middle 0\.3", "24 Dec 2026"),
+    ("The same, wheels turning slowly", "0.43 times its weight (guess) or 0.9 times (sand grains), 5 kg sunk to the axles", C + " from guesses", "docs/report/paper/where_it_helps/system/RESULT.md", r"\| 5 kg, to the axles \| 1\.30 \| 2\.38 \| x 1\.8 \| 0\.43 \| 0\.90", "29 Dec 2026"),
     ("Thrown scoop, 104 g, dry sand: holds after", "12 to 17 of 100 throws", C, "docs/next_version/scoop_tips/THROWN.md", r"\(104 g\) holds after \*\*12 to 17 of 100 throws\*\*", "24 Dec 2026"),
     ("Scoop laid down by hand, 140 g, dry sand: holds", "10 to 100 of 100, we plan with 85", C, "docs/next_version/scoop_tips/THROWN.md", r"\| 140 g \| \*\*9 to 20\*\* \| \*\*10 to 100, we plan with 85\*\*", "24 Dec 2026"),
     ("Missions with the thrown 104 g scoop, 3 kg rover", "9 to 13 of 100 free it", C + ", two of the four factors guessed", "docs/next_version/scoop_tips/missions.txt", r"0\.3 3 kg 9 to 13;.*0\.5 3 kg 9 to 13", "24 Dec 2026"),
@@ -111,7 +111,7 @@ def table():
          "| What | Number | How we know it | Comes from | Since |", "|---|---|---|---|---|"]
     o += [f"| {what} | **{val}** | {kind} | [{os.path.basename(f)}]({os.path.relpath(f, 'docs')}) | {since} |" for what, val, kind, f, _, since in NUMBERS]
     o += ["", "\"Since\" is the day the number came into that file in this form.", "", "## Old numbers", "", "You find one of these in a paper, and it does not say \"old\"? Then the paper is behind.", "", "| Old | Today |", "|---|---|",
-          "| 18.1 J, 8.2 m/s, 5.8 m with three springs | 14.8 J, 7.2 m/s, 4.8 m |", "| 12.1 J, 6.85 m/s (the launcher of November) | that launcher is gone |", "| holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |",
+          "| 18.1 J, 8.2 m/s, 5.8 m with three springs | 14.8 J, 7.2 m/s, 4.8 m |", "| 12.1 J, 6.85 m/s (the launcher of November) | that launcher is gone |", "| slowly turning wheels need 0.3 times the weight (0 to 0.8) | 0.43 by a newer guess, 0.9 by sand grains, for 5 kg sunk to the axles |", "| holds 49 N in settled soil, 17 N in dry sand | 38 N and 6 N, only with the drills all the way in |",
           "| \"the winch stalls at about 75 N\" | only the program keeps the pull low |", "| rope test 150 N | 80 N |", "| strong dart, drills in the ground: stop at 8 kg | 4 kg. Only the test of the rope's post still goes to 8 kg: a hand holds the body, the drills carry nothing |", "| stands up in all 170, or all 125 landings | 1409 or 1410 of 1410 on smooth ground, less on rough ground |", "| the small cart in salt, print 04 | left the plan |",
           "| a thrown scoop frees the rover in about half of the missions, 54 of 100 | 9 to 13 of 100 with today's light scoop |", "| of the scoop's 32 places 16 are for throwing | none, all 32 are laid down by hand |", "| a scoop laid down by hand holds in 86 to 100 of 100 | 10 to 100 of 100, we plan with 85 |", "| the drills get past 2 cm in 9 to 21 of 100 settled garden soils | hardly ever to nearly always, settled and moist, by how hard the first 5 cm are |"]
     return "\n".join(o) + "\n"

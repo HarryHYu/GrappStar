@@ -25,7 +25,7 @@
 
 It works if number 2 beats number 1 by the rule on the sheet: in all 5 rounds, and 1.5 times or more in the middle one. (Here stood "8 of 10 pulls"; the sheet is newer.) If step 3 fails, the anchor needs a place chosen by a camera, not a longer throw.
 
-**A sentence for the judges that is true:** *"Mars rovers have been trapped in loose sand: Opportunity lost about five weeks in one ripple, and Spirit never got out. Our anchor is meant for that kind of ground. By our sums it does not hold in a firm lawn, and in sand we still have to test it."*
+**A sentence for the judges that is true:** *"Mars rovers have been trapped in loose sand: Opportunity lost almost six weeks in one ripple, and Spirit never got out. Our anchor is meant for that kind of ground. By our sums it does not hold in a firm lawn, and in sand we still have to test it."*
 
 **Do not say:** "rovers mostly get stuck in sand" (true only for the space and dune cases I found), "our anchor would have saved Spirit" (nobody knows what lay 4 m ahead of it), or "it works in any soil".
 

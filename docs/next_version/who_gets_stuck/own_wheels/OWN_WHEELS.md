@@ -53,7 +53,7 @@ With extra motors: **push and pull (inching)** and **wheel walking** come before
 
 ### 3.1 Straight back, slowly, short
 - **Physics:** the track behind has just carried the rover, so it is pressed and has no new wall. The wheel must climb only its own hole. But a wheel that slipped forward has thrown loose sand behind itself, so a small heap may be in the way.
-- **Others:** [4x4 Australia](https://www.4x4australia.com.au/gear/4x4-recovery-guide-the-basics) calls backing up in the own tracks the first tool, for cars. The [Spirit team](https://www.planetary.org/articles/2204) also chose the way back over the old tracks, because the level track spares the climb onto unbroken crust. Spirit moved only [34 cm in the last weeks](https://www.universetoday.com/articles/spirit-hunkered-down-for-winter-stuck-forever-maybe-not) and never got out, with four working wheels of six.
+- **Others:** [4x4 Australia](https://www.4x4australia.com.au/gear/4x4-recovery-guide-the-basics) calls backing up in the own tracks the first tool, for cars. The [Spirit team](https://www.planetary.org/articles/2204) also chose the way back over the old tracks, because the level track spares the climb onto unbroken crust. Spirit moved only [34 cm in its last ten drives](https://www.universetoday.com/articles/spirit-hunkered-down-for-winter-stuck-forever-maybe-not) and never got out, with four working wheels of six.
 - **Sum:** the table above. **Needs:** nothing new.
 
 ### 3.2 Slow or fast?

@@ -696,6 +696,9 @@ open: **keep a finger on top of the deploy motor while it runs**, so it stays do
    or `@` until the leg stubs' flat sides face about UP. Loop plug out. Then the two round shafts (step 4.13).
 2. On the table (step 4.14): thin 28 AWG silicone wire, at most 1.3 mm thick outside. Push the two wires down through the arm's hole, solder them
    to the drill motor's two tabs (red on the tab with the pen dot from D5), heat shrink on each. Mark both wires with a pen at the lengths the run sheet gives, and leave them long.
+**The first time a drill motor meets the driver:** [BENCH_FIRST_HOUR.md](BENCH_FIRST_HOUR.md), stages 5 and 6, says what the program
+answers. When both turn right, type `C` once; later `c`, drills in air, warns of one dead or blocked motor.
+
 3. On the dart (step 4.15): the wires go in from outside through the narrow slot in the side rail, one above the other, the arm onto its shaft, the
    cap on. From inside pull each wire until its pen mark sits at the slot's outer edge. A loop of about 35 mm beside the boards, then to DRV#2:
    - RIGHT drill: red to **AOUT1** (43), black to **AOUT2** (44).

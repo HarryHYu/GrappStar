@@ -85,11 +85,16 @@ def bag(at=(-56, 0, 14)): put(Manifold.sphere(1, 48).scale((27, 40, 15)).transla
 def line(to): tube([(M.DRUM_X, 0, M.DRUM_Z - 9), (64, 0, 0), (69, 0, -18), (78, 0, -18), to], 1.6, RED)
 
 
-ANCH = {"stick": (M.stick, WHITE), "dart": (M.dart, ORANGE), "plate": (M.plate, BLUE)}
-
-
 def anchor(kind, at, turn=90):
-    f, c = ANCH[kind]; put(f().rotate((0, 0, turn)).translate(at), c, kind)
+    f, c = {"stick": (M.stick, WHITE), "dart": (M.dart, ORANGE)}[kind]; put(f().rotate((0, 0, turn)).translate(at), c, kind)
+
+
+def plough(at, tilt, turn=180, angle=32):
+    """`at` = where the eye at the end of the shank is; tilt 0 = keel level (as put down), tilt = angle = shank level, point down (as it digs)"""
+    eye = Manifold.cube((0.1, 0.1, 0.1), True).translate((M.SHANK, 0, 0)).rotate((0, -angle, 0)).translate((M.PIVOT[0], 0, M.PIVOT[1])).rotate((0, tilt, 0)).rotate((0, 0, turn)).bounding_box()
+    move = [at[i] - (eye[i] + eye[i + 3]) / 2 for i in range(3)]
+    body, weight = M.plough(angle)
+    for m in (body, weight): put(m.rotate((0, tilt, 0)).rotate((0, 0, turn)).translate(move), BLUE, "plough")
 
 
 def sand(z, x0=-260, x1=900, y0=-420, y1=420, dig=(), rough=0.8):
@@ -105,16 +110,16 @@ def luggage_scale(x, y, z):
     tube([(x + 47, y, z + 10), (x + 62, y, z + 10), (x + 66, y, z + 4)], 4, STEEL); tube([(x - 47, y, z + 10), (x - 60, y - 6, z + 8), (x - 62, y + 6, z + 8), (x - 47, y, z + 10)], 3, DARK)
 
 
-def scene(name, kind="plate", marks=True, cam=((250, 0, 10), (640, -880, 500)), ortho=None, moved=0.0):
+def scene(name, kind="plough", marks=True, cam=((345, 0, -10), (800, -1080, 610)), ortho=None, moved=0.0):
     clean(); sz = -24.0                                                  # sand surface: the wheels are sunk in almost to the axles
-    cart(); bag(); AX = 560.0
+    cart(); bag(); AX = 470.0
     for o in list(bpy.context.collection.objects):
         if o.type in ("MESH", "CURVE"): o.location.x += moved
     sand(sz, dig=((moved - 55, 50, 40, 22, 9), (moved - 55, -50, 40, 22, 9), (moved + 55, 50, 40, 22, 9), (moved + 55, -50, 40, 22, 9)))
-    if kind: anchor(kind, (AX, 0, sz - 80), -90)
-    luggage_scale(440, 0, sz + 1)
-    tube([(M.DRUM_X + moved, 0, M.DRUM_Z - 9), (64 + moved, 0, 0), (69 + moved, 0, -18), (78 + moved, 0, -18), (378, 0, sz + 11)], 1.6, RED); tube([(504, 0, sz + 5), (AX - 4, 0, sz + 1) if kind else (540, 60, sz + 2)], 1.6, RED)
-    mk = [((0, 0, 100), "cart, wheels locked"), ((-60, -40, 50), "bag of sand"), ((440, -90, -10), "luggage scale: read this"), ((AX - 30, 0, 120), "anchor, 80 mm deep"), ((230, -40, -10), "line")] if marks else []
+    if kind == "plough": plough((AX - 10, 0, sz + 1), 32)
+    luggage_scale(360, 0, sz + 1)
+    tube([(M.DRUM_X + moved, 0, M.DRUM_Z - 9), (64 + moved, 0, 0), (69 + moved, 0, -18), (78 + moved, 0, -18), (298, 0, sz + 11)], 1.6, RED); tube([(424, 0, sz + 5), (AX - 10, 0, sz + 1) if kind else (460, 60, sz + 2)], 1.6, RED)
+    mk = [((0, 0, 100), "cart, wheels locked"), ((-90, -60, -5), "bag of sand"), ((360, -90, -10), "luggage scale: read this"), ((AX + 150, 0, 90), "plough, dived"), ((230, -40, -10), "line")] if marks else []
     shoot(name, cam[0], cam[1], ortho=ortho, lens=55, marks=mk)
 
 
@@ -122,13 +127,13 @@ if __name__ == "__main__":
     scene("setup")
     # ---- the three anchors side by side, cut free of the sand, with the mark
     clean()
-    for i, k in enumerate(("stick", "dart", "plate")): anchor(k, (i * 110, 0, 0), 0)
-    put(M.box(340, 1.5, 1.5, (110, -22, 80)), RED, "mark")
-    shoot("anchors", (112, 0, 55), (112, -900, 190), ortho=350, w=1400, h=700, marks=[((0, 0, 140), "A  stick"), ((110, 0, 140), "B  dart shape"), ((220, 0, 140), "C  plate"), ((318, -22, 80), "80 mm")])
+    anchor("stick", (0, 0, 0), 0); anchor("dart", (80, 0, 0), 0); plough((370, 0, 140), 0, 0)
+    put(M.box(130, 1.5, 1.5, (45, -22, 80)), RED, "mark")
+    shoot("anchors", (175, 0, 65), (175, -900, 165), ortho=430, w=1400, h=700, marks=[((0, 0, 150), "A  stick"), ((80, 0, 150), "B  dart shape"), ((250, 0, 160), "C  plough (dragged)"), ((45, -22, 68), "80 mm")])
     # ---- the parts as they lie on the two plates
     for name, items in M.PLATES.items():
         clean(); P = M.parts(); put(M.box(256, 256, 1, (128, 128, -0.5)), (0.12, 0.12, 0.13), "bed", 0.8); marks = []
-        nm = dict(deck="deck", wheel="wheel x4", axle="axle x2", upright="side x2", washer="washer x3", drum="drum", spindle="spindle", crank="crank", plate="C plate", dart="B dart shape", stick="A stick")
+        nm = dict(deck="deck", wheel="wheel x4", axle="axle x2", upright="side x2", washer="washer x3", drum="drum", spindle="spindle", crank="crank", blade="C blade", shank="C shank", cup="C cup", dart="B dart shape", stick="A stick")
         for k, n, at in items:
             for x, y in at: put(P[k].translate((x + 2, y + 2, 0)), {"plate_1_cart": GREY, "plate_2_anchors": ORANGE}[name], k)
             b = P[k].bounding_box(); marks.append(((at[0][0] + 2 + b[3] / 2 - (-42 if k == "washer" else 0), at[0][1] + 2 + b[4] / 2, b[5] + 5), nm[k]))
@@ -140,6 +145,9 @@ if __name__ == "__main__":
         if n == 6: bag(); line((200, 0, -22))
         shoot(f"step{n}", (8, 0, 4), (270, -360, 245), lens=68, w=800, h=560, marks=[((-80, -40, 75), str(n))])
     # ---- what the film shows
-    scene("shot_stuck", "plate", marks=False, cam=((0, 0, -5), (250, -360, 180)))
+    scene("shot_stuck", "plough", marks=False, cam=((0, 0, -5), (250, -360, 180)))
     scene("shot_loose", None, marks=False)
-    scene("shot_out", "plate", marks=False, moved=200.0)
+    scene("shot_out", "plough", marks=False, moved=200.0)
+    for name, z, tilt in (("plough_put", -24 + 1, 0), ("plough_dived", -24, 32)):
+        clean(); sand(-24, x0=-260, x1=260, y0=-200, y1=200, rough=0.5); plough((-130, 0, z + (129 if tilt == 0 else 0)), tilt); tube([(-130, 0, z + (129 if tilt == 0 else 4)), (-260, 0, -12)], 1.6, RED)
+        shoot(name, (0, 0, 20), (-170, -520, 260), lens=70, w=800, h=480)

@@ -6,7 +6,7 @@ CSS = """@page{size:A4;margin:11mm 12mm} body{font:9.6pt/1.34 'Liberation Sans',
 h1{font-size:17pt;margin:0 0 4pt} h2{font-size:12pt;margin:7pt 0 3pt;border-bottom:1px solid #999;break-after:avoid} p{margin:3pt 0} ol{margin:3pt 0;padding-left:16pt}
 table{border-collapse:collapse;width:100%;margin:3pt 0;break-inside:avoid} td,th{border:1px solid #888;padding:1.5pt 4pt;text-align:left;vertical-align:top} th{background:#eee}
 img{vertical-align:top;border:1px solid #ddd;box-sizing:border-box;break-inside:avoid} p:has(img){text-align:center;break-inside:avoid} blockquote{margin:4pt 0;padding:4pt 8pt;border-left:3px solid #c50;background:#fff5ee}
-img[src$='setup.jpg'],img[src$='anchors.jpg']{width:49%!important} p:has(img[src*='plate_'])>img{width:36%!important}"""
+img[src$='setup.jpg'],img[src$='anchors.jpg'],img[src*='plough_d'],img[src*='plough_p']{width:42%!important} p:has(img[src*='plate_'])>img{width:33%!important} table:has(th:nth-child(21)){font-size:8pt;table-layout:fixed} table:has(th:nth-child(21)) th:first-child{width:12%} table:has(th:nth-child(21)) td,table:has(th:nth-child(21)) th{padding:2.5pt 1pt;text-align:center} strong+br{display:none}"""
 body = subprocess.run(["pandoc", "-f", "gfm", "-t", "html", str(HERE / "DEMO.md")], capture_output=True, text=True, check=True).stdout
 page = HERE / "_demo.html"; page.write_text(f"<!doctype html><meta charset=utf-8><title>Weekend demo</title><style>{CSS}</style>{body}", encoding="utf-8")
 chrome = os.environ.get("CHROME") or shutil.which("chromium") or "/opt/pw-browsers/chromium"

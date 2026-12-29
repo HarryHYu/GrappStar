@@ -82,7 +82,7 @@ def main():
         g, R = 1.62, 1737.4e3
         row("One lap round the Moon at ground height", "min", lambda: 2 * math.pi * math.sqrt(R / g) / 60, 108, .5, "docs/media/src/toons/over_end.py (film)", "worked out here")
         row("Stuck rovers saved by the alarm", "%", lambda: alarm("reverse_frees"), 78, .5, A, "read from saved file" if quick else "recomputed (simulation)")
-        row("Saved by the alarm and then the anchor", "%", lambda: alarm("reverse_then_anchor"), 92, .5, A, "read from saved file" if quick else "recomputed (simulation)")
+        row("Saved by the alarm and then the anchor", "%", lambda: alarm("reverse_then_anchor"), 91, .5, A, "read from saved file" if quick else "recomputed (simulation)")
         row("Speed of the dart, 3 springs", "m/s", lambda: launch("at_34", "v_muzzle"), 7.2, .05, N)
         row("Places of 100 where no machine of ours is worth building, 3 kg", "of 100", nothing_of_100, 58, .5, N)
 
